@@ -37,6 +37,16 @@ Rekkefølgen betyr noe: legges apex på spillet før verktøyet har fått subdom
 sin, og e-postlenkene i mandagsbrevet peker på feil sted. Domenearbeidet gjøres i den andre oppgaven
 (`velg.middagskos.no`), ikke her.
 
+## Klokka
+
+Stemmingen åpner 16:00 og telles 18:30 norsk tid, og det er samme tall i koden, i infrastrukturen,
+i README og her. Middagen skrives 19:00 fra tellingen, så 18:30 er ikke et pyntetall: flyttes det,
+må hele kveldsløkka flyttes.
+
+Den lokale serveren (`api/spill/serv.py`) tar `SPILL_KLOKKE=17:00` for å se og stemme utenfor
+vinduet når du jobber. Variabelen finnes bare der, aldri i funksjonsappen i Azure, og skjermbilder
+tatt med den viser fortsatt 18:30 i teksten fordi den leser konfigurasjonen.
+
 ## Grenser
 
 - Modellen: kall bare fra serveren, med administrert identitet, og med et hardt dagstak i koden.

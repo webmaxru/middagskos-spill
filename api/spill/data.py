@@ -12,8 +12,10 @@ import time
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from pathlib import Path
 
 BUFFER_SEKUNDER = 3600
+SNAPSHOT = Path(__file__).parent / "data" / "matvaretabellen-utdrag.json"
 
 
 @dataclass
@@ -164,6 +166,25 @@ def ferje(reise: dict, konfig) -> Forhold:
             return Forhold("ferje", "entur")
 
     return _bufret("ferje:" + json.dumps(reise, sort_keys=True), bygg)
+
+
+def matvaretabellen() -> dict:
+    """Lokalt utdrag av Matvaretabellen. Hele datasettet hentes i en senere slice."""
+    return json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+
+
+def allergen_kilde(allergen: str) -> Forhold:
+    """Slår opp hvilke matvarer i utdraget som inneholder allergenet, med kilden og tiden."""
+    try:
+        snap = matvaretabellen()
+    except Exception:
+        return Forhold("allergen", "matvaretabellen")
+    treff = sorted({v["navn"] for v in snap.get("matvarer", {}).values()
+                    if allergen.lower() in {a.lower() for a in v.get("allergener") or []}})
+    if not treff:
+        return Forhold("allergen", "matvaretabellen")
+    return Forhold("allergen", "matvaretabellen", f"{allergen} i {', '.join(treff[:3])}", "",
+                   snap.get("hentet", ""), True, {"kreditering": snap.get("kreditering", "")})
 
 
 def hent_forhold(dag: dict, konfig) -> dict[str, Forhold]:
