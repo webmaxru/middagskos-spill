@@ -1,0 +1,64 @@
+# Bygger og deployer API-et (Azure Functions Flex Consumption) med OIDC, ingen lagrede passord.
+# Krever i miljøet «produksjon»: secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
+# og variablene SPILL_RESSURSGRUPPE, SPILL_FUNKSJONSAPP.
+name: Deploy API
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: produksjon
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tester før deploy
+        run: |
+          pip install -r api/requirements-dev.txt
+          python -m pytest -q api/tests
+
+      - name: Bygg pakke
+        run: |
+          find api -name "__pycache__" -prune -exec rm -rf {} +
+          pip install --target api/.python_packages/lib/site-packages -r api/requirements.txt
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy til Azure Functions
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ vars.SPILL_FUNKSJONSAPP }}
+          package: api
+          sku: flexconsumption
+          remote-build: false
+          respect-funcignore: true
+
+      - name: Røyktest /api/helse
+        run: |
+          set -euo pipefail
+          VERT=$(az functionapp show -g "${{ vars.SPILL_RESSURSGRUPPE }}" -n "${{ vars.SPILL_FUNKSJONSAPP }}" --query "properties.defaultHostName || defaultHostName" -o tsv)
+          test -n "$VERT" || { echo "::error::Fant ikke vertsnavnet"; exit 1; }
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "https://$VERT/api/helse"; then exit 0; fi
+            echo "Venter på oppstart ($i)"; sleep 15
+          done
+          echo "::error::API-et svarte ikke på /api/helse"; exit 1
