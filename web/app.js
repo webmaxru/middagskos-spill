@@ -1,0 +1,405 @@
+/* middagskos: scenen, de tre valgene og provenansen.
+   Alt innhold kommer fra API-et, og hvert alternativ bærer årsakene sine.
+   Provenansen åpnes på hover på peker-enheter og på trykk ellers. */
+(function () {
+  "use strict";
+
+  var API = (window.SPILL_API || "").replace(/\/$/, "");
+  var KLIENT_NOKKEL = "middagskos.klient";
+  var STEMME_NOKKEL = "middagskos.stemmer";
+  var dag = null;
+
+  function tekst(el, verdi) { el.textContent = verdi == null ? "" : String(verdi); }
+
+  function tall(x) { return String(x).replace(".", ","); }
+
+  function klientId() {
+    var id = localStorage.getItem(KLIENT_NOKKEL);
+    if (!id) {
+      var bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      id = Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      localStorage.setItem(KLIENT_NOKKEL, id);
+    }
+    return id;
+  }
+
+  function nonce() {
+    var bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+
+  function mineStemmer(dato) {
+    try { return JSON.parse(localStorage.getItem(STEMME_NOKKEL) || "{}")[dato] || {}; }
+    catch (e) { return {}; }
+  }
+
+  function lagreStemme(dato, beslutning, alternativ) {
+    var alle;
+    try { alle = JSON.parse(localStorage.getItem(STEMME_NOKKEL) || "{}"); } catch (e) { alle = {}; }
+    alle[dato] = alle[dato] || {};
+    alle[dato][beslutning] = alternativ;
+    localStorage.setItem(STEMME_NOKKEL, JSON.stringify(alle));
+  }
+
+  function klokke(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    var dag_ = ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2);
+    var tid = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+    return dag_ + " kl. " + tid;
+  }
+
+  function linje(merke, klasse, hoved, under) {
+    var li = document.createElement("li");
+    var m = document.createElement("span");
+    m.className = "merke " + klasse;
+    m.textContent = merke;
+    var innhold = document.createElement("span");
+    var h = document.createElement("span");
+    h.textContent = hoved;
+    innhold.appendChild(h);
+    if (under) {
+      var u = document.createElement("span");
+      u.className = "kreditering";
+      u.textContent = " " + under;
+      innhold.appendChild(u);
+    }
+    li.appendChild(m);
+    li.appendChild(innhold);
+    return li;
+  }
+
+  function provenansPanel(record) {
+    var panel = document.createElement("div");
+    panel.className = "provenans";
+    panel.hidden = true;
+    panel.id = "prov-" + record.decision_id + "-" + record.option_id;
+
+    var liste = document.createElement("ol");
+    record.causes.forEach(function (aarsak) {
+      if (aarsak.kind === "data") {
+        var hoved = aarsak.value + (aarsak.unit ? " " + aarsak.unit : "");
+        var under = "· " + aarsak.service + " · sett " + klokke(aarsak.observed_at) +
+          (aarsak.rule ? " · " + aarsak.rule : "") + (aarsak.effect ? ". " + aarsak.effect : "");
+        liste.appendChild(linje("Data", "data", hoved, under));
+      } else if (aarsak.kind === "model") {
+        var svar = "«" + aarsak.question + "» " + tall(Number(aarsak.probability).toFixed(2)) +
+          (aarsak.scale ? " av " + aarsak.scale : "") + " · " + aarsak.band;
+        liste.appendChild(linje("Modell", "modell", svar, "· " + aarsak.deployment));
+      } else if (aarsak.kind === "crowd") {
+        var folk = aarsak.votes + (aarsak.votes === 1 ? " stemme" : " stemmer") + " · " +
+          Math.round(aarsak.share * 100) + " prosent" + (aarsak.depth ? " · dybde " + aarsak.depth : "");
+        liste.appendChild(linje("Folk", "folk", folk, ""));
+      } else if (aarsak.kind === "house") {
+        liste.appendChild(linje("Husvekt", "hus", "vekt " + tall(aarsak.weight), "· versjon " + aarsak.version));
+      }
+    });
+    panel.appendChild(liste);
+
+    if (record.note) {
+      var merknad = document.createElement("p");
+      merknad.className = "merknad";
+      merknad.textContent = record.note;
+      panel.appendChild(merknad);
+    }
+    if (record.credits && record.credits.length) {
+      var kred = document.createElement("p");
+      kred.className = "kreditering";
+      kred.textContent = record.credits.join(" · ");
+      panel.appendChild(kred);
+    }
+    return panel;
+  }
+
+  function alternativKort(alternativ, beslutning) {
+    var li = document.createElement("li");
+    li.className = "alternativ";
+    li.dataset.id = alternativ.id;
+
+    var rad = document.createElement("div");
+    rad.className = "rad";
+
+    var knapp = document.createElement("button");
+    knapp.type = "button";
+    knapp.className = "stem";
+    knapp.setAttribute("aria-pressed", "false");
+    knapp.setAttribute("aria-label", "Stem på " + alternativ.tekst);
+    knapp.textContent = "Stem";
+    knapp.addEventListener("click", function () { stem(beslutning.id, alternativ.id, li, knapp); });
+
+    var tekstblokk = document.createElement("div");
+    var t = document.createElement("div");
+    t.className = "tekst";
+    t.textContent = alternativ.tekst;
+    var k = document.createElement("div");
+    k.className = "konsekvens";
+    k.textContent = alternativ.konsekvens;
+    tekstblokk.appendChild(t);
+    tekstblokk.appendChild(k);
+
+    rad.appendChild(knapp);
+    rad.appendChild(tekstblokk);
+    li.appendChild(rad);
+
+    var panel = provenansPanel(alternativ.provenans);
+    var hvorfor = document.createElement("button");
+    hvorfor.type = "button";
+    hvorfor.className = "hvorfor";
+    hvorfor.textContent = "Hvorfor?";
+    hvorfor.setAttribute("aria-expanded", "false");
+    hvorfor.setAttribute("aria-controls", panel.id);
+    hvorfor.addEventListener("click", function (hendelse) {
+      hendelse.stopPropagation();
+      var aapen = hvorfor.getAttribute("aria-expanded") === "true";
+      if (peker()) {
+        // Paa peker aapner hover kortet, og klikket fester det.
+        if (aapen && hvorfor.dataset.laast === "1") {
+          settAapen(hvorfor, panel, false);
+          hvorfor.dataset.laast = "0";
+        } else {
+          settAapen(hvorfor, panel, true);
+          hvorfor.dataset.laast = "1";
+        }
+      } else {
+        settAapen(hvorfor, panel, !aapen);
+        hvorfor.dataset.laast = aapen ? "0" : "1";
+      }
+    });
+    li.addEventListener("mouseenter", function () {
+      if (peker()) settAapen(hvorfor, panel, true);
+    });
+    li.addEventListener("mouseleave", function () {
+      if (peker() && hvorfor.dataset.laast !== "1") settAapen(hvorfor, panel, false);
+    });
+
+    tekstblokk.appendChild(hvorfor);
+    li.appendChild(panel);
+    return li;
+  }
+
+  function peker() { return window.matchMedia("(hover: hover)").matches; }
+
+  function settAapen(knapp, panel, aapen) {
+    panel.hidden = !aapen;
+    knapp.setAttribute("aria-expanded", aapen ? "true" : "false");
+    knapp.textContent = aapen ? "Skjul" : "Hvorfor?";
+  }
+
+  function stemmetallet(beslutning) {
+    if (!beslutning.stemmer || beslutning.stemmer.status !== "talt" || !beslutning.stemmer.fordeling) return null;
+    if (!beslutning.stemmer.antall) {
+      var tom = document.createElement("div");
+      tom.className = "stemmetallet";
+      tom.textContent = "Stemmene er talt: ingen stemmer er avgitt.";
+      return tom;
+    }
+    var boks = document.createElement("div");
+    boks.className = "stemmetallet";
+    var tittel = document.createElement("p");
+    tittel.textContent = beslutning.stemmer.antall + " stemmer. Fordelingen er åpen:";
+    boks.appendChild(tittel);
+    var soyle = document.createElement("div");
+    soyle.className = "soyle";
+    beslutning.alternativer.forEach(function (a) {
+      var andel = beslutning.stemmer.fordeling[a.id] || 0;
+      var rad = document.createElement("div");
+      rad.style.width = Math.max(8, Math.round(andel * 100)) + "%";
+      rad.textContent = a.tekst + " " + Math.round(andel * 100) + " prosent";
+      soyle.appendChild(rad);
+    });
+    boks.appendChild(soyle);
+    return boks;
+  }
+
+  function beslutningsKort(beslutning) {
+    var seksjon = document.createElement("section");
+    seksjon.className = "beslutning";
+    seksjon.id = "beslutning-" + beslutning.id;
+
+    var h = document.createElement("h2");
+    h.textContent = beslutning.tittel;
+    var p = document.createElement("p");
+    p.className = "sporsmal";
+    p.textContent = beslutning.sporsmal;
+    seksjon.appendChild(h);
+    seksjon.appendChild(p);
+
+    var liste = document.createElement("ul");
+    liste.className = "alternativer";
+    var mine = mineStemmer(dag.partisjon);
+    beslutning.alternativer.forEach(function (alternativ) {
+      var kort = alternativKort(alternativ, beslutning);
+      if (mine[beslutning.id] === alternativ.id) {
+        kort.classList.add("valgt");
+        var knapp = kort.querySelector("button.stem");
+        knapp.setAttribute("aria-pressed", "true");
+        knapp.textContent = "Stemt";
+        knapp.disabled = true;
+        kort.querySelectorAll("button.stem").forEach(function (b) { b.disabled = true; });
+      }
+      liste.appendChild(kort);
+    });
+    seksjon.appendChild(liste);
+
+    if (beslutning.avvist && beslutning.avvist.length) {
+      var detalj = document.createElement("details");
+      detalj.className = "avvist";
+      var summar = document.createElement("summary");
+      summar.textContent = "Valgt bort før du fikk se dem (" + beslutning.avvist.length + ")";
+      detalj.appendChild(summar);
+      var ul = document.createElement("ul");
+      beslutning.avvist.forEach(function (a) {
+        var li = document.createElement("li");
+        li.textContent = a.tekst + ": " + a.grunn;
+        ul.appendChild(li);
+      });
+      detalj.appendChild(ul);
+      seksjon.appendChild(detalj);
+    }
+
+    var telling = stemmetallet(beslutning);
+    if (telling) seksjon.appendChild(telling);
+    else {
+      var skjult = document.createElement("p");
+      skjult.className = "stemmetallet";
+      skjult.textContent = beslutning.stemmer.status === "talt"
+        ? "Stemmene er talt."
+        : "Stemmene er skjult til klokka " + beslutning.stemmer.talt_kl + ".";
+      seksjon.appendChild(skjult);
+    }
+    return seksjon;
+  }
+
+  function stem(beslutningId, alternativId, kort, knapp) {
+    if (!dag) return;
+    knapp.disabled = true;
+    fetch(API + "/stemme", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        dato: dag.partisjon,
+        beslutning: beslutningId,
+        alternativ: alternativId,
+        klient: klientId(),
+        nonce: nonce()
+      })
+    }).then(function (svar) {
+      if (!svar.ok) {
+        return svar.json().then(function (data) { throw new Error(data.feil || "Stemmen ble ikke tatt imot."); });
+      }
+      return svar.json();
+    }).then(function () {
+      lagreStemme(dag.partisjon, beslutningId, alternativId);
+      kort.classList.add("valgt");
+      knapp.setAttribute("aria-pressed", "true");
+      knapp.textContent = "Stemt";
+      var alle = kort.parentElement.querySelectorAll(".alternativ");
+      Array.prototype.forEach.call(alle, function (annet) {
+        if (annet !== kort) {
+          var b = annet.querySelector("button.stem");
+          if (b) b.disabled = true;
+        }
+      });
+      kanskjeAlleTre();
+    }).catch(function (feil) {
+      knapp.disabled = false;
+      visFeil(feil.message);
+    });
+  }
+
+  function kanskjeAlleTre() {
+    if (!dag) return;
+    var mine = mineStemmer(dag.partisjon);
+    var antall = dag.beslutninger.filter(function (b) { return mine[b.id]; }).length;
+    if (antall >= dag.beslutninger.length) {
+      var sete = document.getElementById("sete");
+      if (sete) sete.hidden = false;
+    }
+  }
+
+  function visFeil(melding) {
+    var gammel = document.querySelector(".feil");
+    if (gammel) gammel.remove();
+    var p = document.createElement("p");
+    p.className = "feil";
+    p.setAttribute("role", "alert");
+    p.textContent = melding;
+    var hoved = document.getElementById("beslutninger");
+    hoved.parentElement.insertBefore(p, hoved);
+  }
+
+  function tegn(data) {
+    dag = data;
+    tekst(document.getElementById("dato"), data.dag.navn + " " + new Date(data.dato + "T12:00:00").getDate() +
+      ". mars 2027");
+    if (data.scene.aapning) tekst(document.getElementById("aapning"), data.scene.aapning);
+    if (data.scene.replikk) tekst(document.getElementById("replikk"), data.scene.replikk);
+    if (data.scene.fortelling) tekst(document.getElementById("fortelling"), data.scene.fortelling);
+
+    var forhold = document.getElementById("forhold");
+    forhold.innerHTML = "";
+    (data.forhold || []).forEach(function (f) {
+      var li = document.createElement("li");
+      li.textContent = f.navn + ": " + f.verdi;
+      if (f.sett) {
+        var k = document.createElement("span");
+        k.className = "kilde";
+        k.textContent = " · " + f.tjeneste + " " + klokke(f.sett);
+        li.appendChild(k);
+      }
+      forhold.appendChild(li);
+    });
+
+    var beholder = document.getElementById("beslutninger");
+    beholder.innerHTML = "";
+    if (!data.beslutninger.length) {
+      var tom = document.createElement("p");
+      tom.className = "laster";
+      tom.textContent = "Denne kvelden er ikke skrevet ennå.";
+      beholder.appendChild(tom);
+    }
+    data.beslutninger.forEach(function (b) { beholder.appendChild(beslutningsKort(b)); });
+
+    var motor = document.getElementById("motor");
+    var merknad = data.motor && data.motor.merknad ? " " + data.motor.merknad : "";
+    tekst(motor, "Motoren er Microsoft-Decision-1.1 i Foundry, deployment " + (data.motor.deployment || "") +
+      " (" + data.motor.modus + "). Hvert kort viser dataverdien, modellens spørsmål og stemmetallet." + merknad);
+
+    var krediteringer = [];
+    data.beslutninger.forEach(function (b) {
+      b.alternativer.forEach(function (a) {
+        (a.provenans.credits || []).forEach(function (k) {
+          if (krediteringer.indexOf(k) === -1) krediteringer.push(k);
+        });
+      });
+    });
+    tekst(document.getElementById("kreditering"), krediteringer.join(" · "));
+
+    if (data.prove) {
+      var prove = document.createElement("p");
+      prove.className = "laster";
+      prove.textContent = "Prøvedag: serien starter palmesøndag 21. mars 2027. Det du ser nå er dag 1, med dagens ekte data.";
+      beholder.parentElement.insertBefore(prove, beholder);
+    }
+    kanskjeAlleTre();
+  }
+
+  fetch(API + "/dag")
+    .then(function (svar) {
+      if (!svar.ok) throw new Error("Bordet kunne ikke dekkes akkurat nå.");
+      return svar.json();
+    })
+    .then(tegn)
+    .catch(function (feil) {
+      var beholder = document.getElementById("beslutninger");
+      beholder.innerHTML = "";
+      var p = document.createElement("p");
+      p.className = "feil";
+      p.setAttribute("role", "alert");
+      p.textContent = feil.message + " Prøv igjen om litt.";
+      beholder.appendChild(p);
+    });
+})();
