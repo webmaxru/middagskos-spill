@@ -1,0 +1,17 @@
+{
+  "kilde": "Matvaretabellen 2026, Mattilsynet",
+  "kreditering": "Matvaretabellen 2026. Mattilsynet. (CC BY 4.0)",
+  "hentet": "2026-12-27",
+  "merknad": "Lite utdrag for allergen og næring i dagens retter. Hele datasettet hentes fra /api/nb/foods.json ved neste slice og bufres lokalt.",
+  "matvarer": {
+    "laks": {"navn": "Laks, rå", "energi_kcal": 208, "protein_g": 20.4, "allergener": ["fisk"]},
+    "potet": {"navn": "Potet, kokt", "energi_kcal": 84, "protein_g": 2.0, "allergener": []},
+    "purre": {"navn": "Purre", "energi_kcal": 28, "protein_g": 1.8, "allergener": []},
+    "smor": {"navn": "Smør", "energi_kcal": 726, "protein_g": 0.6, "allergener": ["melk"]},
+    "mel": {"navn": "Hvetemel", "energi_kcal": 348, "protein_g": 9.6, "allergener": ["hvete"]},
+    "melk": {"navn": "Melk, hel", "energi_kcal": 63, "protein_g": 3.4, "allergener": ["melk"]},
+    "kjottdeig": {"navn": "Kjøttdeig, storfe", "energi_kcal": 178, "protein_g": 19.0, "allergener": []},
+    "reker": {"navn": "Reker, kokt", "energi_kcal": 91, "protein_g": 19.4, "allergener": ["skalldyr"]},
+    "torsk": {"navn": "Torsk, rå", "energi_kcal": 78, "protein_g": 17.6, "allergener": ["fisk"]}
+  }
+}

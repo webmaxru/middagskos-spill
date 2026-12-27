@@ -1,0 +1,195 @@
+{
+  "nr": 1,
+  "dato": "2027-03-21",
+  "scene": {
+    "aapning": "Bordet er dekt. Nokon har sett fram ein tallerken for mykje.",
+    "replikk": "«Skal ikke far settes på plass?» sier noen, og ingen svarer.",
+    "fortelling": "Det er palmesøndag, og det regner på vinduene i Molde. Huset lukter av fisk og smør. Fire mennesker skal spise, men bordet er dekket med fem tallerkener, og ingen av dem som setter seg, sier noe om den femte. Det er ikke et mysterium med en gjerningsperson. Det er et hus som har blitt enige om å ikke snakke om én ting, og middagen er stedet der det lekker.",
+    "tid": "19:00",
+    "sted": "Molde"
+  },
+  "husstand": {
+    "personer": 4,
+    "allergi": [
+      "skalldyr"
+    ],
+    "budsjett_kr": 180,
+    "senest_ankomst": "19:00",
+    "liker": [
+      "fisk"
+    ],
+    "tabu": "hvorfor det står fem tallerkener på bordet"
+  },
+  "data": {
+    "sted": {
+      "navn": "Molde",
+      "lat": 62.7375,
+      "lon": 7.1591
+    },
+    "prisindeks": true,
+    "reise": {
+      "fra": {
+        "latitude": 62.7375,
+        "longitude": 7.1591
+      },
+      "til": {
+        "latitude": 62.7351,
+        "longitude": 7.1452
+      },
+      "naar": "2027-03-21T16:00:00+01:00"
+    }
+  },
+  "beslutninger": [
+    {
+      "id": "middag",
+      "type": "middag",
+      "tittel": "Hva blir servert?",
+      "sporsmal": "Fem tallerkener, fire som skal spise.",
+      "alternativer": [
+        {
+          "id": "laksegryte",
+          "tekst": "Laksegryte med potet og purre",
+          "konsekvens": "Trygg rett som alle spiser, og den eneste fisken noen i huset faktisk liker.",
+          "retning": "husets",
+          "pris_kr": 165,
+          "allergener": [
+            "fisk",
+            "melk"
+          ],
+          "smak": [
+            "fisk"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "matprisene har steget siden i fjor"
+            }
+          ]
+        },
+        {
+          "id": "kjottkaker",
+          "tekst": "Kjøttkaker med ertestuing",
+          "konsekvens": "Sikkert og kjedelig, og alle vet at det er lørdagsmat på en søndag.",
+          "retning": "husets",
+          "pris_kr": 140,
+          "allergener": [
+            "hvete",
+            "melk"
+          ]
+        },
+        {
+          "id": "rester",
+          "tekst": "Rester fra fryseren, varmet opp",
+          "konsekvens": "Koster ingenting, og ingen behøver å gå ut i regnet.",
+          "retning": "husets",
+          "pris_kr": 0,
+          "allergener": [],
+          "rester": true,
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "ingenting er kjøpt i dag"
+            }
+          ]
+        },
+        {
+          "id": "fiskesuppe",
+          "tekst": "Fiskesuppe med reker",
+          "konsekvens": "Det alle egentlig har lyst på.",
+          "retning": "husets",
+          "pris_kr": 190,
+          "allergener": [
+            "skalldyr",
+            "fisk",
+            "melk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plass",
+      "type": "plass",
+      "tittel": "Hvor skal gjesten sitte?",
+      "sporsmal": "Gjesten kommer med ferja, og ferja er ikke alltid presis.",
+      "alternativer": [
+        {
+          "id": "gjesten_ved_farmor",
+          "tekst": "Gjesten ved farmor",
+          "konsekvens": "Farmor får noen å snakke med, og de to andre slipper å sitte sammen.",
+          "retning": "inviter",
+          "reise": true,
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "gjesten kommer senere enn bordet"
+            }
+          ]
+        },
+        {
+          "id": "gjesten_i_end",
+          "tekst": "Gjesten i enden av bordet",
+          "konsekvens": "Nær døra, så det er lett å gå tidlig.",
+          "retning": "lat_som",
+          "reise": true,
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "gjesten kommer senere enn bordet"
+            }
+          ]
+        },
+        {
+          "id": "tom_stol",
+          "tekst": "Den ekstra stolen står tom",
+          "konsekvens": "Ingen behøver å forklare noe i kveld.",
+          "retning": "trekk_seg",
+          "reise": false
+        }
+      ]
+    },
+    {
+      "id": "replikk",
+      "type": "replikk",
+      "tittel": "Hva blir sagt?",
+      "sporsmal": "Det står fem tallerkener på bordet. Noen kommer til å se det.",
+      "alternativer": [
+        {
+          "id": "ingenting",
+          "tekst": "Ingen sier noe",
+          "konsekvens": "Middagen går som den pleier, og tallerkenen står der til kaffen.",
+          "retning": "lat_som",
+          "datakobling": [
+            {
+              "tjeneste": "vaer",
+              "effekt": "det er meldt regn hele kvelden, ingen vil ut"
+            }
+          ]
+        },
+        {
+          "id": "spoer_rett",
+          "tekst": "«Er det ikke én for mye her?»",
+          "konsekvens": "Spørsmålet blir stilt, og det kan ikke tas tilbake.",
+          "retning": "snakk_om_det",
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "gjesten må tidlig av gårde for å rekke siste avgang"
+            }
+          ]
+        },
+        {
+          "id": "vent",
+          "tekst": "«Vi venter med å snakke om det.»",
+          "konsekvens": "Alle hører at det finnes noe å snakke om.",
+          "retning": "lat_som",
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "prisen er det konkrete noen kan henge spørsmålet på"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

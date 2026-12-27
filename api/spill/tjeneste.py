@@ -1,0 +1,184 @@
+"""Orkestreringen: fra dagens innhold og dagens data til det siden viser.
+
+Rekkefølgen er fast: hent data, kjør husreglene, scor de gjenstående alternativene med
+modellen (eller husvekten), skriv provenansen, og legg på stemmetallet bare hvis det er talt.
+Scoringen bufres per dag og alternativ, så alle lesere ser samme svar og modellen kalles én gang.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+from . import data as data_modul
+from . import dager as dager_modul
+from . import husregler, konfig as konfig_modul, provenans, stemmer
+from .klient import Beslutningsklient, ModellFeil, lag_klient
+from .lager import Lager, lag_lager
+
+SPORSMAL: dict[str, dict[str, dict]] = {
+    "middag": {
+        "bryt_regel": {"type": "noul", "instructions": "Bryter denne retten en uttalt husregel?"},
+        "landar": {"type": "score", "instructions": "Hvor godt lander retten ved dette bordet?",
+                   "criteria": ["Dårlig", "Ok", "Godt", "Perfekt"]},
+        "kven_vernar": {"type": "choice", "instructions": "Hvem verner dette valget?",
+                        "criteria": {"gjesten": "Gjesten", "farmor": "Farmor", "ingen": "Ingen"}},
+    },
+    "plass": {
+        "konflikt": {"type": "noul", "instructions": "Sitter de to som ikke snakker sammen ved siden av hverandre?"},
+        "spenning": {"type": "score", "instructions": "Hvor spent blir bordet?",
+                     "criteria": ["Rolig", "Litt", "Spenstig", "Høyt"]},
+        "kven_vernar": {"type": "choice", "instructions": "Hvem verner dette valget?",
+                        "criteria": {"gjesten": "Gjesten", "farmor": "Farmor", "ingen": "Ingen"}},
+    },
+    "replikk": {
+        "eskalering": {"type": "score", "instructions": "Hvor mye eskalerer denne replikken?",
+                       "criteria": ["Ingenting", "Litt", "Mye", "Alt"]},
+        "truverdig": {"type": "noul", "instructions": "Er replikken troverdig for denne personen?"},
+        "tema": {"type": "choice", "instructions": "Hvilket tema rører replikken?",
+                 "criteria": {"tallerkenen": "Den ekstra tallerkenen", "prisen": "Prisen", "ingenting": "Ingenting"}},
+    },
+}
+
+STANDARD_SPORSMAL = SPORSMAL["middag"]
+
+
+def _tilstand(dag: dict, beslutning: dict, alternativ: dict, forhold: dict) -> dict:
+    husstand = dag.get("husstand") or {}
+    return {
+        "valg": alternativ.get("tekst", ""),
+        "beslutning": beslutning.get("tittel", ""),
+        "husstand": {
+            "personer": husstand.get("personer"),
+            "allergi": husstand.get("allergi") or [],
+            "budsjett_kr": husstand.get("budsjett_kr"),
+        },
+        "data": {navn: f.verdi for navn, f in forhold.items() if f.ok},
+    }
+
+
+def _scor(lager: Lager, klient: Beslutningsklient, dato: date, innhold: dict, beslutning: dict,
+          alternativ: dict, forhold: dict, konf) -> tuple[dict[str, float] | None, str]:
+    """Modellens svar per spørsmål, bufret per dag og alternativ. None når modellen ikke svarte."""
+    pk = dato.isoformat()
+    rk = f"score:{beslutning['id']}:{alternativ['id']}"
+    bufret = lager.hent("provenans", pk, rk)
+    if bufret and bufret.get("svar"):
+        return dict(bufret["svar"]), str(bufret.get("deployment") or "")
+    sporsmal = SPORSMAL.get(beslutning.get("type", "middag"), STANDARD_SPORSMAL)
+    try:
+        svar = klient.vurder(_tilstand(innhold, beslutning, alternativ, forhold), sporsmal)
+    except ModellFeil:
+        return None, ""
+    lager.sett("provenans", pk, rk, {"svar": svar.sannsynligheter, "deployment": svar.modell,
+                                     "sett": konfig_modul.naa().isoformat(timespec="seconds")})
+    return dict(svar.sannsynligheter), svar.modell
+
+
+def _datakoblinger(alternativ: dict, forhold: dict) -> list[dict]:
+    ut: list[dict] = []
+    for kobling in alternativ.get("datakobling") or []:
+        forhold_ = forhold.get(kobling.get("tjeneste"))
+        if forhold_ and forhold_.ok:
+            ut.append(provenans.datakilde(forhold_.tjeneste, forhold_.verdi, forhold_.enhet,
+                                          forhold_.sett, kobling.get("effekt", "")))
+    return ut
+
+
+def _merknad(alternativ: dict, forhold: dict) -> str | None:
+    mangler = []
+    for kobling in alternativ.get("datakobling") or []:
+        forhold_ = forhold.get(kobling.get("tjeneste"))
+        if not forhold_ or not forhold_.ok:
+            mangler.append(kobling.get("tjeneste", ""))
+    if mangler:
+        return "Ukjent: " + ", ".join(sorted(set(mangler))) + " svarte ikke. Grenen er skrevet på forhånd."
+    return None
+
+
+def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
+              lager: Lager | None = None, naa=None) -> dict:
+    konf = konf or konfig_modul.fra_miljo()
+    klient = klient or lag_klient(konf)
+    lager = lager or lag_lager(konf)
+    naa = naa or konfig_modul.naa()
+    dag = dager_modul.dagens(dato)
+    innhold = dag.innhold
+    husstand = innhold.get("husstand") or {}
+    forhold = data_modul.hent_forhold(innhold, konf)
+
+    motor = {"navn": "Microsoft-Decision-1.1", "deployment": konf.foundry_deployment,
+             "modus": "husregler", "merknad": ""}
+    brukt_modell = False
+    brukt_husvekt = False
+
+    beslutninger = []
+    for beslutning in innhold.get("beslutninger") or []:
+        godkjente, avviste = husregler.vurder(beslutning.get("alternativer") or [], husstand)
+        talt = stemmer.er_talt(konf, dato, naa)
+        telling = stemmer.telling(lager, dato, beslutning["id"], beslutning.get("alternativer") or []) if talt else None
+        alternativer = []
+        for alternativ in godkjente:
+            svar, deployment = _scor(lager, klient, dato, innhold, beslutning, alternativ, forhold, konf)
+            aarsaker: list[dict | None] = list(_datakoblinger(alternativ, forhold))
+            sporsmal = SPORSMAL.get(beslutning.get("type", "middag"), STANDARD_SPORSMAL)
+            if svar:
+                brukt_modell = True
+                for navn, spm in sporsmal.items():
+                    if navn in svar:
+                        aarsaker.append(provenans.modellarsak(spm["instructions"], spm["type"], svar[navn],
+                                                              deployment or konf.foundry_deployment,
+                                                              spm.get("criteria") if isinstance(spm.get("criteria"), list) else None))
+                vekt = None
+            else:
+                brukt_husvekt = True
+                vekt = husregler.husvekt(alternativ, husstand,
+                                         {"gjest_sein": bool(alternativ.get("reise"))})
+                aarsaker.append({"kind": "house", "version": husregler.HUSVEKTER_VERSJON, "weight": vekt})
+            if telling and telling["antall"]:
+                antall = telling["fordeling_antall"].get(alternativ["id"], 0)
+                aarsaker.append(provenans.folkearsak(antall, telling["fordeling"].get(alternativ["id"], 0.0),
+                                                     stemmer.dybde(lager, dato, alternativ.get("retning", alternativ["id"]),
+                                                                   dager_modul.alle())))
+            record = provenans.record(f"{dag.dato.isoformat()}-{beslutning['id']}", alternativ["id"],
+                                      aarsaker, _merknad(alternativ, forhold))
+            alternativer.append({
+                "id": alternativ["id"],
+                "tekst": alternativ["tekst"],
+                "konsekvens": alternativ.get("konsekvens", ""),
+                "retning": alternativ.get("retning", alternativ["id"]),
+                "provenans": record,
+            })
+        beslutninger.append({
+            "id": beslutning["id"],
+            "tittel": beslutning["tittel"],
+            "sporsmal": beslutning.get("sporsmal", ""),
+            "alternativer": alternativer,
+            "avvist": [{"id": a.id, "tekst": a.tekst, "grunn": a.grunn, "regel": a.regel} for a in avviste],
+            "stemmer": {
+                "status": "talt" if talt else ("aapen" if stemmer.er_aapen(konf, dato, naa) else "skjult"),
+                "aapner_kl": konf.stemmer_aapner,
+                "talt_kl": konf.stemmer_telles,
+                "antall": telling["antall"] if telling else None,
+                "fordeling": telling["fordeling"] if telling else None,
+                "retninger": telling["retninger"] if telling else None,
+            },
+        })
+
+    if brukt_modell and brukt_husvekt:
+        motor["modus"] = "blandet"
+        motor["merknad"] = "Noen valg er scoret av modellen, andre av husvekten. Kortet sier hvilken."
+    elif brukt_modell:
+        motor["modus"] = "modell"
+    else:
+        motor["merknad"] = "Modellen svarte ikke. Husvekten avgjorde, og kortet sier det."
+
+    return {
+        "dato": dag.dato.isoformat(),
+        "partisjon": dato.isoformat(),
+        "dag": {"nr": dag.nr, "navn": dag.navn, "tittel": dag.tittel},
+        "prove": dag.prove,
+        "scene": innhold.get("scene") or {},
+        "forhold": [f.som_json() for f in forhold.values()],
+        "beslutninger": beslutninger,
+        "motor": motor,
+    }

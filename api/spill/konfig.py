@@ -1,0 +1,64 @@
+"""Konfigurasjon, lest fra miljøvariabler på serveren.
+
+Ingen hemmelighet og ingen adresse skal finnes i nettleserkoden. Modellen kalles bare herfra,
+med administrert identitet naar den er tilgjengelig.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from datetime import date, datetime, time
+from zoneinfo import ZoneInfo
+
+TIDSSONE = ZoneInfo("Europe/Oslo")
+
+
+@dataclass(frozen=True)
+class Konfig:
+    ki_leverandor: str = "mock"          # azure | mock
+    foundry_endepunkt: str = ""
+    foundry_deployment: str = "dep-decision-1"
+    foundry_nokkel: str = ""
+    lagringskonto: str = ""
+    kontakt: str = "salnikov@gmail.com"
+    stemmer_aapner: str = "16:00"
+    stemmer_telles: str = "18:30"
+    tidsavbrudd_s: float = 8.0
+    maks_modellkall_per_dogn: int = 400
+
+    @property
+    def bruker_modell(self) -> bool:
+        return self.ki_leverandor == "azure" and bool(self.foundry_endepunkt)
+
+
+def _tall(verdi: str, standard: int) -> int:
+    try:
+        return int(verdi)
+    except (TypeError, ValueError):
+        return standard
+
+
+def fra_miljo() -> Konfig:
+    return Konfig(
+        ki_leverandor=(os.environ.get("SPILL_KI_LEVERANDOR") or "mock").strip().lower(),
+        foundry_endepunkt=(os.environ.get("SPILL_FOUNDRY_ENDPOINT") or "").rstrip("/"),
+        foundry_deployment=(os.environ.get("SPILL_FOUNDRY_DEPLOYMENT") or "dep-decision-1").strip(),
+        foundry_nokkel=os.environ.get("SPILL_FOUNDRY_NOKKEL") or "",
+        lagringskonto=(os.environ.get("SPILL_LAGRING_KONTO") or "").strip(),
+        kontakt=(os.environ.get("SPILL_KONTAKT") or "salnikov@gmail.com").strip(),
+        stemmer_aapner=os.environ.get("SPILL_STEMMER_AAPNER") or "16:00",
+        stemmer_telles=os.environ.get("SPILL_STEMMER_TELLES") or "18:30",
+        tidsavbrudd_s=float(_tall(os.environ.get("SPILL_TIDSAVBRUDD", "8"), 8)),
+        maks_modellkall_per_dogn=_tall(os.environ.get("SPILL_MAKS_MODELLKALL", "400"), 400),
+    )
+
+
+def naa() -> datetime:
+    return datetime.now(TIDSSONE)
+
+
+def klokke(dato: date, tid: str) -> datetime:
+    """«18:30» paa en gitt dato, i norsk tid. Haandterer sommer- og vintertid selv."""
+    timer, minutter = (int(del_) for del_ in tid.split(":"))
+    return datetime.combine(dato, time(timer, minutter), tzinfo=TIDSSONE)

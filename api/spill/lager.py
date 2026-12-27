@@ -1,0 +1,91 @@
+"""Lagring: tabeller i spillets egen lagringskonto, eller minne i tester."""
+
+from __future__ import annotations
+
+import threading
+
+
+class Lager:
+    def hent(self, tabell: str, pk: str, rk: str) -> dict | None:
+        raise NotImplementedError
+
+    def sett(self, tabell: str, pk: str, rk: str, data: dict) -> None:
+        raise NotImplementedError
+
+    def skann(self, tabell: str, pk: str) -> list[dict]:
+        raise NotImplementedError
+
+
+class MinneLager(Lager):
+    def __init__(self) -> None:
+        self._data: dict[tuple[str, str, str], dict] = {}
+        self._laas = threading.Lock()
+
+    def hent(self, tabell: str, pk: str, rk: str) -> dict | None:
+        with self._laas:
+            verdi = self._data.get((tabell, pk, rk))
+            return dict(verdi) if verdi else None
+
+    def sett(self, tabell: str, pk: str, rk: str, data: dict) -> None:
+        with self._laas:
+            self._data[(tabell, pk, rk)] = dict(data)
+
+    def skann(self, tabell: str, pk: str) -> list[dict]:
+        with self._laas:
+            return [dict(v) for (t, p, _rk), v in self._data.items() if t == tabell and p == pk]
+
+
+class TabellLager(Lager):
+    """Azure Table storage med administrert identitet. Ingen delt nøkkel."""
+
+    def __init__(self, konto: str) -> None:
+        self.konto = konto
+        self._klienter: dict[str, object] = {}
+        self._laas = threading.Lock()
+
+    def _klient(self, tabell: str):
+        from azure.data.tables import TableClient
+        from azure.identity import DefaultAzureCredential
+
+        with self._laas:
+            if tabell not in self._klienter:
+                self._klienter[tabell] = TableClient(
+                    endpoint=f"https://{self.konto}.table.core.windows.net",
+                    table_name=tabell,
+                    credential=DefaultAzureCredential(),
+                )
+            return self._klienter[tabell]
+
+    def hent(self, tabell: str, pk: str, rk: str) -> dict | None:
+        from azure.core.exceptions import ResourceNotFoundError
+
+        try:
+            entitet = self._klient(tabell).get_entity(partition_key=pk, row_key=rk)
+        except ResourceNotFoundError:
+            return None
+        return {k: v for k, v in entitet.items()
+                if k not in ("PartitionKey", "RowKey", "Timestamp", "etag")}
+
+    def sett(self, tabell: str, pk: str, rk: str, data: dict) -> None:
+        entitet = dict(data)
+        entitet["PartitionKey"] = pk
+        entitet["RowKey"] = rk
+        self._klient(tabell).upsert_entity(entitet)
+
+    def skann(self, tabell: str, pk: str) -> list[dict]:
+        spoersmaal = f"PartitionKey eq '{pk}'"
+        rader = []
+        for entitet in self._klient(tabell).query_entities(spoersmaal):
+            rader.append({k: v for k, v in entitet.items()
+                          if k not in ("PartitionKey", "RowKey", "Timestamp", "etag")})
+        return rader
+
+
+_lager: Lager | None = None
+
+
+def lag_lager(konfig) -> Lager:
+    global _lager
+    if _lager is None:
+        _lager = TabellLager(konfig.lagringskonto) if konfig.lagringskonto else MinneLager()
+    return _lager

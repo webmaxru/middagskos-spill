@@ -1,0 +1,7 @@
+# Azure Functions-appen. Motoren selv bruker bare standardbiblioteket, bortsett fra
+# azure-identity og azure-data-tables som bare importeres naar den kjorer i Azure.
+azure-functions>=1.21,<2
+azure-identity>=1.17,<2
+azure-data-tables>=12.5,<13
+azure-core>=1.30,<2
+tzdata>=2024.1
