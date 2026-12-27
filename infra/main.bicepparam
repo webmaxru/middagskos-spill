@@ -3,7 +3,6 @@ using 'main.bicep'
 
 param prefiks = 'spill'
 param miljo = 'prod'
-param swaLokasjon = 'westeurope'
 param pythonVersjon = '3.12'
 param instansMinneMB = 512
 param maksInstanser = 10
@@ -14,7 +13,9 @@ param kontakt = 'salnikov@gmail.com'
 // Tomt til verktøyet har flyttet til velg.middagskos.no og DNS er klart (docs/DRIFT.md).
 param egetDomene = ''
 
-param swaRepoUrl = 'https://github.com/webmaxru/middagskos-spill'
+// Static Web Appen som nettsiden publiseres til. Malen oppretter ingen ny: abonnementet er over
+// Free-taket paa 10 apper per abonnement. Se docs/DRIFT.md.
+param nettsideNavn = 'pozitiv-swa'
 
 // Den eksisterende Foundry-kontoen i rg-middagskos, og deploymenten som allerede finnes.
 // Spillet oppretter ingen ny ressurs og ingen ny deployment.
