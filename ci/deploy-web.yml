@@ -1,0 +1,66 @@
+# Deployer nettsiden til spillets Static Web App.
+# Krever i miljøet «produksjon»: secret AZURE_STATIC_WEB_APPS_API_TOKEN,
+# variablene SPILL_API_URL og SPILL_NETTSIDE_URL.
+name: Deploy nettside
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: produksjon
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skriv API-adressen inn i config.js
+        env:
+          API_URL: ${{ vars.SPILL_API_URL }}
+        run: |
+          test -n "$API_URL" || { echo "::error::Sett repo-variabelen SPILL_API_URL"; exit 1; }
+          printf 'window.SPILL_API = "%s";\n' "$API_URL" > web/config.js
+
+      - name: Versjoner nettleserfilene
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          for side in Path("web").glob("*.html"):
+              side.write_text(re.sub(r'((?:src|href)="[^"]+\.(?:js|css))(?:\?v=[^"]*)?"',
+                                     lambda m: m[1] + "?v=" + os.environ["GITHUB_SHA"] + '"',
+                                     side.read_text()), encoding="utf-8")
+          PY
+
+      - name: Deploy til Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: web
+          skip_app_build: true
+
+      - name: Kontroller at siden er publisert
+        env:
+          SIDE_URL: ${{ vars.SPILL_NETTSIDE_URL }}
+        run: |
+          if [ -z "$SIDE_URL" ]; then
+            echo "::warning::SPILL_NETTSIDE_URL er ikke satt, hopper over sluttkontrollen."
+            exit 0
+          fi
+          for i in $(seq 1 20); do
+            if curl -fsS --max-time 20 "${SIDE_URL%/}/" | grep -qF "app.js?v=$GITHUB_SHA"; then
+              echo "Siden viser commit $GITHUB_SHA"; exit 0
+            fi
+            echo "Venter på publisering ($i)"; sleep 10
+          done
+          echo "::error::Nettsiden viser ikke ny commit"; exit 1

@@ -1,0 +1,45 @@
+# CI/CD: tester, deretter API, deretter nettsiden. Kalles også manuelt.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tester
+        run: |
+          pip install -r api/requirements-dev.txt
+          python -m pytest -q api/tests
+
+  api:
+    needs: test
+    uses: ./.github/workflows/deploy-api.yml
+    secrets: inherit
+    permissions:
+      contents: read
+      id-token: write
+
+  web:
+    needs: api
+    uses: ./.github/workflows/deploy-web.yml
+    secrets: inherit
+    permissions:
+      contents: read
+      id-token: write

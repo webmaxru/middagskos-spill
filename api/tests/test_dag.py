@@ -1,0 +1,96 @@
+from datetime import date, datetime
+
+import pytest
+
+from spill import konfig as konfig_modul, stemmer, tjeneste
+from spill.klient import MockKlient
+from spill.lager import MinneLager
+
+DATO = date(2027, 3, 21)
+
+
+def _naa(time: int, minutt: int = 0):
+    return datetime(2027, 3, 21, time, minutt, tzinfo=konfig_modul.TIDSSONE)
+
+
+@pytest.fixture()
+def dag(konf, uten_nett):
+    return tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=MinneLager(), naa=_naa(15, 45))
+
+
+def test_tre_beslutninger(dag):
+    assert [b["id"] for b in dag["beslutninger"]] == ["middag", "plass", "replikk"]
+
+
+def test_hvert_alternativ_har_provenans(dag):
+    for beslutning in dag["beslutninger"]:
+        assert len(beslutning["alternativer"]) >= 2
+        for alternativ in beslutning["alternativer"]:
+            record = alternativ["provenans"]
+            assert record["decision_id"].startswith("2027-03-21-")
+            assert record["option_id"] == alternativ["id"]
+            modell = [c for c in record["causes"] if c["kind"] == "model"]
+            assert len(modell) == 3
+            for aarsak in modell:
+                assert aarsak["question"]
+                assert 0.0 <= aarsak["probability"] <= 10.0
+                assert aarsak["band"] in ("lav", "middels", "høy")
+
+
+def test_dataarsak_krever_verdi_og_tid(dag):
+    for beslutning in dag["beslutninger"]:
+        for alternativ in beslutning["alternativer"]:
+            for aarsak in alternativ["provenans"]["causes"]:
+                if aarsak["kind"] == "data":
+                    assert aarsak["value"]
+                    assert aarsak["observed_at"]
+                    assert aarsak["service"]
+
+
+def test_husregelen_avviser_skalldyr(dag):
+    middag = next(b for b in dag["beslutninger"] if b["id"] == "middag")
+    avviste = {a["id"]: a for a in middag["avvist"]}
+    assert "fiskesuppe" in avviste
+    assert avviste["fiskesuppe"]["regel"] == "H01"
+    assert all(a["id"] != "fiskesuppe" for a in middag["alternativer"])
+
+
+def test_manglende_data_gir_merknad(dag):
+    middag = next(b for b in dag["beslutninger"] if b["id"] == "middag")
+    gryte = next(a for a in middag["alternativer"] if a["id"] == "laksegryte")
+    assert gryte["provenans"]["note"].startswith("Ukjent")
+
+
+def test_stemmer_er_skjult_for_seksen(dag):
+    for beslutning in dag["beslutninger"]:
+        assert beslutning["stemmer"]["status"] == "skjult"
+        assert beslutning["stemmer"]["antall"] is None
+
+
+def test_stemmer_er_aapne_klokka_fem(konf, uten_nett):
+    dag = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=MinneLager(), naa=_naa(17))
+    assert all(b["stemmer"]["status"] == "aapen" for b in dag["beslutninger"])
+
+
+def test_talt_dag_har_fordeling(konf, uten_nett):
+    lager = MinneLager()
+    stemmer.stem(lager, konf, DATO, "middag", "laksegryte", "klient-1111", "nonce-1111",
+                 ["laksegryte", "kjottkaker", "rester"], naa=_naa(17))
+    dag = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager, naa=_naa(19))
+    middag = next(b for b in dag["beslutninger"] if b["id"] == "middag")
+    assert middag["stemmer"]["status"] == "talt"
+    assert middag["stemmer"]["antall"] == 1
+    gryte = next(a for a in middag["alternativer"] if a["id"] == "laksegryte")
+    folk = [c for c in gryte["provenans"]["causes"] if c["kind"] == "crowd"]
+    assert folk and folk[0]["votes"] == 1
+
+
+def test_motor_er_modell_med_mock(dag):
+    assert dag["motor"]["modus"] == "modell"
+    assert dag["motor"]["deployment"]
+
+
+def test_ingen_personopplysninger_i_svaret(dag):
+    tekst = str(dag)
+    assert "klient-" not in tekst
+    assert "@" not in tekst
