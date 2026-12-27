@@ -1,0 +1,37 @@
+# Ruller ut spillets infrastruktur med Bicep. Kjør what-if først.
+# Malen oppretter rolletildelinger, så identiteten trenger Role Based Access Control Administrator
+# på ressursgruppen i tillegg til Contributor.
+name: Infrastruktur
+
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "what-if = vis endringer, create = rull ut"
+        type: choice
+        options: [what-if, create]
+        default: what-if
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  bicep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: produksjon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: az deployment group ${{ inputs.modus }}
+        run: |
+          set -euo pipefail
+          az deployment group ${{ inputs.modus }} \
+            --resource-group "${{ vars.SPILL_RESSURSGRUPPE }}" \
+            --name "spill-${{ github.run_number }}" \
+            --parameters infra/main.bicepparam
