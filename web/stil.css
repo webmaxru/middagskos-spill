@@ -1,0 +1,197 @@
+:root {
+  --papir: #fbf7ef;
+  --blekk: #1d1a16;
+  --dempa: #5d564c;
+  --strek: #d8cfc0;
+  --aksent: #7a2e1e;
+  --data: #1f4d5c;
+  --modell: #6b3f7a;
+  --folk: #3f5c2a;
+  --flate: #ffffff;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papir);
+  color: var(--blekk);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+header.topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--strek);
+}
+
+.merke { margin: 0; font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.dato { margin: 0; color: var(--dempa); font-size: 0.95rem; }
+
+main { max-width: 68ch; margin: 0 auto; padding: clamp(1.2rem, 4vw, 2.4rem) clamp(1rem, 4vw, 1.5rem) 3rem; }
+
+h1 { font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem; font-weight: 600; }
+
+.replikk { font-style: italic; color: var(--dempa); margin: 0 0 0.9rem; }
+
+.fortelling { margin: 0 0 1.4rem; }
+
+.forhold { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; padding: 0; }
+
+.forhold li {
+  border: 1px solid var(--strek);
+  background: var(--flate);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.86rem;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.forhold .kilde { color: var(--dempa); }
+
+.beslutning {
+  border-top: 1px solid var(--strek);
+  padding: 1.6rem 0 0.6rem;
+}
+
+.beslutning h2 { font-size: 1.25rem; margin: 0 0 0.2rem; }
+
+.beslutning .sporsmal { margin: 0 0 1rem; color: var(--dempa); }
+
+.alternativer { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+
+.alternativ {
+  background: var(--flate);
+  border: 1px solid var(--strek);
+  border-radius: var(--radius);
+  padding: 0.85rem 0.95rem;
+}
+
+.alternativ.valgt { border-color: var(--aksent); box-shadow: inset 3px 0 0 var(--aksent); }
+
+.alternativ .rad { display: flex; gap: 0.75rem; align-items: flex-start; }
+
+.alternativ button.stem {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  border: 1px solid var(--strek);
+  background: var(--papir);
+  color: var(--blekk);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.alternativ button.stem:hover { border-color: var(--aksent); }
+.alternativ button.stem[aria-pressed="true"] { background: var(--aksent); border-color: var(--aksent); color: #fff; }
+.alternativ button.stem:disabled { opacity: 0.5; cursor: default; }
+
+.alternativ .tekst { font-weight: 600; }
+.alternativ .konsekvens { color: var(--dempa); font-size: 0.95rem; }
+
+.hvorfor {
+  margin-top: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--aksent);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.15rem 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.provenans {
+  margin-top: 0.6rem;
+  border-top: 1px dashed var(--strek);
+  padding-top: 0.6rem;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+}
+
+.provenans[hidden] { display: none; }
+
+.provenans ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+
+.provenans li { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.5rem; }
+
+.provenans .merke {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  padding-top: 0.15rem;
+}
+
+.provenans .merke.data { color: var(--data); }
+.provenans .merke.modell { color: var(--modell); }
+.provenans .merke.folk { color: var(--folk); }
+.provenans .merke.hus { color: var(--dempa); }
+
+.provenans .kreditering { color: var(--dempa); margin: 0.5rem 0 0; font-size: 0.78rem; }
+.provenans .merknad { color: var(--dempa); margin: 0.5rem 0 0; font-size: 0.8rem; }
+
+.avvist { margin-top: 1rem; font-size: 0.88rem; color: var(--dempa); }
+.avvist summary { cursor: pointer; }
+.avvist ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+
+.stemmetallet { margin-top: 0.9rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.86rem; }
+.stemmetallet .soyle { display: grid; gap: 0.25rem; margin-top: 0.4rem; }
+.stemmetallet .soyle div { background: var(--strek); border-radius: 3px; padding: 0.1rem 0.4rem; color: var(--blekk); }
+
+.laster, .feil { color: var(--dempa); }
+.feil { border: 1px solid var(--aksent); border-radius: var(--radius); padding: 0.7rem 0.9rem; }
+
+.sete {
+  margin-top: 2rem;
+  border: 1px solid var(--strek);
+  border-radius: var(--radius);
+  background: var(--flate);
+  padding: 1rem 1.2rem;
+}
+
+.sete h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.sete p { margin: 0; color: var(--dempa); font-size: 0.95rem; }
+
+footer {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 1.5rem) 3rem;
+  border-top: 1px solid var(--strek);
+  color: var(--dempa);
+  font-size: 0.85rem;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+footer p { margin: 0 0 0.5rem; }
+
+:focus-visible { outline: 3px solid var(--aksent); outline-offset: 2px; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papir: #16140f;
+    --blekk: #f2ece1;
+    --dempa: #b3a996;
+    --strek: #3a352c;
+    --flate: #1f1c16;
+    --aksent: #e29a7f;
+    --data: #8fc2d4;
+    --modell: #c6a6d6;
+    --folk: #a8c68a;
+  }
+  .alternativ button.stem[aria-pressed="true"] { color: #16140f; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
