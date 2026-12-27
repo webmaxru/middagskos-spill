@@ -1,0 +1,72 @@
+{
+  "sesong": {
+    "aar": 2027,
+    "fra": "2027-03-21",
+    "til": "2027-03-29"
+  },
+  "dager": [
+    {
+      "nr": 1,
+      "dato": "2027-03-21",
+      "dag": "Palmesøndag",
+      "tittel": "Den første middagen, og den ekstra tallerkenen",
+      "fil": "dag-01.json"
+    },
+    {
+      "nr": 2,
+      "dato": "2027-03-22",
+      "dag": "Mandag",
+      "tittel": "Gjesten som ikke var invitert",
+      "fil": ""
+    },
+    {
+      "nr": 3,
+      "dato": "2027-03-23",
+      "dag": "Tirsdag",
+      "tittel": "Fryseren og restene",
+      "fil": ""
+    },
+    {
+      "nr": 4,
+      "dato": "2027-03-24",
+      "dag": "Onsdag",
+      "tittel": "Butikken, prisen og kvitteringen",
+      "fil": ""
+    },
+    {
+      "nr": 5,
+      "dato": "2027-03-25",
+      "dag": "Skjærtorsdag",
+      "tittel": "Middagen som må være tidlig på grunn av ferja",
+      "fil": ""
+    },
+    {
+      "nr": 6,
+      "dato": "2027-03-26",
+      "dag": "Langfredag",
+      "tittel": "Den stille middagen",
+      "fil": ""
+    },
+    {
+      "nr": 7,
+      "dato": "2027-03-27",
+      "dag": "Påskeaften",
+      "tittel": "Middagen med naboene",
+      "fil": ""
+    },
+    {
+      "nr": 8,
+      "dato": "2027-03-28",
+      "dag": "Første påskedag",
+      "tittel": "Middagen der noen sier sannheten, eller ikke",
+      "fil": ""
+    },
+    {
+      "nr": 9,
+      "dato": "2027-03-29",
+      "dag": "Andre påskedag",
+      "tittel": "Den siste middagen, og tallerkenen",
+      "fil": ""
+    }
+  ]
+}
