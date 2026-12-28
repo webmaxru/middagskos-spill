@@ -1,0 +1,163 @@
+{
+  "nr": 4,
+  "dato": "2027-03-24",
+  "scene": {
+    "aapning": "Handlelisten er skrevet, og kvitteringen ligger i jakkelomma.",
+    "replikk": "«Det kosta meir enn i fjor. Mykje meir.»",
+    "fortelling": "Onsdag, og det skal handles for hele påsken. Prisene har gått opp, og det merkes på en liste som ble skrevet i januar. Ingen i huset har lyst til å være den som sier at noe må utgå, så listen blir stående på kjøleskapet mens alle går forbi den.",
+    "tid": "19:00",
+    "sted": "Molde"
+  },
+  "husstand": {
+    "personer": 5,
+    "allergi": [
+      "skalldyr"
+    ],
+    "budsjett_kr": 200,
+    "senest_ankomst": "19:00",
+    "liker": [
+      "fisk",
+      "gront"
+    ],
+    "tabu": "hva som må utgå av listen"
+  },
+  "data": {
+    "sted": {
+      "navn": "Molde",
+      "lat": 62.7375,
+      "lon": 7.1591
+    },
+    "prisindeks": true
+  },
+  "beslutninger": [
+    {
+      "id": "middag",
+      "type": "middag",
+      "tittel": "Hva handles det til i dag?",
+      "sporsmal": "Prisene har steget, og det skal rekke til fem i dag og fem i morgen.",
+      "alternativer": [
+        {
+          "id": "seifilet",
+          "tekst": "Seifilet med potet og gulrot",
+          "konsekvens": "Fisk til alle, og det er det billigste som fortsatt er ordentlig mat.",
+          "retning": "husets",
+          "pris_kr": 175,
+          "allergener": [
+            "fisk"
+          ],
+          "smak": [
+            "fisk",
+            "gront"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "matprisene har steget siden i fjor"
+            }
+          ]
+        },
+        {
+          "id": "pasta",
+          "tekst": "Pastaret med tomatsaus",
+          "konsekvens": "Billig og mettende, men det smaker ikke påske.",
+          "retning": "husets",
+          "pris_kr": 90,
+          "allergener": [
+            "hvete"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "matprisene har steget siden i fjor"
+            }
+          ]
+        },
+        {
+          "id": "lam",
+          "tekst": "Lammelår, som planlagt",
+          "konsekvens": "Det står øverst på listen, og det er det som gjør at noe annet må utgå.",
+          "retning": "inviter",
+          "pris_kr": 290,
+          "allergener": []
+        },
+        {
+          "id": "fiskesuppe_igjen",
+          "tekst": "Fiskesuppe med reker",
+          "konsekvens": "Det er blitt spurt om to ganger, og svaret har vært nei begge gangene.",
+          "retning": "trekk_seg",
+          "pris_kr": 185,
+          "allergener": [
+            "skalldyr",
+            "fisk",
+            "melk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plass",
+      "type": "plass",
+      "tittel": "Hvem går i butikken?",
+      "sporsmal": "Listen er lang, og det er to dager til påske.",
+      "alternativer": [
+        {
+          "id": "sammen",
+          "tekst": "To går sammen, med listen mellom seg",
+          "konsekvens": "De må bli enige om hva som strykes, og det blir de ikke i butikken.",
+          "retning": "snakk_om_det"
+        },
+        {
+          "id": "mor_alene",
+          "tekst": "Mor går alene, som hun pleier",
+          "konsekvens": "Ingen får vite hva som ble strøket før varene er betalt.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "han_gaar",
+          "tekst": "Han som kom på mandag går",
+          "konsekvens": "Han betaler kanskje selv, og da er det noen andre som eier middagen.",
+          "retning": "inviter",
+          "reise": true
+        }
+      ]
+    },
+    {
+      "id": "replikk",
+      "type": "replikk",
+      "tittel": "Hva blir sagt om kvitteringen?",
+      "sporsmal": "Kvitteringen ligger på benken, og summen står nederst.",
+      "alternativer": [
+        {
+          "id": "legg_bort",
+          "tekst": "Den blir liggende til noen kaster den",
+          "konsekvens": "Alle har sett tallet, og ingen sier det.",
+          "retning": "lat_som",
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "prisene har steget, og kvitteringen viser det"
+            }
+          ]
+        },
+        {
+          "id": "snakk_pris",
+          "tekst": "«Vi må snakke om hva dette koster.»",
+          "konsekvens": "Det blir en samtale om penger midt i påsken.",
+          "retning": "snakk_om_det",
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "prisene har steget, og kvitteringen viser det"
+            }
+          ]
+        },
+        {
+          "id": "betal_selv",
+          "tekst": "Han tilbyr seg å betale",
+          "konsekvens": "Det løser dagen og gjør noe annet verre.",
+          "retning": "inviter"
+        }
+      ]
+    }
+  ]
+}

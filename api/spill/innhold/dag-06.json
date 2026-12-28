@@ -1,0 +1,154 @@
+{
+  "nr": 6,
+  "dato": "2027-03-26",
+  "scene": {
+    "aapning": "Det er stille i huset, og bordet er dekket for fire.",
+    "replikk": "«Skal vi ikkje eta noko varmt?»",
+    "fortelling": "Langfredag, og han reiste i går. Huset er mindre enn det har vært hele uka, og ingen har lyst til å lage mye mat. Tallerkenen som har stått framme siden søndag, står nå i skapet igjen. Det er ingen som har bestemt det, og det er ingen som har sagt det høyt.",
+    "tid": "19:00",
+    "sted": "Molde"
+  },
+  "husstand": {
+    "personer": 4,
+    "allergi": [
+      "skalldyr"
+    ],
+    "budsjett_kr": 100,
+    "senest_ankomst": "19:00",
+    "liker": [
+      "fisk"
+    ],
+    "tabu": "hvorfor tallerkenen ble satt bort"
+  },
+  "data": {
+    "sted": {
+      "navn": "Molde",
+      "lat": 62.7375,
+      "lon": 7.1591
+    },
+    "prisindeks": false
+  },
+  "beslutninger": [
+    {
+      "id": "middag",
+      "type": "middag",
+      "tittel": "Hva blir det i dag?",
+      "sporsmal": "Det er fire i huset, og ingen orker å lage mye.",
+      "alternativer": [
+        {
+          "id": "ovnsbakt_sei",
+          "tekst": "Ovnsbakt sei med potet",
+          "konsekvens": "Enkelt, stille og ferdig på en time.",
+          "retning": "husets",
+          "pris_kr": 95,
+          "allergener": [
+            "fisk"
+          ],
+          "smak": [
+            "fisk"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "vaer",
+              "effekt": "det er klart og kaldt, det går an å gå en tur mens den står i ovnen"
+            }
+          ]
+        },
+        {
+          "id": "graut",
+          "tekst": "Grøt, som på en helt vanlig dag",
+          "konsekvens": "Det er den billigste middagen i uka, og den stilleste.",
+          "retning": "trekk_seg",
+          "pris_kr": 25,
+          "allergener": [
+            "melk"
+          ]
+        },
+        {
+          "id": "fryseren_igjen",
+          "tekst": "Det som er igjen i fryseren",
+          "konsekvens": "Det er fortsatt pakker der, og ingen har lyst til å se datoene.",
+          "retning": "lat_som",
+          "pris_kr": 0,
+          "allergener": [
+            "hvete",
+            "melk"
+          ],
+          "rester": true
+        },
+        {
+          "id": "reker_langfredag",
+          "tekst": "Reker, fordi det er det han ville hatt",
+          "konsekvens": "Det er et minne, ikke en middag, og to i huset kan ikke spise den.",
+          "retning": "snakk_om_det",
+          "pris_kr": 130,
+          "allergener": [
+            "skalldyr"
+          ],
+          "smak": [
+            "fisk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plass",
+      "type": "plass",
+      "tittel": "Hva gjør vi med den femte tallerkenen?",
+      "sporsmal": "Den står i skapet nå, og det er ingen som har bestemt det.",
+      "alternativer": [
+        {
+          "id": "settes_fram",
+          "tekst": "Den settes fram igjen",
+          "konsekvens": "Bordet ser ut som det gjorde på søndag, og ingen spør hvorfor.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "blir_i_skapet",
+          "tekst": "Den blir i skapet",
+          "konsekvens": "Det er en beslutning noen har tatt, og alle merker at den er tatt.",
+          "retning": "trekk_seg"
+        },
+        {
+          "id": "snakke_om_det",
+          "tekst": "Noen sier at den skal stå framme til påske",
+          "konsekvens": "Da er det en avtale, og ikke bare en vane.",
+          "retning": "snakk_om_det"
+        }
+      ]
+    },
+    {
+      "id": "replikk",
+      "type": "replikk",
+      "tittel": "Blir han nevnt i dag?",
+      "sporsmal": "Det er den første middagen på en uke uten ham ved bordet.",
+      "alternativer": [
+        {
+          "id": "ikke_nevn",
+          "tekst": "Ingen nevner ham",
+          "konsekvens": "Middagen går fint, og det er det som er problemet.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "nevn_far",
+          "tekst": "«Far ville likt denne.»",
+          "konsekvens": "Det er sant, og det åpner noe.",
+          "retning": "snakk_om_det",
+          "datakobling": [
+            {
+              "tjeneste": "vaer",
+              "effekt": "det er klart vær, og han likte å gå ut etter mat"
+            }
+          ]
+        },
+        {
+          "id": "ring_ham",
+          "tekst": "Noen ringer ham i stedet for å snakke om ham",
+          "konsekvens": "Telefonen ligger på bordet, og alle hører at det ringer.",
+          "retning": "inviter",
+          "reise": true
+        }
+      ]
+    }
+  ]
+}

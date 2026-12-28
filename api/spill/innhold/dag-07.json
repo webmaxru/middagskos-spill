@@ -1,0 +1,177 @@
+{
+  "nr": 7,
+  "dato": "2027-03-27",
+  "scene": {
+    "aapning": "Naboane kjem klokka seks, og bordet må bli større.",
+    "replikk": "«Korleis går det eigentleg her no?»",
+    "fortelling": "Påskeaften, og naboene er invitert, slik de har vært hver påske. Det er første gang siden januar at huset får gjester som ikke er familie. Han kom tilbake fra ferja i morges, og kofferten står på gjesterommet igjen. Bordet må flyttes ut, og det er flere å ta hensyn til enn noen gang.",
+    "tid": "18:00",
+    "sted": "Molde"
+  },
+  "husstand": {
+    "personer": 7,
+    "allergi": [
+      "skalldyr"
+    ],
+    "budsjett_kr": 300,
+    "senest_ankomst": "18:00",
+    "liker": [
+      "fisk",
+      "gront"
+    ],
+    "tabu": "spørsmålet naboene kommer til å stille"
+  },
+  "data": {
+    "sted": {
+      "navn": "Molde",
+      "lat": 62.7375,
+      "lon": 7.1591
+    },
+    "prisindeks": true,
+    "reise": {
+      "fra": {
+        "latitude": 62.629,
+        "longitude": 7.089
+      },
+      "til": {
+        "latitude": 62.7375,
+        "longitude": 7.1591
+      },
+      "naar": "2027-03-27T09:00:00+01:00"
+    }
+  },
+  "beslutninger": [
+    {
+      "id": "middag",
+      "type": "middag",
+      "tittel": "Hva blir påskemiddagen?",
+      "sporsmal": "Det er sju til bords, og to av dem har ikke vært her siden januar.",
+      "alternativer": [
+        {
+          "id": "lammelaar",
+          "tekst": "Lammelår med poteter og grønnsaker",
+          "konsekvens": "Det er påskemiddagen, og det er det dyreste som står på listen.",
+          "retning": "husets",
+          "pris_kr": 285,
+          "allergener": [],
+          "smak": [
+            "gront"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "matprisene har steget siden i fjor"
+            }
+          ]
+        },
+        {
+          "id": "fiskegryte",
+          "tekst": "Fiskegryte med brød, til alle",
+          "konsekvens": "Det er billigere, og det er den retten ingen kan klage på.",
+          "retning": "husets",
+          "pris_kr": 190,
+          "allergener": [
+            "fisk",
+            "melk",
+            "hvete"
+          ],
+          "smak": [
+            "fisk"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "matprisene har steget siden i fjor"
+            }
+          ]
+        },
+        {
+          "id": "to_retter",
+          "tekst": "To retter, så alle får noe de liker",
+          "konsekvens": "Det blir mye arbeid, og det blir tydelig at huset deler seg i to.",
+          "retning": "inviter",
+          "pris_kr": 300,
+          "allergener": [
+            "fisk",
+            "melk",
+            "hvete"
+          ]
+        },
+        {
+          "id": "reker_pask",
+          "tekst": "Reker og loff, som før i tiden",
+          "konsekvens": "Det er tradisjonen, og det er den ene tingen huset ikke tåler.",
+          "retning": "lat_som",
+          "pris_kr": 270,
+          "allergener": [
+            "skalldyr",
+            "hvete"
+          ],
+          "smak": [
+            "fisk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plass",
+      "type": "plass",
+      "tittel": "Hvor skal alle sitte?",
+      "sporsmal": "Bordet er flyttet ut, og det er sju stoler og en ekstra.",
+      "alternativer": [
+        {
+          "id": "naboene_ytterst",
+          "tekst": "Naboene ytterst, familien samlet",
+          "konsekvens": "Det blir to bord i ett, og alle ser det.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "blandet",
+          "tekst": "Alle blandet, så ingen sitter i sin egen krets",
+          "konsekvens": "Det blir samtaler på tvers, og flere spørsmål enn noen vil ha.",
+          "retning": "inviter",
+          "reise": true
+        },
+        {
+          "id": "han_ved_naboene",
+          "tekst": "Han som kom i dag sitter med naboene",
+          "konsekvens": "Da er det han som må svare på det ingen andre vil svare på.",
+          "retning": "snakk_om_det",
+          "reise": true
+        }
+      ]
+    },
+    {
+      "id": "replikk",
+      "type": "replikk",
+      "tittel": "Hva svarer vi når naboene spør?",
+      "sporsmal": "«Korleis går det eigentleg her no?» blir spurt før maten er kommet på bordet.",
+      "alternativer": [
+        {
+          "id": "det_gaar_fint",
+          "tekst": "«Det går fint.»",
+          "konsekvens": "Det er svaret alle venter på, og ingen tror på det.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "si_som_det_er",
+          "tekst": "«Det er stille. Vi vet ikke helt hva vi gjør.»",
+          "konsekvens": "Det blir stille ved bordet, og så snakker noen om noe annet.",
+          "retning": "snakk_om_det",
+          "datakobling": [
+            {
+              "tjeneste": "vaer",
+              "effekt": "det er meldt regn senere, alle blir sittende"
+            }
+          ]
+        },
+        {
+          "id": "bytt_samtale",
+          "tekst": "Noen spør naboene om noe helt annet",
+          "konsekvens": "Spørsmålet blir hengende, og det kommer igjen senere.",
+          "retning": "trekk_seg"
+        }
+      ]
+    }
+  ]
+}

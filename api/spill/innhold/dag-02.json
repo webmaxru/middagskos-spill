@@ -1,0 +1,169 @@
+{
+  "nr": 2,
+  "dato": "2027-03-22",
+  "scene": {
+    "aapning": "Det ringer på, og ingen har invitert nokon.",
+    "replikk": "«Eg blir til over påske, om det går?» sier han, og ser på skoane sine.",
+    "fortelling": "Mandag, og tallerkenen fra i går står fortsatt i skapet. Han som ringer på, har koffert med seg og kommer rett fra ferja. Det er mor som har sagt at han kan komme. Det er ingen andre som har fått vite det, og nå står han i gangen mens middagen koker.",
+    "tid": "19:00",
+    "sted": "Molde"
+  },
+  "husstand": {
+    "personer": 5,
+    "allergi": [
+      "skalldyr"
+    ],
+    "budsjett_kr": 160,
+    "senest_ankomst": "18:45",
+    "liker": [
+      "fisk",
+      "suppe"
+    ],
+    "tabu": "hvem som inviterte ham"
+  },
+  "data": {
+    "sted": {
+      "navn": "Molde",
+      "lat": 62.7375,
+      "lon": 7.1591
+    },
+    "prisindeks": false
+  },
+  "beslutninger": [
+    {
+      "id": "middag",
+      "type": "middag",
+      "tittel": "Hva blir servert til fem?",
+      "sporsmal": "Han kommer rett fra ferja og har ikke spist siden frokost.",
+      "alternativer": [
+        {
+          "id": "fiskeboller",
+          "tekst": "Fiskeboller i hvit saus med potet",
+          "konsekvens": "Raskt, trygt og nok til fem, men det er barndomsmat og alle vet det.",
+          "retning": "husets",
+          "pris_kr": 120,
+          "allergener": [
+            "fisk",
+            "melk",
+            "hvete"
+          ],
+          "smak": [
+            "fisk"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "vaer",
+              "effekt": "det regner, ingen går ut etter mer"
+            }
+          ]
+        },
+        {
+          "id": "kjottsuppe",
+          "tekst": "Kjøttsuppe med grønnsaker og brød",
+          "konsekvens": "Varmer hele huset, og det går an å spe på til det blir flere.",
+          "retning": "husets",
+          "pris_kr": 95,
+          "allergener": [
+            "hvete",
+            "selleri"
+          ],
+          "smak": [
+            "suppe"
+          ]
+        },
+        {
+          "id": "brodmat",
+          "tekst": "Brødskiver med ost og spekemat",
+          "konsekvens": "Koster nesten ingenting, og ingen behøver å late som det er en middag.",
+          "retning": "trekk_seg",
+          "pris_kr": 60,
+          "allergener": [
+            "hvete",
+            "melk"
+          ]
+        },
+        {
+          "id": "reker",
+          "tekst": "Reker og loff, det han pleide å få",
+          "konsekvens": "Han blir glad, og to i huset må spise noe annet.",
+          "retning": "inviter",
+          "pris_kr": 210,
+          "allergener": [
+            "skalldyr",
+            "hvete"
+          ],
+          "smak": [
+            "fisk"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "vaer",
+              "effekt": "det regner, så det blir ingen tur ut i kveld"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plass",
+      "type": "plass",
+      "tittel": "Hvor skal han sitte?",
+      "sporsmal": "Bordet er dekket for fire, og han står i gangen med kofferten.",
+      "alternativer": [
+        {
+          "id": "ved_mor",
+          "tekst": "Ved siden av mor",
+          "konsekvens": "De to får snakke lavt, og resten av bordet hører at det er noe de ikke vet.",
+          "retning": "inviter",
+          "reise": true
+        },
+        {
+          "id": "ved_dora",
+          "tekst": "I enden, nærmest døra",
+          "konsekvens": "Han sitter der kofferten står, og det ser ut som om han kan gå når som helst.",
+          "retning": "lat_som",
+          "reise": true
+        },
+        {
+          "id": "ved_den_tomme",
+          "tekst": "På plassen som har stått tom siden januar",
+          "konsekvens": "Ingen sier noe, men alle ser hvilken stol han får.",
+          "retning": "snakk_om_det",
+          "reise": true
+        }
+      ]
+    },
+    {
+      "id": "replikk",
+      "type": "replikk",
+      "tittel": "Hva blir sagt om hvor lenge han blir?",
+      "sporsmal": "Han har sagt at han blir til over påske. Ingen har svart.",
+      "alternativer": [
+        {
+          "id": "svar_ja",
+          "tekst": "«Det går fint. Vi finner plass.»",
+          "konsekvens": "Det blir sagt høyt, og da er det bestemt.",
+          "retning": "inviter",
+          "datakobling": [
+            {
+              "tjeneste": "vaer",
+              "effekt": "det er meldt regn hele uka, det blir mye innetid"
+            }
+          ]
+        },
+        {
+          "id": "svar_ingenting",
+          "tekst": "Ingen svarer, og noen tar en potet",
+          "konsekvens": "Han får bo her uten at noen har sagt ja.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "spoer_mor",
+          "tekst": "«Var det du som ba ham?»",
+          "konsekvens": "Spørsmålet går til mor, og hun må svare foran alle.",
+          "retning": "snakk_om_det"
+        }
+      ]
+    }
+  ]
+}

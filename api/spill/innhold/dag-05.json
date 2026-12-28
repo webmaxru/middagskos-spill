@@ -1,0 +1,185 @@
+{
+  "nr": 5,
+  "dato": "2027-03-25",
+  "scene": {
+    "aapning": "Middagen må være ferdig før ferja går.",
+    "replikk": "«Siste avgang er 18:40. Etter det kjem han ikkje heim.»",
+    "fortelling": "Skjærtorsdag, og han som bor her nå skal hjem igjen over fjorden. Ferja går ikke hele kvelden. Bordet må dekkes tidligere enn noen gang, og det betyr at maten må være enklere enn planlagt, og at alle må være enige om det på forhånd.",
+    "tid": "17:30",
+    "sted": "Molde"
+  },
+  "husstand": {
+    "personer": 5,
+    "allergi": [
+      "skalldyr"
+    ],
+    "budsjett_kr": 170,
+    "senest_ankomst": "17:00",
+    "liker": [
+      "fisk",
+      "suppe"
+    ],
+    "tabu": "at noen kanskje ikke kommer tilbake"
+  },
+  "data": {
+    "sted": {
+      "navn": "Molde",
+      "lat": 62.7375,
+      "lon": 7.1591
+    },
+    "prisindeks": false,
+    "reise": {
+      "fra": {
+        "latitude": 62.7375,
+        "longitude": 7.1591
+      },
+      "til": {
+        "latitude": 62.629,
+        "longitude": 7.089
+      },
+      "naar": "2027-03-25T17:00:00+01:00"
+    }
+  },
+  "beslutninger": [
+    {
+      "id": "middag",
+      "type": "middag",
+      "tittel": "Hva rekker vi før ferja?",
+      "sporsmal": "Bordet må være ryddet før 18:30, og maten tar en time.",
+      "alternativer": [
+        {
+          "id": "suppe",
+          "tekst": "Fiskesuppe uten reker, med brød",
+          "konsekvens": "Går raskt, og det er den eneste suppa alle kan spise.",
+          "retning": "husets",
+          "pris_kr": 150,
+          "allergener": [
+            "fisk",
+            "melk",
+            "hvete"
+          ],
+          "smak": [
+            "fisk",
+            "suppe"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "gjesten må tidlig av gårde for å rekke siste avgang"
+            }
+          ]
+        },
+        {
+          "id": "smorbrod",
+          "tekst": "Smørbrød og rester, kaldt",
+          "konsekvens": "Det tar ti minutter, og ingen behøver å skynde seg.",
+          "retning": "trekk_seg",
+          "pris_kr": 40,
+          "allergener": [
+            "hvete",
+            "melk"
+          ],
+          "rester": true
+        },
+        {
+          "id": "kjottkaker_tidlig",
+          "tekst": "Kjøttkaker, men begynne klokka fire",
+          "konsekvens": "Det blir en ordentlig middag, og alle må være hjemme midt på dagen.",
+          "retning": "inviter",
+          "pris_kr": 165,
+          "allergener": [
+            "hvete",
+            "melk",
+            "erter"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "gjesten må tidlig av gårde for å rekke siste avgang"
+            }
+          ]
+        },
+        {
+          "id": "reker_igjen",
+          "tekst": "Reker, fordi det er siste kveld",
+          "konsekvens": "Det er det han helst vil ha, og det er det ene huset ikke tåler.",
+          "retning": "snakk_om_det",
+          "pris_kr": 190,
+          "allergener": [
+            "skalldyr"
+          ],
+          "smak": [
+            "fisk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plass",
+      "type": "plass",
+      "tittel": "Hvor skal kofferten stå?",
+      "sporsmal": "Han reiser om en time, og kofferten står fortsatt i gangen.",
+      "alternativer": [
+        {
+          "id": "i_gangen",
+          "tekst": "Den blir stående i gangen",
+          "konsekvens": "Han går når han går, og ingen følger ham ut.",
+          "retning": "trekk_seg",
+          "reise": true
+        },
+        {
+          "id": "ved_dora",
+          "tekst": "Ved døra, ferdig pakket",
+          "konsekvens": "Det ser ut som om han gleder seg til å dra.",
+          "retning": "lat_som",
+          "reise": true
+        },
+        {
+          "id": "pakkes_sammen",
+          "tekst": "Noen pakker med ham, og går ned til ferja",
+          "konsekvens": "Det tar en halvtime, og det er en halvtime ingen får tilbake.",
+          "retning": "inviter",
+          "reise": true,
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "siste avgang går 18:40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replikk",
+      "type": "replikk",
+      "tittel": "Hva blir sagt før han går?",
+      "sporsmal": "Det er siste kvelden, og alle vet at det er noe som ikke er sagt.",
+      "alternativer": [
+        {
+          "id": "ingenting",
+          "tekst": "«God tur.»",
+          "konsekvens": "Han går, og det blir med det.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "kom_tilbake",
+          "tekst": "«Kom tilbake til påskeaften.»",
+          "konsekvens": "Det er en invitasjon, og den må han svare på.",
+          "retning": "inviter",
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "det går en ferje lørdag morgen"
+            }
+          ]
+        },
+        {
+          "id": "si_det",
+          "tekst": "«Vi skulle sagt det for lenge siden.»",
+          "konsekvens": "Det blir sagt i gangen, med jakka på.",
+          "retning": "snakk_om_det"
+        }
+      ]
+    }
+  ]
+}

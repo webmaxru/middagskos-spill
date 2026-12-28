@@ -1,0 +1,173 @@
+{
+  "nr": 9,
+  "dato": "2027-03-29",
+  "scene": {
+    "aapning": "Siste middag i påsken, og tallerkenen står på bordet igjen.",
+    "replikk": "«Skal denne stå her i morgon også?»",
+    "fortelling": "Andre påskedag, og han reiser i kveld. Det som begynte med en tallerken for mye, slutter med et spørsmål om den skal stå der videre. Huset har snakket om mer i påsken enn på hele vinteren, og ingen vet helt hva som blir stående etter at gjesten har gått.",
+    "tid": "17:30",
+    "sted": "Molde"
+  },
+  "husstand": {
+    "personer": 5,
+    "allergi": [
+      "skalldyr"
+    ],
+    "budsjett_kr": 150,
+    "senest_ankomst": "17:00",
+    "liker": [
+      "fisk",
+      "gront"
+    ],
+    "tabu": "hva som skjer etter at han har dratt"
+  },
+  "data": {
+    "sted": {
+      "navn": "Molde",
+      "lat": 62.7375,
+      "lon": 7.1591
+    },
+    "prisindeks": false,
+    "reise": {
+      "fra": {
+        "latitude": 62.7375,
+        "longitude": 7.1591
+      },
+      "til": {
+        "latitude": 62.629,
+        "longitude": 7.089
+      },
+      "naar": "2027-03-29T17:00:00+01:00"
+    }
+  },
+  "beslutninger": [
+    {
+      "id": "middag",
+      "type": "middag",
+      "tittel": "Hva blir den siste middagen?",
+      "sporsmal": "Det som er igjen skal brukes opp, og han reiser om to timer.",
+      "alternativer": [
+        {
+          "id": "bruke_opp",
+          "tekst": "Alt som er igjen, samlet på ett fat",
+          "konsekvens": "Det ser rotete ut, og det er den ærligste middagen i uka.",
+          "retning": "husets",
+          "pris_kr": 0,
+          "allergener": [
+            "fisk",
+            "melk",
+            "hvete"
+          ],
+          "rester": true
+        },
+        {
+          "id": "fersk_fisk",
+          "tekst": "Fersk fisk, handlet i dag",
+          "konsekvens": "Det er en avslutning, ikke en opprydning.",
+          "retning": "inviter",
+          "pris_kr": 145,
+          "allergener": [
+            "fisk"
+          ],
+          "smak": [
+            "fisk",
+            "gront"
+          ],
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "han må gå før bordet er ryddet"
+            }
+          ]
+        },
+        {
+          "id": "suppe_sist",
+          "tekst": "Suppe på det som er igjen",
+          "konsekvens": "Det går fort, og det smaker mer enn det ser ut som.",
+          "retning": "husets",
+          "pris_kr": 40,
+          "allergener": [
+            "melk",
+            "hvete"
+          ],
+          "smak": [
+            "suppe"
+          ],
+          "rester": true
+        },
+        {
+          "id": "reker_sist",
+          "tekst": "Reker, som en avslutning",
+          "konsekvens": "Det er hans rett, og det er den huset ikke tåler.",
+          "retning": "snakk_om_det",
+          "pris_kr": 160,
+          "allergener": [
+            "skalldyr"
+          ],
+          "smak": [
+            "fisk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plass",
+      "type": "plass",
+      "tittel": "Hva skjer med den femte tallerkenen?",
+      "sporsmal": "«Skal denne stå her i morgon også?»",
+      "alternativer": [
+        {
+          "id": "blir_staaende",
+          "tekst": "Den blir stående",
+          "konsekvens": "Huset fortsetter som før, og det er et valg.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "settes_bort",
+          "tekst": "Den settes bort etter middagen",
+          "konsekvens": "Det er en avslutning, og noen kommer til å gråte av det.",
+          "retning": "snakk_om_det"
+        },
+        {
+          "id": "blir_hans",
+          "tekst": "Den blir hans plass når han kommer",
+          "konsekvens": "Det er en invitasjon som varer lenger enn påsken.",
+          "retning": "inviter",
+          "reise": true
+        }
+      ]
+    },
+    {
+      "id": "replikk",
+      "type": "replikk",
+      "tittel": "Hva blir sagt i døra?",
+      "sporsmal": "Han har kofferten i hånda, og ferja går om tjue minutter.",
+      "alternativer": [
+        {
+          "id": "god_tur",
+          "tekst": "«God tur.»",
+          "konsekvens": "Det er det samme som ble sagt sist, og alle husker hvordan det gikk.",
+          "retning": "trekk_seg"
+        },
+        {
+          "id": "kom_igjen",
+          "tekst": "«Kom til sommeren.»",
+          "konsekvens": "Det er et løfte noen må holde.",
+          "retning": "inviter",
+          "datakobling": [
+            {
+              "tjeneste": "ferje",
+              "effekt": "det går ferje hele sommeren"
+            }
+          ]
+        },
+        {
+          "id": "si_det_naa",
+          "tekst": "«Vi skulle sagt det i januar.»",
+          "konsekvens": "Det blir sagt med kofferten mellom seg.",
+          "retning": "snakk_om_det"
+        }
+      ]
+    }
+  ]
+}

@@ -17,56 +17,56 @@
       "dato": "2027-03-22",
       "dag": "Mandag",
       "tittel": "Gjesten som ikke var invitert",
-      "fil": ""
+      "fil": "dag-02.json"
     },
     {
       "nr": 3,
       "dato": "2027-03-23",
       "dag": "Tirsdag",
       "tittel": "Fryseren og restene",
-      "fil": ""
+      "fil": "dag-03.json"
     },
     {
       "nr": 4,
       "dato": "2027-03-24",
       "dag": "Onsdag",
       "tittel": "Butikken, prisen og kvitteringen",
-      "fil": ""
+      "fil": "dag-04.json"
     },
     {
       "nr": 5,
       "dato": "2027-03-25",
       "dag": "Skjærtorsdag",
       "tittel": "Middagen som må være tidlig på grunn av ferja",
-      "fil": ""
+      "fil": "dag-05.json"
     },
     {
       "nr": 6,
       "dato": "2027-03-26",
       "dag": "Langfredag",
       "tittel": "Den stille middagen",
-      "fil": ""
+      "fil": "dag-06.json"
     },
     {
       "nr": 7,
       "dato": "2027-03-27",
       "dag": "Påskeaften",
       "tittel": "Middagen med naboene",
-      "fil": ""
+      "fil": "dag-07.json"
     },
     {
       "nr": 8,
       "dato": "2027-03-28",
       "dag": "Første påskedag",
       "tittel": "Middagen der noen sier sannheten, eller ikke",
-      "fil": ""
+      "fil": "dag-08.json"
     },
     {
       "nr": 9,
       "dato": "2027-03-29",
       "dag": "Andre påskedag",
       "tittel": "Den siste middagen, og tallerkenen",
-      "fil": ""
+      "fil": "dag-09.json"
     }
   ]
 }
