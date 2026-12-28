@@ -7,6 +7,8 @@ en død API-sti ble stående som en tom side.
 
 from pathlib import Path
 
+import pytest
+
 NETT = Path(__file__).resolve().parents[2] / "web"
 
 
@@ -54,3 +56,50 @@ def test_feil_kan_proeves_igjen():
 def test_svaret_taales_uten_beslutninger():
     js = _les("app.js")
     assert "Array.isArray(data.beslutninger)" in js
+
+
+def test_ingen_leverandornavn_for_besokende():
+    """Besøkende skal se hva som ble vurdert, ikke hvem som vurderte det."""
+    for navn in ("index.html", "app.js"):
+        tekst = _les(navn)
+        for ord_ in ("Foundry", "Microsoft-Decision", "deployment", "mock-1"):
+            assert ord_ not in tekst, f"{navn} nevner «{ord_}»"
+
+
+def test_sporsmalet_og_sannsynligheten_blir_staaende():
+    js = _les("app.js")
+    assert "aarsak.question" in js
+    assert "aarsak.probability" in js
+    assert "aarsak.band" in js
+
+
+def test_forklaringen_finnes():
+    html = _les("index.html")
+    assert 'class="forklaring"' in html
+    assert "Ni kvelder, tre valg hver kveld" in html
+    assert "telles klokka 18:30" in html
+
+
+def test_bildet_og_prompten_er_med():
+    bilde = NETT / "bilder" / "hero.webp"
+    if not bilde.is_file():
+        pytest.skip("hero.webp legges inn manuelt, se web/bilder/PROMPT.md")
+    assert bilde.stat().st_size < 400_000, "bildet skal ikke være tyngre enn at siden laster raskt"
+    prompt = (NETT / "bilder" / "PROMPT.md").read_text(encoding="utf-8")
+    assert "Five plain white plates" in prompt, "prompten skal stå ordrett, ikke som en beskrivelse"
+    assert "3:2" in prompt
+
+
+def test_bildet_har_alt_tekst():
+    html = _les("index.html")
+    assert 'alt="Et dekket spisebord' in html
+    assert 'width="900"' in html and 'height="600"' in html
+
+
+def test_vrien_vises_naar_den_finnes():
+    html = _les("index.html")
+    assert 'id="vri"' in html and 'hidden' in html, "seksjonen skal vaere skjult til den har innhold"
+    js = _les("app.js")
+    assert "data.vri" in js
+    assert "vri.bevis" in js, "verdien som utloeste vrien skal vises"
+    assert 'seksjon.hidden = true' in js, "dager uten vri skal se ut som foer"

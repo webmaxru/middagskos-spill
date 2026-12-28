@@ -1,0 +1,36 @@
+[
+  {
+    "id": "vri-familie-001",
+    "tittel": "Noen ringer fra sykehuset",
+    "tema": "familie",
+    "alvor": 3,
+    "dager": [6, 7, 8],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Telefonen ringer midt i middagen. Hvem tar den?",
+      "alternativer": [
+        {
+          "id": "ta_den",
+          "tekst": "Noen tar telefonen med en gang",
+          "konsekvens": "Middagen blir avbrutt, og det er kanskje riktig.",
+          "retning": "snakk_om_det"
+        },
+        {
+          "id": "la_den_ringe",
+          "tekst": "Den får ringe til den slutter",
+          "konsekvens": "Alle hører den, og ingen sier noe.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "gaa_ut",
+          "tekst": "Den som ringer går ut i gangen og tar den",
+          "konsekvens": "Resten av bordet sitter igjen og venter på ansiktet som kommer tilbake.",
+          "retning": "trekk_seg"
+        }
+      ]
+    },
+    "fortelling": "Telefonen ligger på benken og lyser. Det er et nummer ingen har lagret, og alle kjenner det igjen.",
+    "provenans": "Vrien er en åpning i historien, ikke en tilfeldighet.",
+    "neste": []
+  }
+]

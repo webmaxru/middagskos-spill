@@ -58,6 +58,34 @@ h1 { font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem
 
 .forhold .kilde { color: var(--dempa); }
 
+.forklaring {
+  border: 1px solid var(--strek);
+  background: var(--flate);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0 0 1.6rem;
+}
+
+.forklaring h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.forklaring p { margin: 0; color: var(--dempa); font-size: 0.98rem; }
+
+.hero { margin: 0 0 1.8rem; }
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--strek);
+}
+
+.hero figcaption {
+  margin-top: 0.5rem;
+  color: var(--dempa);
+  font-size: 0.85rem;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 .beslutning {
   border-top: 1px solid var(--strek);
   padding: 1.6rem 0 0.6rem;
@@ -248,3 +276,25 @@ footer p { margin: 0 0 0.5rem; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+.vri {
+  border-left: 3px solid var(--strek);
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  margin: 0 0 1.8rem;
+}
+
+.vri-merke {
+  margin: 0 0 0.3rem;
+  color: var(--dempa);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vri h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.vri-fortelling { margin: 0 0 0.6rem; }
+.vri-provenans { margin: 0 0 0.6rem; color: var(--dempa); font-size: 0.92rem; }
+.vri-bevis, .vri-alternativer { margin: 0.2rem 0 0.8rem; padding-left: 1.1rem; }
+.vri-bevis:empty { display: none; }
+.vri-sporsmal { margin: 0.6rem 0 0.3rem; font-weight: 600; }
+.vri-alternativer li { margin: 0 0 0.35rem; }
