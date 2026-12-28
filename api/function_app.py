@@ -79,14 +79,16 @@ def dag(req: func.HttpRequest) -> func.HttpResponse:
     try:
         dato = _dato(req)
     except ValueError:
-        return _svar({"feil": "Datoen må være på formen 2027-03-21."}, 400)
+        return _svar({"feil": "Datoen må skrives som 2027-03-21."}, 400)
     try:
         dagen = tjeneste.lag_dagen(dato)
-        dagen["paminnelse"] = konfig_modul.fra_miljo().epost_paminnelse
+        konf = konfig_modul.fra_miljo()
+        dagen["pamelding"] = {"aapen": bool(konf.kan_sende_epost),
+                              "klokke": konf.epost_paminnelse}
         return _svar(dagen, 200, maks_alder=60)
     except Exception:
         logging.exception("Klarte ikke å bygge dagen")
-        return _svar({"feil": "Bordet kunne ikke dekkes akkurat nå. Prøv igjen om litt."}, 500)
+        return _svar({"feil": "Vi fikk ikke dekket bordet nå. Prøv igjen om litt."}, 500)
 
 
 @app.route(route="stemme", methods=["POST"])
@@ -106,7 +108,7 @@ def stemme(req: func.HttpRequest) -> func.HttpResponse:
     beslutning = next((b for b in dag.innhold.get("beslutninger") or []
                        if b["id"] == kropp.get("beslutning")), None)
     if not beslutning:
-        return _svar({"feil": "Ukjent beslutning."}, 404)
+        return _svar({"feil": "Vi kjenner ikke igjen det valget."}, 404)
     godkjente, _avviste = tjeneste.husregler.vurder(beslutning.get("alternativer") or [],
                                                     dag.innhold.get("husstand") or {})
     try:
@@ -173,7 +175,7 @@ def paamelding(req: func.HttpRequest) -> func.HttpResponse:
     """Melder på e-post med samtykke. Sender én bekreftelse, ingenting annet."""
     konf = konfig_modul.fra_miljo()
     if not konf.kan_sende_epost:
-        return _svar({"feil": "Påmelding er ikke åpen."}, 404)
+        return _svar({"feil": "Påmeldingen er ikke åpen ennå."}, 404)
     try:
         kropp = req.get_json()
     except ValueError:

@@ -115,3 +115,14 @@ def test_pameldingen_spoer_om_samtykke():
     assert "/paamelding" in js
     assert "samtykke: true" in js
     assert 'id="pamelding-tid"' in html
+
+
+def test_skjemaet_er_skjult_til_pameldingen_er_aapen():
+    """Står påmeldingen stengt, skal ingen se et skjema som ikke virker."""
+    html = _les("index.html")
+    skjema = html[html.index('id="pamelding-skjema"'):]
+    assert "hidden" in skjema.split(">")[0]
+    assert 'id="pamelding-stengt"' in html
+    js = _les("app.js")
+    assert "apen.aapen" in js
+    assert "pameldingSkjema.hidden = false" in js
