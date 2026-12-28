@@ -1,7 +1,7 @@
 [
   {
     "id": "vri-arbeid-001",
-    "tittel": "Sjefen ringer i påska",
+    "tittel": "Sjefen ringer i påsken",
     "tema": "arbeid",
     "alvor": 2,
     "dager": [2, 3],
@@ -15,7 +15,7 @@
         { "id": "betinga", "tekst": "Vi sier ja hvis vakten betales ekstra", "konsekvens": "Det blir en avtale, og litt dårlig stemning.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Sjefen ringer midt i påska og treng nokon på vakt. Stemma i andre enden høyrest ut som om ho alt har bestemt seg.",
+    "fortelling": "Sjefen ringer midt i påsken og trenger noen på vakt. Stemmen i andre enden høres ut som om hun allerede har bestemt seg.",
     "provenans": "Sjefen ringte, og kvelden måtte svare.",
     "neste": ["vri-arbeid-020"]
   },
@@ -38,7 +38,7 @@
         { "tjeneste": "ferje", "effekt": "ferja går tidligere enn vakten slutter" }
       ]
     },
-    "fortelling": "Vakta på skjærtorsdag er flytta, fordi ferja går tidlegare enn vanleg. Det betyr at middagen må flyttast eller vakta byttast.",
+    "fortelling": "Vakta på skjærtorsdag er flyttet, fordi ferja går tidligere enn vanlig. Det betyr at middagen må flyttes eller vakta byttes.",
     "provenans": "Vrien kom fordi ferja går tidligere enn vakten slutter.",
     "neste": []
   },
@@ -57,7 +57,7 @@
         { "id": "feir", "tekst": "Vi sier at det er bra gjort", "konsekvens": "Hun smiler, og det blir en lettere kveld.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Mor har fått innkalling til intervju like etter påske. Ho har lagt papira under avisa, men dei stikk fram.",
+    "fortelling": "Mor har fått innkalling til intervju like etter påske. Hun har lagt papirene under avisa, men de stikker fram.",
     "provenans": "Vrien er en åpning i historien: papirene har ligget under avisa i flere dager.",
     "neste": []
   },
@@ -76,7 +76,7 @@
         { "id": "etterpaa", "tekst": "Etter middagen", "konsekvens": "Det blir sent, men kvelden blir hel.", "retning": "husets" }
       ]
     },
-    "fortelling": "Det er ein rapport som må sendast i kveld, og datamaskina står på kjøkkenbordet. Ingen seier kven som skal ta han.",
+    "fortelling": "Det er en rapport som må sendes i kveld, og datamaskinen står på kjøkkenbordet. Ingen sier hvem som skal ta den.",
     "provenans": "Rapporten måtte sendes i kveld, og noen måtte gjøre det.",
     "neste": []
   },
@@ -95,7 +95,7 @@
         { "id": "sjefen", "tekst": "Vi snakker med sjefen først", "konsekvens": "Det blir en samtale ingen gleder seg til.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Sjukemeldinga går ut rett etter påske, og det ligg eit skjema på benken som ingen har fylt ut.",
+    "fortelling": "Sykemeldingen går ut rett etter påske, og det ligger et skjema på benken som ingen har fylt ut.",
     "provenans": "Vrien er en åpning i historien: skjemaet har ligget der siden fredag.",
     "neste": []
   },
@@ -114,7 +114,7 @@
         { "id": "send", "tekst": "Vi sender middag dit", "konsekvens": "Det blir en porsjon i en boks og en tur ut.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Det er påskevakt på sjukeheimen, og den som har vakt kjem ikkje hjem før midnatt. Bordet må klare seg utan.",
+    "fortelling": "Det er påskevakt på sykehjemmet, og den som har vakt kommer ikke hjem før midnatt. Bordet må klare seg uten.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -133,7 +133,7 @@
         { "id": "seinare", "tekst": "Vi går innom senere", "konsekvens": "Vi rekker det siste, og det er nok.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det har kome melding frå jobben om å møtest etter arbeidstid. Det er ikkje ein fest, berre eit bord og nokre glass.",
+    "fortelling": "Det har kommet melding fra jobben om å møtes etter arbeidstid. Det er ikke en fest, bare et bord og noen glass.",
     "provenans": "Meldingen kom i dag, og kvelden fikk et annet alternativ.",
     "neste": []
   },
@@ -152,7 +152,7 @@
         { "id": "kollega", "tekst": "Vi spør en kollega først", "konsekvens": "Det viser seg at flere har samme tall.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Lønnsslippen viser mindre enn avtalt. Det er ikkje mykje, men det er nok til at nokon legg merke til det.",
+    "fortelling": "Lønnsslippen viser mindre enn avtalt. Det er ikke mye, men det er nok til at noen legger merke til det.",
     "provenans": "Lønnsslippen kom i dag, og tallet stemte ikke.",
     "neste": []
   },
@@ -171,7 +171,7 @@
         { "id": "annen", "tekst": "Vi spør om noen andre kan", "konsekvens": "Det ordner seg, og ingen blir sure.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Vikarbyrået ringer og treng nokon i dag. Det er kort varsel, og dei seier at det berre er nokre timar.",
+    "fortelling": "Vikarbyrået ringer og trenger noen i dag. Det er kort varsel, og de sier at det bare er noen timer.",
     "provenans": "Vikarbyrået ringte, og kvelden måtte svare.",
     "neste": []
   },
@@ -190,7 +190,7 @@
         { "id": "tema", "tekst": "Vi bytter tema", "konsekvens": "Han stopper midt i en setning.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Han fortel om jobben sin ved bordet, meir enn han har sagt på fleire dagar. Det er ingenting stort, berre kvardag.",
+    "fortelling": "Han forteller om jobben sin ved bordet, mer enn han har sagt på flere dager. Det er ingenting stort, bare hverdag.",
     "provenans": "Vrien er en åpning i historien: han begynte å snakke av seg selv.",
     "neste": []
   },
@@ -209,7 +209,7 @@
         { "id": "bort", "tekst": "Vi legger dem bort", "konsekvens": "Gangen blir ryddig, og noe blir borte.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Arbeidskleda heng i gangen og luktar av ute. Dei har hengt der sidan fredag, og ingen har teke dei med vidare.",
+    "fortelling": "Arbeidsklærne henger i gangen og lukter av ute. De har hengt der siden fredag, og ingen har tatt dem med videre.",
     "provenans": "Arbeidsklærne hang i veien da kvelden begynte.",
     "neste": []
   },
@@ -228,7 +228,7 @@
         { "id": "sein", "tekst": "Vi går innom til slutt", "konsekvens": "Vi rekker kaffen, og det holder.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det er påskelunsj på jobben i dag, med egg og appelsin. Alle skal dit, og ingen har spurt om nokon blir med.",
+    "fortelling": "Det er påskelunsj på jobben i dag, med egg og appelsin. Alle skal dit, og ingen har spurt om noen blir med.",
     "provenans": "Påskelunsjen ble holdt i dag, og bordet hjemme måtte vente.",
     "neste": []
   },
@@ -247,7 +247,7 @@
         { "id": "mor", "tekst": "Bare mor får vite det", "konsekvens": "Hun nikker, og resten av bordet fortsetter.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Nokon har sagt opp jobben, og det er berre dei og sjefen som veit det. Papira ligg i ein konvolutt i skuffen.",
+    "fortelling": "Noen har sagt opp jobben, og det er bare de og sjefen som vet det. Papirene ligger i en konvolutt i skuffen.",
     "provenans": "Vrien er en åpning i historien: konvolutten har ligget i skuffen i to dager.",
     "neste": []
   },
@@ -266,7 +266,7 @@
         { "id": "alle", "tekst": "Vi spør alle først", "konsekvens": "Det blir en samtale om sommeren midt i påsken.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Ferieønsket skal leverast i påska, og skjemaet ligg på kjøleskapet. Ingen har skrive noko i det.",
+    "fortelling": "Ferieønsket skal leveres i påsken, og skjemaet ligger på kjøleskapet. Ingen har skrevet noe i det.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -288,7 +288,7 @@
         { "tjeneste": "vaer", "effekt": "det er meldt vind over fjellet" }
       ]
     },
-    "fortelling": "Det er meldt vind, og den som har nattvakt må køyre over fjellet. Veien er open, men det er ikkje sikkert at ho blir det.",
+    "fortelling": "Det er meldt vind, og den som har nattvakt må kjøre over fjellet. Veien er åpen, men det er ikke sikkert at den blir det.",
     "provenans": "Vrien kom fordi det er meldt vind over fjellet.",
     "neste": []
   },
@@ -307,7 +307,7 @@
         { "id": "kven", "tekst": "Vi ser hvem det er først", "konsekvens": "Det avgjør om vi tar den.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Jobbtelefonen ligg på bordet og ringer midt i middagen. Det er tredje gong i kveld, og alle ser på han.",
+    "fortelling": "Jobbtelefonen ligger på bordet og ringer midt i middagen. Det er tredje gang i kveld, og alle ser på ham.",
     "provenans": "Vrien kom fordi kvelden før endte med at huset tok styringen.",
     "neste": []
   },
@@ -327,7 +327,7 @@
         { "id": "spor", "tekst": "Vi spør om jobben betaler", "konsekvens": "Det blir en samtale om hva som er avtalen.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Jobben tilbyr eit kurs, men det kostar noko sjølv. Det står i eit skriv som har lege i sekken sidan før påske.",
+    "fortelling": "Jobben tilbyr et kurs, men det koster noe selv. Det står i et skriv som har ligget i sekken siden før påske.",
     "provenans": "Tilbudet kom i dag, og det koster penger å si ja.",
     "neste": []
   },
@@ -346,7 +346,7 @@
         { "id": "ingen", "tekst": "Ingen sier noe", "konsekvens": "Han legger brevet bort, og middagen fortsetter.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Han har fått tilbod om jobb etter påske, og han fortel det ved bordet utan å gjere noko nummer av det.",
+    "fortelling": "Han har fått tilbud om jobb etter påske, og han forteller det ved bordet uten å gjøre noe nummer av det.",
     "provenans": "Vrien er en åpning i historien: han hadde brevet i jakka da han kom.",
     "neste": []
   },
@@ -365,7 +365,7 @@
         { "id": "fagforening", "tekst": "Vi ringer fagforeningen", "konsekvens": "De har svar, og noen skriver dem ned.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Lønnssamtalen er neste veke, og notata ligg framme. Det er ingen som har spurt kva som skal seiast.",
+    "fortelling": "Lønnssamtalen er neste uke, og notatene ligger framme. Det er ingen som har spurt hva som skal sies.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": []
   },
@@ -384,7 +384,7 @@
         { "id": "ein_dag", "tekst": "Vi bytter bare én dag", "konsekvens": "Det blir en avtale med et smil.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Ein kollega vil bytte vakt i påska, og han spør same dag som bordet er dekt. Det er eit lite spørsmål som krev eit svar.",
+    "fortelling": "En kollega vil bytte vakt i påsken, og han spør samme dag som bordet er dekket. Det er et lite spørsmål som krever et svar.",
     "provenans": "Kollegaen ringte, og kvelden fikk et spørsmål til.",
     "neste": []
   }

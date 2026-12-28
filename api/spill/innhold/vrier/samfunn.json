@@ -15,7 +15,7 @@
         { "id": "vent", "tekst": "Vi lar fristen gå", "konsekvens": "Det blir en purring, og et høyere beløp.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Kommunen har sendt eit skjema om eigedomsskatten, og det skal svarast på før påske. Det ligg på benken med fristen øvst.",
+    "fortelling": "Kommunen har sendt et skjema om eiendomsskatten, og det skal svares på før påske. Det ligger på benken med fristen øverst.",
     "provenans": "Skjemaet kom i dag, og fristen er før påske.",
     "neste": ["vri-samfunn-013"]
   },
@@ -34,7 +34,7 @@
         { "id": "ein", "tekst": "En av oss går", "konsekvens": "Det blir en halv dugnad, og en forklaring.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det er dugnad i borettslaget på laurdag, og lappen heng i oppgangen. Nokon må gå, og ingen har meldt seg.",
+    "fortelling": "Det er dugnad i borettslaget på lørdag, og lappen henger i oppgangen. Noen må gå, og ingen har meldt seg.",
     "provenans": "Vrien er en åpning i historien: lappen har hengt der hele uka.",
     "neste": []
   },
@@ -53,7 +53,7 @@
         { "id": "ingen", "tekst": "Ingen går", "konsekvens": "Det blir en ny innkalling, og en dårligere sak.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "NAV har kalla inn til ein samtale rett etter påske. Brevet ligg i den digitale postkassen, og ingen har nemnt det.",
+    "fortelling": "NAV har kalt inn til en samtale rett etter påske. Brevet ligger i den digitale postkassen, og ingen har nevnt det.",
     "provenans": "Vrien er en åpning i historien: innkallingen kom før påske.",
     "neste": []
   },
@@ -76,7 +76,7 @@
         { "tjeneste": "vaer", "effekt": "turen gjennomføres bare hvis været holder" }
       ]
     },
-    "fortelling": "Skulen sender melding om ein tur i påska, og det kjem an på vêret om dei gjennomfører. Det skal svarast i dag.",
+    "fortelling": "Skolen sender melding om en tur i påsken, og det kommer an på været om de gjennomfører. Det skal svares i dag.",
     "provenans": "Vrien kom fordi været avgjør om turen blir noe av.",
     "neste": []
   },
@@ -98,7 +98,7 @@
         { "tjeneste": "vaer", "effekt": "været stoppet renovasjonen" }
       ]
     },
-    "fortelling": "Søpla skulle vore henta i dag, men bilen kom ikkje. Det står tre sekker ved porten, og det er meldt regn.",
+    "fortelling": "Søpla skulle vært hentet i dag, men bilen kom ikke. Det står tre sekker ved porten, og det er meldt regn.",
     "provenans": "Vrien kom fordi været stoppet renovasjonen.",
     "neste": []
   },
@@ -117,7 +117,7 @@
         { "id": "gi", "tekst": "Vi låner dem videre til noen", "konsekvens": "Det blir en avtale ingen har papir på.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Biblioteket er stengt i påska, og bøkene skulle vore levert. Dei ligg i ein haug ved døra, og ein av dei er nesten lesen ut.",
+    "fortelling": "Biblioteket er stengt i påsken, og bøkene skulle vært levert. De ligger i en haug ved døra, og en av dem er nesten lest ut.",
     "provenans": "Biblioteket stengte, og bøkene ble en sak i kvelden.",
     "neste": []
   },
@@ -136,7 +136,7 @@
         { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Styret blir valgt uten oss.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det skal veljast nytt styre i borettslaget, og det manglar folk. Nokon har spurt om nokon her vil stille.",
+    "fortelling": "Det skal velges nytt styre i borettslaget, og det mangler folk. Noen har spurt om noen her vil stille.",
     "provenans": "Vrien er en åpning i historien: valget ble kunngjort i dag.",
     "neste": []
   },
@@ -156,7 +156,7 @@
         { "id": "ting", "tekst": "Vi gir noe til loddetrekningen", "konsekvens": "Det blir en premie ingen husker hvem ga.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Idrettslaget sel lodd for å få nye mål i hallen. Det er den yngste som har arket med seg, og det er nesten fullt.",
+    "fortelling": "Idrettslaget selger lodd for å få nye mål i hallen. Det er den yngste som har arket med seg, og det er nesten fullt.",
     "provenans": "Loddsalget kom i dag, og arket ligger på bordet.",
     "neste": []
   },
@@ -170,12 +170,12 @@
     "virkning": {
       "sporsmal": "Kirken spør om hjelp. Sier vi ja?",
       "alternativer": [
-        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Det blir noen timer i påska, og det er greit.", "retning": "inviter" },
+        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Det blir noen timer i påsken, og det er greit.", "retning": "inviter" },
         { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir et nei som ingen forklarer.", "retning": "trekk_seg" },
         { "id": "kva", "tekst": "Vi spør hva det gjelder", "konsekvens": "Det viser seg å være kaffe og stoler.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det ringer frå kyrkja, og dei treng nokon til å hjelpe i påska. Det er ikkje eit spørsmål om tru, berre om tid.",
+    "fortelling": "Det ringer fra kirken, og de trenger noen til å hjelpe i påsken. Det er ikke et spørsmål om tro, bare om tid.",
     "provenans": "Telefonen kom fra kirken, og kvelden fikk et spørsmål.",
     "neste": []
   },
@@ -194,7 +194,7 @@
         { "id": "andre", "tekst": "Vi ber noen andre se på dem", "konsekvens": "Det blir en tjeneste og en gjengjeld.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det har kome tre brev i den digitale postkassen, og ingen av dei er opna. Det eine er frå kommunen, dei to andre veit ingen kva er.",
+    "fortelling": "Det har kommet tre brev i den digitale postkassen, og ingen av dem er åpnet. Det ene er fra kommunen, de to andre vet ingen hva er.",
     "provenans": "Brevene kom i dag, og ingen har åpnet dem.",
     "neste": []
   },
@@ -213,7 +213,7 @@
         { "id": "nabo", "tekst": "Vi spør naboen om skyss", "konsekvens": "Det blir en avtale og en takk.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Veien utanfor er gravd opp, og det er lagt ut ei plate over grøfta. Bilen kjem seg ikkje ut, og bussen går frå andre sida.",
+    "fortelling": "Veien utenfor er gravd opp, og det er lagt ut en plate over grøfta. Bilen kommer seg ikke ut, og bussen går fra den andre siden.",
     "provenans": "Veiarbeidet startet i dag, og veien er stengt.",
     "neste": []
   },
@@ -232,7 +232,7 @@
         { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Han sier at det er greit, og går.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Vaktmesteren vil ha ein nøkkel til kjelleren, og han spør om det same kvar gong. Det er ikkje eit stort spørsmål, men det er eit spørsmål.",
+    "fortelling": "Vaktmesteren vil ha en nøkkel til kjelleren, og han spør om det samme hver gang. Det er ikke et stort spørsmål, men det er et spørsmål.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -252,7 +252,7 @@
         { "id": "regnskap", "tekst": "Vi spør noen som kan det", "konsekvens": "Det blir en telefon og et råd.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Skatteoppgjeret har kome, og talet står i appen. Det er ikkje stort, men det er nok til at nokon opnar appen fleire gonger.",
+    "fortelling": "Skatteoppgjøret har kommet, og tallet står i appen. Det er ikke stort, men det er nok til at noen åpner appen flere ganger.",
     "provenans": "Skatteoppgjøret kom i dag, og tallet måtte ses på.",
     "neste": []
   },
@@ -271,7 +271,7 @@
         { "id": "time", "tekst": "En av oss tar en time", "konsekvens": "Det blir kort, men det blir gjort.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Frivilligsentralen treng nokon til å dele ut mat i påska. Det står i annonsen at det berre er eit par timar.",
+    "fortelling": "Frivilligsentralen trenger noen til å dele ut mat i påsken. Det står i annonsen at det bare er et par timer.",
     "provenans": "Vrien er en åpning i historien: annonsen sto i avisa i dag.",
     "neste": []
   },
@@ -290,7 +290,7 @@
         { "id": "passar", "tekst": "Vi sier at det ikke passer", "konsekvens": "Det blir en beskjed og en lettelse.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det er foreldremøte rett etter påske, og innkallingen ligg på kjøleskapet. Ingen har svart på om dei kjem.",
+    "fortelling": "Det er foreldremøte rett etter påske, og innkallingen ligger på kjøleskapet. Ingen har svart på om de kommer.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -310,7 +310,7 @@
         { "id": "utsett", "tekst": "Vi utsetter det", "konsekvens": "Det blir en ny dato etter påske.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Kommunen vil setje inn vassmålar, og det skal skje i påska. Det betyr at nokon må vere heime ein formiddag.",
+    "fortelling": "Kommunen vil sette inn vannmåler, og det skal skje i påsken. Det betyr at noen må være hjemme en formiddag.",
     "provenans": "Vrien kom med brevet om vannmåleren.",
     "neste": ["vri-samfunn-019"]
   },
@@ -329,7 +329,7 @@
         { "id": "nabo", "tekst": "Vi spør naboen hvordan de gjør det", "konsekvens": "Det blir en prat over gjerdet om bøtter.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Det har kome nye posar til matavfall, og dei ligg i postkassen. Kommunen vil at alt skal sorterast frå neste veke.",
+    "fortelling": "Det har kommet nye poser til matavfall, og de ligger i postkassen. Kommunen vil at alt skal sorteres fra neste uke.",
     "provenans": "De nye posene kom i dag, og sorteringen begynner snart.",
     "neste": []
   },
@@ -348,7 +348,7 @@
         { "id": "eit_svar", "tekst": "En av oss svarer alene", "konsekvens": "Det blir ett svar, og det er ikke alles.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Kommunen har sendt ei innbyggarundersøking, og spør kva som er viktig i nærmiljøet. Skjemaet er kort, og ingen har byrja.",
+    "fortelling": "Kommunen har sendt en innbyggerundersøkelse, og spør hva som er viktig i nærmiljøet. Skjemaet er kort, og ingen har begynt.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": []
   },
@@ -367,7 +367,7 @@
         { "id": "vent", "tekst": "Vi lar det stå til", "konsekvens": "Det blir ingen vann til oppvasken.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Kommunen skal skifte ein kum i gata, og vatnet blir stengt nokre timar midt i middagen. Lappen heng i oppgangen.",
+    "fortelling": "Kommunen skal skifte en kum i gata, og vannet blir stengt noen timer midt i middagen. Lappen henger i oppgangen.",
     "provenans": "Vrien er en åpning i historien: lappen om vannstengningen kom i går.",
     "neste": []
   },
@@ -386,7 +386,7 @@
         { "id": "tenkje", "tekst": "Vi tenker på det", "konsekvens": "Det blir et kanskje som blir til et nei.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det skal planleggast 17. mai alt no, og det er sett ned ei gruppe. Nokon har spurt om huset vil vere med.",
+    "fortelling": "Det skal planlegges 17. mai allerede nå, og det er satt ned en gruppe. Noen har spurt om huset vil være med.",
     "provenans": "Vrien er en åpning i historien: invitasjonen kom siste kveld.",
     "neste": []
   }
