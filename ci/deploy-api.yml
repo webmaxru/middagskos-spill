@@ -62,3 +62,18 @@ jobs:
             echo "Venter på oppstart ($i)"; sleep 15
           done
           echo "::error::API-et svarte ikke på /api/helse"; exit 1
+
+      # /api/helse svarer selv når lagringen ikke virker. Denne sjekker stien siden faktisk bruker, og
+      # som skrev provenans til tabellen: en 500 herfra stoppet spillet uten at helsesjekken merket det.
+      - name: Røyktest /api/dag
+        run: |
+          set -euo pipefail
+          VERT=$(az functionapp show -g "${{ vars.SPILL_RESSURSGRUPPE }}" -n "${{ vars.SPILL_FUNKSJONSAPP }}" --query "properties.defaultHostName || defaultHostName" -o tsv)
+          test -n "$VERT" || { echo "::error::Fant ikke vertsnavnet"; exit 1; }
+          SVAR=$(curl -fsS "https://$VERT/api/dag")
+          ANTALL=$(printf '%s' "$SVAR" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["beslutninger"]))' 2>/dev/null || echo 0)
+          if [ "$ANTALL" -lt 3 ]; then
+            echo "::error::/api/dag ga $ANTALL beslutninger, ventet minst 3. Svar: $SVAR"
+            exit 1
+          fi
+          echo "/api/dag svarte med $ANTALL beslutninger"

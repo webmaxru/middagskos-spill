@@ -2,7 +2,30 @@
 
 from __future__ import annotations
 
+import json
 import threading
+from datetime import datetime
+
+# Azure Table storage tar bare skalarer. Strukturerte verdier lagres som JSON, så provenansen kan
+# ligge i samme rad som resten: modellens svar per spørsmål er et objekt, ikke et tall.
+_SKALARER = (str, int, float, bool, bytes, datetime, type(None))
+
+
+def til_tabell(verdi):
+    """Gjør en verdi lagringsbar i en tabellrad."""
+    if isinstance(verdi, _SKALARER):
+        return verdi
+    return json.dumps(verdi, ensure_ascii=False, sort_keys=True)
+
+
+def fra_tabell(verdi):
+    """Les tilbake en verdi som ble lagret med til_tabell."""
+    if isinstance(verdi, str) and verdi[:1] in ("{", "["):
+        try:
+            return json.loads(verdi)
+        except ValueError:
+            return verdi
+    return verdi
 
 
 class Lager:
@@ -63,11 +86,11 @@ class TabellLager(Lager):
             entitet = self._klient(tabell).get_entity(partition_key=pk, row_key=rk)
         except ResourceNotFoundError:
             return None
-        return {k: v for k, v in entitet.items()
+        return {k: fra_tabell(v) for k, v in entitet.items()
                 if k not in ("PartitionKey", "RowKey", "Timestamp", "etag")}
 
     def sett(self, tabell: str, pk: str, rk: str, data: dict) -> None:
-        entitet = dict(data)
+        entitet = {navn: til_tabell(verdi) for navn, verdi in data.items()}
         entitet["PartitionKey"] = pk
         entitet["RowKey"] = rk
         self._klient(tabell).upsert_entity(entitet)
@@ -76,7 +99,7 @@ class TabellLager(Lager):
         spoersmaal = f"PartitionKey eq '{pk}'"
         rader = []
         for entitet in self._klient(tabell).query_entities(spoersmaal):
-            rader.append({k: v for k, v in entitet.items()
+            rader.append({k: fra_tabell(v) for k, v in entitet.items()
                           if k not in ("PartitionKey", "RowKey", "Timestamp", "etag")})
         return rader
 
