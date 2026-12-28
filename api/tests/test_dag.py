@@ -85,6 +85,24 @@ def test_talt_dag_har_fordeling(konf, uten_nett):
     assert folk and folk[0]["votes"] == 1
 
 
+def test_avvist_alternativ_kan_inspiseres(dag):
+    middag = next(b for b in dag["beslutninger"] if b["id"] == "middag")
+    avvist = next(a for a in middag["avvist"] if a["id"] == "fiskesuppe")
+    regler = [c for c in avvist["provenans"]["causes"] if c["kind"] == "rule"]
+    assert regler and regler[0]["rule"] == "H01"
+    kilder = [c for c in avvist["provenans"]["causes"] if c["kind"] == "data"]
+    assert kilder, "allergiregelen skal vise hvilken verdi som felte retten"
+    assert kilder[0]["service"] == "matvaretabellen"
+    assert kilder[0]["observed_at"]
+    assert avvist["provenans"]["credits"]
+
+
+def test_avklaringstid_er_halv_sju(dag):
+    for beslutning in dag["beslutninger"]:
+        assert beslutning["stemmer"]["talt_kl"] == "18:30"
+        assert beslutning["stemmer"]["aapner_kl"] == "16:00"
+
+
 def test_motor_er_modell_med_mock(dag):
     assert dag["motor"]["modus"] == "modell"
     assert dag["motor"]["deployment"]

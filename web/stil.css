@@ -144,6 +144,9 @@ h1 { font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem
 .avvist { margin-top: 1rem; font-size: 0.88rem; color: var(--dempa); }
 .avvist summary { cursor: pointer; }
 .avvist ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.avvist li { margin-bottom: 0.8rem; }
+.avvistgrunn { margin: 0 0 0.2rem; }
+.avvist .provenans { border-top: 1px solid var(--strek); }
 
 .stemmetallet { margin-top: 0.9rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.86rem; }
 .stemmetallet .soyle { display: grid; gap: 0.25rem; margin-top: 0.4rem; }

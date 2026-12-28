@@ -95,6 +95,30 @@ def _merknad(alternativ: dict, forhold: dict) -> str | None:
     return None
 
 
+def _avviste_provenans(avviste, alle_alternativer: list[dict], husstand: dict,
+                        beslutning_id: str, dag_dato: str) -> list[dict]:
+    """Også det som ble valgt bort skal kunne inspiseres: hvilken regel, og hvilken verdi."""
+    ut = []
+    for avvist in avviste:
+        original = next((o for o in alle_alternativer if o["id"] == avvist.id), {})
+        aarsaker: list[dict | None] = []
+        if avvist.regel == "H01":
+            egne = {a.lower() for a in original.get("allergener") or []}
+            husets = {a.lower() for a in husstand.get("allergi") or []}
+            for allergen in sorted(egne & husets):
+                kilde = data_modul.allergen_kilde(allergen)
+                if kilde.ok:
+                    aarsaker.append(provenans.datakilde("matvaretabellen", kilde.verdi, "", kilde.sett,
+                                                        "retten kan ikke serveres i dette huset", "H01"))
+        tekst = avvist.grunn
+        if tekst.startswith(avvist.regel + ": "):
+            tekst = tekst[len(avvist.regel) + 2:]
+        aarsaker.append({"kind": "rule", "rule": avvist.regel, "text": tekst})
+        ut.append({"id": avvist.id, "tekst": avvist.tekst, "grunn": avvist.grunn, "regel": avvist.regel,
+                   "provenans": provenans.record(f"{dag_dato}-{beslutning_id}", avvist.id, aarsaker)})
+    return ut
+
+
 def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
               lager: Lager | None = None, naa=None) -> dict:
     konf = konf or konfig_modul.fra_miljo()
@@ -153,7 +177,8 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
             "tittel": beslutning["tittel"],
             "sporsmal": beslutning.get("sporsmal", ""),
             "alternativer": alternativer,
-            "avvist": [{"id": a.id, "tekst": a.tekst, "grunn": a.grunn, "regel": a.regel} for a in avviste],
+            "avvist": _avviste_provenans(avviste, beslutning.get("alternativer") or [], husstand,
+                                          beslutning["id"], dag.dato.isoformat()),
             "stemmer": {
                 "status": "talt" if talt else ("aapen" if stemmer.er_aapen(konf, dato, naa) else "skjult"),
                 "aapner_kl": konf.stemmer_aapner,
