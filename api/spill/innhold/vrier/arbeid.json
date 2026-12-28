@@ -1,0 +1,391 @@
+[
+  {
+    "id": "vri-arbeid-001",
+    "tittel": "Sjefen ringer i påska",
+    "tema": "arbeid",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": 400,
+      "sporsmal": "Sjefen vil ha noen på vakt. Sier vi ja?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Kvelden blir kort, og pengene kommer senere.", "retning": "trekk_seg" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir stillere i telefonen, og ingen sier mer.", "retning": "husets" },
+        { "id": "betinga", "tekst": "Vi sier ja hvis vakten betales ekstra", "konsekvens": "Det blir en avtale, og litt dårlig stemning.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Sjefen ringer midt i påska og treng nokon på vakt. Stemma i andre enden høyrest ut som om ho alt har bestemt seg.",
+    "provenans": "Sjefen ringte, og kvelden måtte svare.",
+    "neste": ["vri-arbeid-020"]
+  },
+  {
+    "id": "vri-arbeid-002",
+    "tittel": "Vakten kolliderer med ferja",
+    "tema": "arbeid",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "data", "tjeneste": "ferje" },
+    "virkning": {
+      "budsjett_endring_kr": -150,
+      "sporsmal": "Vakten kolliderer med ferja. Hva gjør vi?",
+      "alternativer": [
+        { "id": "bytt", "tekst": "Vi bytter vakt", "konsekvens": "Noen andre tar den, og middagen blir som planlagt.", "retning": "husets" },
+        { "id": "gaa", "tekst": "Vi går tidligere og rekker ferja", "konsekvens": "Middagen blir kald, og det merkes.", "retning": "trekk_seg" },
+        { "id": "bli", "tekst": "Vi blir hjemme", "konsekvens": "Det blir en ledig vakt noen andre må ta.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "ferje", "effekt": "ferja går tidligere enn vakten slutter" }
+      ]
+    },
+    "fortelling": "Vakta på skjærtorsdag er flytta, fordi ferja går tidlegare enn vanleg. Det betyr at middagen må flyttast eller vakta byttast.",
+    "provenans": "Vrien kom fordi ferja går tidligere enn vakten slutter.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-003",
+    "tittel": "Mor har fått intervju",
+    "tema": "arbeid",
+    "alvor": 3,
+    "dager": [5, 6, 8],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Mor skal på intervju etter påske. Snakker vi om det?",
+      "alternativer": [
+        { "id": "snakk", "tekst": "Vi spør og hun forteller", "konsekvens": "Det blir en samtale om noe som kan bli annerledes.", "retning": "snakk_om_det" },
+        { "id": "la_ho", "tekst": "Vi lar henne ta det selv", "konsekvens": "Papirene blir liggende under avisa.", "retning": "lat_som" },
+        { "id": "feir", "tekst": "Vi sier at det er bra gjort", "konsekvens": "Hun smiler, og det blir en lettere kveld.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Mor har fått innkalling til intervju like etter påske. Ho har lagt papira under avisa, men dei stikk fram.",
+    "provenans": "Vrien er en åpning i historien: papirene har ligget under avisa i flere dager.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-004",
+    "tittel": "Noen må jobbe i kveld",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Noen må jobbe i kveld. Hvor sitter de?",
+      "alternativer": [
+        { "id": "rommet", "tekst": "På rommet med døra igjen", "konsekvens": "Middagen går videre uten dem.", "retning": "trekk_seg" },
+        { "id": "bordet", "tekst": "Ved bordet, mellom tallerkenene", "konsekvens": "Alle ser skjermen, og ingen ser den.", "retning": "lat_som" },
+        { "id": "etterpaa", "tekst": "Etter middagen", "konsekvens": "Det blir sent, men kvelden blir hel.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Det er ein rapport som må sendast i kveld, og datamaskina står på kjøkkenbordet. Ingen seier kven som skal ta han.",
+    "provenans": "Rapporten måtte sendes i kveld, og noen måtte gjøre det.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-005",
+    "tittel": "Sykemeldingen går ut",
+    "tema": "arbeid",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Sykemeldingen går ut etter påske. Ringer vi legen før?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer og avtaler", "konsekvens": "Det blir en telefon, og en dato å forholde seg til.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter til over påske", "konsekvens": "Skjemaet blir liggende, og fristen kommer nærmere.", "retning": "lat_som" },
+        { "id": "sjefen", "tekst": "Vi snakker med sjefen først", "konsekvens": "Det blir en samtale ingen gleder seg til.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Sjukemeldinga går ut rett etter påske, og det ligg eit skjema på benken som ingen har fylt ut.",
+    "provenans": "Vrien er en åpning i historien: skjemaet har ligget der siden fredag.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-006",
+    "tittel": "Påskevakt på sykehjemmet",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [6, 7],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Noen har påskevakt. Hvem lager middag?",
+      "alternativer": [
+        { "id": "dei_heime", "tekst": "De som er hjemme lager mat", "konsekvens": "Det blir enkel mat, og det er greit.", "retning": "husets" },
+        { "id": "bytt", "tekst": "Vakten blir byttet", "konsekvens": "Noen andre må jobbe, og det sies ikke høyt.", "retning": "trekk_seg" },
+        { "id": "send", "tekst": "Vi sender middag dit", "konsekvens": "Det blir en porsjon i en boks og en tur ut.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Det er påskevakt på sjukeheimen, og den som har vakt kjem ikkje hjem før midnatt. Bordet må klare seg utan.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-007",
+    "tittel": "Kollegaene vil møtes",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Kollegaene vil møtes i kveld. Går vi?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi går", "konsekvens": "Middagen blir sen, og det blir mye prat.", "retning": "inviter" },
+        { "id": "bli", "tekst": "Vi blir hjemme", "konsekvens": "Det blir en rolig kveld, og en melding ingen svarer på.", "retning": "trekk_seg" },
+        { "id": "seinare", "tekst": "Vi går innom senere", "konsekvens": "Vi rekker det siste, og det er nok.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det har kome melding frå jobben om å møtest etter arbeidstid. Det er ikkje ein fest, berre eit bord og nokre glass.",
+    "provenans": "Meldingen kom i dag, og kvelden fikk et annet alternativ.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-008",
+    "tittel": "Lønnsslippen viser feil",
+    "tema": "arbeid",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Lønnsslippen stemmer ikke. Sier vi fra?",
+      "alternativer": [
+        { "id": "si_fra", "tekst": "Vi sier fra med en gang", "konsekvens": "Det blir rettet opp, og det tar tid.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter til neste lønning", "konsekvens": "Det blir en liten sum ingen glemmer.", "retning": "lat_som" },
+        { "id": "kollega", "tekst": "Vi spør en kollega først", "konsekvens": "Det viser seg at flere har samme tall.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Lønnsslippen viser mindre enn avtalt. Det er ikkje mykje, men det er nok til at nokon legg merke til det.",
+    "provenans": "Lønnsslippen kom i dag, og tallet stemte ikke.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-009",
+    "tittel": "Vikarbyrået ringer",
+    "tema": "arbeid",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Vikarbyrået trenger noen i dag. Tar vi det?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Det blir noen timer, og middagen blir sen.", "retning": "trekk_seg" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir en rolig kveld, og en telefon til.", "retning": "husets" },
+        { "id": "annen", "tekst": "Vi spør om noen andre kan", "konsekvens": "Det ordner seg, og ingen blir sure.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Vikarbyrået ringer og treng nokon i dag. Det er kort varsel, og dei seier at det berre er nokre timar.",
+    "provenans": "Vikarbyrået ringte, og kvelden måtte svare.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-010",
+    "tittel": "Han snakker om jobben sin",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [2, 3, 9],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Han forteller om jobben sin. Spør vi mer?",
+      "alternativer": [
+        { "id": "spor", "tekst": "Vi spør og han fortsetter", "konsekvens": "Det blir en vanlig samtale, og det er lenge siden.", "retning": "snakk_om_det" },
+        { "id": "lytt", "tekst": "Vi lar ham fortelle", "konsekvens": "Han snakker ferdig, og det er nok.", "retning": "inviter" },
+        { "id": "tema", "tekst": "Vi bytter tema", "konsekvens": "Han stopper midt i en setning.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Han fortel om jobben sin ved bordet, meir enn han har sagt på fleire dagar. Det er ingenting stort, berre kvardag.",
+    "provenans": "Vrien er en åpning i historien: han begynte å snakke av seg selv.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-011",
+    "tittel": "Arbeidsklærne i gangen",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.1 },
+    "virkning": {
+      "sporsmal": "Arbeidsklærne henger i gangen. Vasker vi dem?",
+      "alternativer": [
+        { "id": "vaske", "tekst": "Vi vasker dem", "konsekvens": "Det tar en kveld, og lukta blir borte.", "retning": "husets" },
+        { "id": "henge", "tekst": "De får henge", "konsekvens": "De henger der til over påske.", "retning": "lat_som" },
+        { "id": "bort", "tekst": "Vi legger dem bort", "konsekvens": "Gangen blir ryddig, og noe blir borte.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Arbeidskleda heng i gangen og luktar av ute. Dei har hengt der sidan fredag, og ingen har teke dei med vidare.",
+    "provenans": "Arbeidsklærne hang i veien da kvelden begynte.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-012",
+    "tittel": "Påskelunsj på jobben",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Det er påskelunsj på jobben. Går vi?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi går", "konsekvens": "Det blir en time med prat og appelsin.", "retning": "inviter" },
+        { "id": "bli", "tekst": "Vi blir hjemme", "konsekvens": "Det blir stille, og det er greit.", "retning": "trekk_seg" },
+        { "id": "sein", "tekst": "Vi går innom til slutt", "konsekvens": "Vi rekker kaffen, og det holder.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det er påskelunsj på jobben i dag, med egg og appelsin. Alle skal dit, og ingen har spurt om nokon blir med.",
+    "provenans": "Påskelunsjen ble holdt i dag, og bordet hjemme måtte vente.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-013",
+    "tittel": "Noen har sagt opp jobben",
+    "tema": "arbeid",
+    "alvor": 3,
+    "dager": [6, 7],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Noen har sagt opp jobben. Sier vi det ved bordet?",
+      "alternativer": [
+        { "id": "si", "tekst": "Vi sier det", "konsekvens": "Det blir en samtale alle må forholde seg til.", "retning": "snakk_om_det" },
+        { "id": "vent", "tekst": "Vi venter", "konsekvens": "Det blir liggende, og alle merker at noe er annerledes.", "retning": "lat_som" },
+        { "id": "mor", "tekst": "Bare mor får vite det", "konsekvens": "Hun nikker, og resten av bordet fortsetter.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Nokon har sagt opp jobben, og det er berre dei og sjefen som veit det. Papira ligg i ein konvolutt i skuffen.",
+    "provenans": "Vrien er en åpning i historien: konvolutten har ligget i skuffen i to dager.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-014",
+    "tittel": "Ferieønsket skal leveres",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Ferieønsket skal leveres. Hva skriver vi?",
+      "alternativer": [
+        { "id": "lever", "tekst": "Vi fyller det ut og sender det", "konsekvens": "Det blir gjort, og sommeren får en plan.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter til vi vet mer", "konsekvens": "Fristen går, og det blir en plass i køen.", "retning": "lat_som" },
+        { "id": "alle", "tekst": "Vi spør alle først", "konsekvens": "Det blir en samtale om sommeren midt i påsken.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Ferieønsket skal leverast i påska, og skjemaet ligg på kjøleskapet. Ingen har skrive noko i det.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-015",
+    "tittel": "Nattvakten og været",
+    "tema": "arbeid",
+    "alvor": 2,
+    "dager": [6, 7],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Noen har nattvakt, og det er meldt vind. Kjører de?",
+      "alternativer": [
+        { "id": "kjore", "tekst": "De kjører", "konsekvens": "Det går bra, men ingen sover godt.", "retning": "husets" },
+        { "id": "buss", "tekst": "De tar bussen", "konsekvens": "Det tar lengre tid, og vakten begynner senere.", "retning": "trekk_seg" },
+        { "id": "bytt", "tekst": "Vakten blir byttet", "konsekvens": "Noen andre tar den, og det sies ikke mer om det.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er meldt vind over fjellet" }
+      ]
+    },
+    "fortelling": "Det er meldt vind, og den som har nattvakt må køyre over fjellet. Veien er open, men det er ikkje sikkert at ho blir det.",
+    "provenans": "Vrien kom fordi det er meldt vind over fjellet.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-016",
+    "tittel": "Jobbtelefonen ringer",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "stemme", "retning": "husets" },
+    "virkning": {
+      "sporsmal": "Jobbtelefonen ringer under middagen. Tar vi den?",
+      "alternativer": [
+        { "id": "ta", "tekst": "Vi tar den", "konsekvens": "Middagen stopper, og samtalen tar over.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar den ligge", "konsekvens": "Den ringer til den slutter, og det blir stille.", "retning": "trekk_seg" },
+        { "id": "kven", "tekst": "Vi ser hvem det er først", "konsekvens": "Det avgjør om vi tar den.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Jobbtelefonen ligg på bordet og ringer midt i middagen. Det er tredje gong i kveld, og alle ser på han.",
+    "provenans": "Vrien kom fordi kvelden før endte med at huset tok styringen.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-017",
+    "tittel": "Kurset med egenandel",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -200,
+      "sporsmal": "Jobben tilbyr et kurs med egenandel. Tar vi det?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi tar det", "konsekvens": "Det koster penger og gir noe tilbake senere.", "retning": "husets" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Skrivet blir liggende i sekken.", "retning": "trekk_seg" },
+        { "id": "spor", "tekst": "Vi spør om jobben betaler", "konsekvens": "Det blir en samtale om hva som er avtalen.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Jobben tilbyr eit kurs, men det kostar noko sjølv. Det står i eit skriv som har lege i sekken sidan før påske.",
+    "provenans": "Tilbudet kom i dag, og det koster penger å si ja.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-018",
+    "tittel": "Han har fått jobb etter påske",
+    "tema": "arbeid",
+    "alvor": 2,
+    "dager": [3, 4, 8, 9],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Han har fått jobb etter påske. Hva sier vi?",
+      "alternativer": [
+        { "id": "gratulerer", "tekst": "Vi sier gratulerer", "konsekvens": "Det blir en lettere stemning, og alle spør litt.", "retning": "inviter" },
+        { "id": "kvar", "tekst": "Vi spør hvor jobben er", "konsekvens": "Svaret avgjør hvor langt unna han kommer til å være.", "retning": "snakk_om_det" },
+        { "id": "ingen", "tekst": "Ingen sier noe", "konsekvens": "Han legger brevet bort, og middagen fortsetter.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Han har fått tilbod om jobb etter påske, og han fortel det ved bordet utan å gjere noko nummer av det.",
+    "provenans": "Vrien er en åpning i historien: han hadde brevet i jakka da han kom.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-019",
+    "tittel": "Lønnssamtalen",
+    "tema": "arbeid",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "sporsmal": "Lønnssamtalen er neste uke. Forbereder vi den i kveld?",
+      "alternativer": [
+        { "id": "forebu", "tekst": "Vi går gjennom tallene", "konsekvens": "Det blir en kveld med papir og argumenter.", "retning": "husets" },
+        { "id": "nei", "tekst": "Vi tar det som det kommer", "konsekvens": "Det blir en kort samtale uten forberedelse.", "retning": "lat_som" },
+        { "id": "fagforening", "tekst": "Vi ringer fagforeningen", "konsekvens": "De har svar, og noen skriver dem ned.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Lønnssamtalen er neste veke, og notata ligg framme. Det er ingen som har spurt kva som skal seiast.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  },
+  {
+    "id": "vri-arbeid-020",
+    "tittel": "Kollegaen vil bytte vakt",
+    "tema": "arbeid",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "En kollega vil bytte vakt. Bytter vi?",
+      "alternativer": [
+        { "id": "bytt", "tekst": "Vi bytter", "konsekvens": "Kvelden blir annerledes, og noen skylder oss en tjeneste.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir et nei som ingen forklarer.", "retning": "trekk_seg" },
+        { "id": "ein_dag", "tekst": "Vi bytter bare én dag", "konsekvens": "Det blir en avtale med et smil.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Ein kollega vil bytte vakt i påska, og han spør same dag som bordet er dekt. Det er eit lite spørsmål som krev eit svar.",
+    "provenans": "Kollegaen ringte, og kvelden fikk et spørsmål til.",
+    "neste": []
+  }
+]

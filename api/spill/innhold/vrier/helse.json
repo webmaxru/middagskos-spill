@@ -1,0 +1,390 @@
+[
+  {
+    "id": "vri-helse-001",
+    "tittel": "Prøvesvarene har kommet",
+    "tema": "helse",
+    "alvor": 3,
+    "dager": [3, 4],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Prøvesvarene har kommet. Åpner vi dem nå?",
+      "alternativer": [
+        { "id": "opne", "tekst": "Vi åpner dem nå", "konsekvens": "Alle ser på konvolutten, og noen leser høyt.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter til etter middag", "konsekvens": "Konvolutten blir liggende, og kvelden blir lang.", "retning": "lat_som" },
+        { "id": "ring", "tekst": "Vi ringer legen først", "konsekvens": "Det blir en telefon før noen åpner noe.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Prøvesvara frå fastlegen har kome i posten, og konvolutten ligg på benken med namnet ut. Ingen har opna han.",
+    "provenans": "Vrien er en åpning i historien: svarene kom i dag.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-002",
+    "tittel": "Farmor har vondt i ryggen",
+    "tema": "helse",
+    "alvor": 2,
+    "dager": [1, 2],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Farmor har vondt i ryggen. Henter vi godstolen?",
+      "alternativer": [
+        { "id": "hent", "tekst": "Vi henter godstolen", "konsekvens": "Hun sitter bedre, og middagen blir sen.", "retning": "husets" },
+        { "id": "la", "tekst": "Hun får sitte der hun er", "konsekvens": "Hun sier ingenting mer om ryggen.", "retning": "lat_som" },
+        { "id": "ring", "tekst": "Vi ringer legevakten", "konsekvens": "Det blir en telefon og en lang ventetid.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Farmor har vondt i ryggen og sit skeivt i stolen. Ho seier at det går over, men ho reiser seg ikkje.",
+    "provenans": "Ryggen til farmor ble verre i dag, og stolen måtte flyttes.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-003",
+    "tittel": "Resepten har gått ut",
+    "tema": "helse",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Resepten har gått ut. Ringer vi legen i påska?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer legen", "konsekvens": "Det ordner seg, men det tar tid.", "retning": "husets" },
+        { "id": "nok", "tekst": "Vi sjekker om det er nok til over påske", "konsekvens": "Det er nesten nok, og alle teller.", "retning": "lat_som" },
+        { "id": "apotek", "tekst": "Vi spør på apoteket", "konsekvens": "De sier at det må en resept til.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Resepten har gått ut, og det er berre nokre tablettar igjen i eska. Det er påske, og legekontoret har stengt.",
+    "provenans": "Resepten gikk ut i påska, og det ble en sak for kvelden.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-004",
+    "tittel": "Tannlegen har en ledig time",
+    "tema": "helse",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Tannlegen har en ledig time. Tar vi den?",
+      "alternativer": [
+        { "id": "ta", "tekst": "Vi tar den", "konsekvens": "Middagen blir sen, og tannen blir ordnet.", "retning": "husets" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir en ny time om flere uker.", "retning": "trekk_seg" },
+        { "id": "gi", "tekst": "Vi sier at noen andre kan få den", "konsekvens": "Timen går til noen som trenger den mer.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Tannlegen ringer og har ein ledig time i dag, fordi nokon har avbestilt. Det passar dårleg, og det passar aldri.",
+    "provenans": "Tannlegen ringte med en ledig time, og kvelden måtte velge.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-005",
+    "tittel": "Forkjølelsen går gjennom huset",
+    "tema": "helse",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.3 },
+    "virkning": {
+      "budsjett_endring_kr": -150,
+      "sporsmal": "Flere er forkjølet. Hvem lager middag?",
+      "alternativer": [
+        { "id": "frisk", "tekst": "Den som er friskest lager mat", "konsekvens": "Det blir enkel mat, og det er nok.", "retning": "husets" },
+        { "id": "alle", "tekst": "Alle hjelper litt", "konsekvens": "Det blir rotete, men det blir mat.", "retning": "inviter" },
+        { "id": "bestill", "tekst": "Vi bestiller noe", "konsekvens": "Det koster penger, og alle slipper å lage noe.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Forkjølinga har gått gjennom huset, og det er hoste ved bordet. Ingen orkar å lage noko stort.",
+    "provenans": "Flere er forkjølet, og kvelden måtte tilpasses.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-006",
+    "tittel": "Ingen sover godt",
+    "tema": "helse",
+    "alvor": 1,
+    "dager": [6, 7],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Ingen sover godt. Flytter vi middagen?",
+      "alternativer": [
+        { "id": "flytt", "tekst": "Vi flytter middagen tidligere", "konsekvens": "Alle kommer seg i seng, og kvelden blir kort.", "retning": "husets" },
+        { "id": "hold", "tekst": "Vi holder på tiden", "konsekvens": "Alle blir sittende, og ingen er til stede.", "retning": "lat_som" },
+        { "id": "tidleg", "tekst": "De som er trøtte får gå", "konsekvens": "Det blir stille ved bordet, men det er greit.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Ingen har sove godt på fleire netter, og det synest ved bordet. Nokon gjeng og legg seg før kaffen.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-007",
+    "tittel": "Psykologtimen er flyttet",
+    "tema": "helse",
+    "alvor": 3,
+    "dager": [5, 6],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Psykologtimen er flyttet. Snakker vi om det?",
+      "alternativer": [
+        { "id": "snakk", "tekst": "Vi spør hvordan det går", "konsekvens": "Det blir en samtale noen har ventet på.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Kalenderen blir stående som den er.", "retning": "lat_som" },
+        { "id": "tidlegare", "tekst": "Vi spør om en tidligere time", "konsekvens": "Det blir en telefon, og kanskje en dato.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Psykologtimen er flytta til etter påske, og det står i kalenderen utan at nokon har sagt det høgt.",
+    "provenans": "Vrien er en åpning i historien: timen ble flyttet før påske.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-008",
+    "tittel": "Hjemmehjelpen kommer",
+    "tema": "helse",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Hjemmehjelpen kommer. Rydder vi først?",
+      "alternativer": [
+        { "id": "rydd", "tekst": "Vi rydder før hun kommer", "konsekvens": "Det blir fint i gangen, og alle stresser.", "retning": "lat_som" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Hun ser det som det er, og ingen sier noe.", "retning": "husets" },
+        { "id": "spor", "tekst": "Vi spør om hun kan hjelpe med mer", "konsekvens": "Det blir en samtale om hva hun egentlig kan gjøre.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Heimehjelpa kjem i dag, og det ligg ting i gangen som ikkje har ein plass. Ingen har rydda, og alle veit det.",
+    "provenans": "Vrien er en åpning i historien: hjemmehjelpen kommer hver uke.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-009",
+    "tittel": "Blodtrykksmåleren viser høyt",
+    "tema": "helse",
+    "alvor": 3,
+    "dager": [6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.1 },
+    "virkning": {
+      "sporsmal": "Blodtrykket er høyt. Måler vi igjen?",
+      "alternativer": [
+        { "id": "mal", "tekst": "Vi måler en gang til", "konsekvens": "Det viser det samme, og alle blir stille.", "retning": "husets" },
+        { "id": "lege", "tekst": "Vi ringer legen", "konsekvens": "Det blir en telefon og en beskjed om å komme.", "retning": "snakk_om_det" },
+        { "id": "bort", "tekst": "Vi legger apparatet bort", "konsekvens": "Det blir ikke målt mer i kveld.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Blodtrykksmåleren viser høgt, og det er målt to gonger. Apparatet ligg på bordet med mansjetten framleis på.",
+    "provenans": "Målingen ble gjort i kveld, og den viste for høyt.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-010",
+    "tittel": "Farmor falt i går",
+    "tema": "helse",
+    "alvor": 3,
+    "dager": [2, 3],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Farmor falt i går. Tør vi la henne være alene?",
+      "alternativer": [
+        { "id": "nokon", "tekst": "Noen blir hos henne", "konsekvens": "Det blir en ekstra stol i stua, og ingen klager.", "retning": "inviter" },
+        { "id": "ringe", "tekst": "Hun ringer hver kveld", "konsekvens": "Det blir en avtale, og en telefon hver kveld.", "retning": "lat_som" },
+        { "id": "flytte", "tekst": "Vi spør om hun vil flytte inn", "konsekvens": "Det blir et spørsmål hun ikke svarer på med en gang.", "retning": "snakk_om_det" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er glatt ute, og farmor falt i går" }
+      ]
+    },
+    "fortelling": "Farmor fall i går, og det var glatt ute. Ho seier at det gjekk fint, men ho held seg i bordet når ho går.",
+    "provenans": "Vrien kom fordi det er glatt ute, og farmor falt i går.",
+    "neste": ["vri-helse-015"]
+  },
+  {
+    "id": "vri-helse-011",
+    "tittel": "Fastlegen har sluttet",
+    "tema": "helse",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Fastlegen har sluttet. Melder vi oss til en annen?",
+      "alternativer": [
+        { "id": "meld", "tekst": "Vi melder oss til en annen", "konsekvens": "Det blir en ny lege, og en ny ventetid.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter og ser", "konsekvens": "Det blir en automatisk overføring, og ingen vet til hvem.", "retning": "lat_som" },
+        { "id": "kommune", "tekst": "Vi spør kommunen hva som skjer", "konsekvens": "Det blir et svar og en lang kø.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Fastlegen har slutta, og det står i ein e-post at pasientane blir flytta til ein annan lege. Det er ingen som har lese heile brevet.",
+    "provenans": "Meldingen fra legekontoret kom i dag.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-012",
+    "tittel": "Pollenet kommer tidlig",
+    "tema": "helse",
+    "alvor": 1,
+    "dager": [7, 8],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Pollenet er tidlig. Lukker vi vinduene?",
+      "alternativer": [
+        { "id": "lukk", "tekst": "Vi lukker vinduene", "konsekvens": "Det blir varmt, men øynene blir bedre.", "retning": "husets" },
+        { "id": "opent", "tekst": "Vi lar dem stå åpne", "konsekvens": "Det blir luft, og mye kløe.", "retning": "trekk_seg" },
+        { "id": "vaske", "tekst": "Vi vasker og skifter på sengene", "konsekvens": "Det tar en time, og det hjelper.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "pollenet kommer tidlig i år" }
+      ]
+    },
+    "fortelling": "Pollenet kjem tidleg i år, og det merkest på auga til den yngste. Vindauget står opent fordi det er fint vêr.",
+    "provenans": "Vrien kom fordi pollenet kommer tidlig i år.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-013",
+    "tittel": "Farmor skal ta vaksine",
+    "tema": "helse",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "inviter" },
+    "virkning": {
+      "sporsmal": "Farmor skal ta vaksine. Følger noen henne?",
+      "alternativer": [
+        { "id": "folg", "tekst": "En blir med henne", "konsekvens": "Det tar en formiddag, og hun slipper å gå alene.", "retning": "inviter" },
+        { "id": "aleine", "tekst": "Hun går alene", "konsekvens": "Hun kommer hjem og sier at det gikk fint.", "retning": "trekk_seg" },
+        { "id": "utsett", "tekst": "Vi utsetter det", "konsekvens": "Det blir ikke noe av i påska.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Farmor skal ta vaksine, og ho vil ikkje gå åleine. Ho har lagt fram jakka og sekken, men ho seier ingenting.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-014",
+    "tittel": "Fysioterapeuten har tid",
+    "tema": "helse",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Fysioterapeuten har tid i påska. Går vi?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi tar timen", "konsekvens": "Det blir en tur ut, og en plan videre.", "retning": "husets" },
+        { "id": "utsett", "tekst": "Vi venter til etter påske", "konsekvens": "Det blir tre uker til, og det merkes.", "retning": "lat_som" },
+        { "id": "heime", "tekst": "Vi gjør øvelsene hjemme", "konsekvens": "Det blir gjort litt, men ikke hver dag.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Fysioterapeuten har ein ledig time i påska, og det står i meldinga at det er no eller om tre veker.",
+    "provenans": "Timen ble ledig, og det måtte bestemmes i kveld.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-015",
+    "tittel": "Snakk om sykehjemsplass",
+    "tema": "helse",
+    "alvor": 3,
+    "dager": [5, 6],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det er snakk om en sykehjemsplass. Sier vi det til farmor?",
+      "alternativer": [
+        { "id": "si", "tekst": "Vi sier det", "konsekvens": "Hun hører det, og spør om det er hennes eget valg.", "retning": "snakk_om_det" },
+        { "id": "vent", "tekst": "Vi venter", "konsekvens": "Papirene blir liggende i konvolutten.", "retning": "lat_som" },
+        { "id": "ho", "tekst": "Farmor får bestemme", "konsekvens": "Hun sier at hun vil bo hjemme så lenge hun kan.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Det er snakk om ein plass på sjukeheimen, og papira ligg i ein konvolutt som ingen har vist farmor.",
+    "provenans": "Vrien er en åpning i historien: søknaden ble sendt før påske.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-016",
+    "tittel": "Høreapparatet er borte",
+    "tema": "helse",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "budsjett_endring_kr": -300,
+      "sporsmal": "Høreapparatet er borte. Kjøper vi nytt?",
+      "alternativer": [
+        { "id": "leite", "tekst": "Vi leter først", "konsekvens": "Det dukker opp i en sko i gangen.", "retning": "husets" },
+        { "id": "bestill", "tekst": "Vi bestiller et nytt", "konsekvens": "Det koster penger, og det tar tid.", "retning": "trekk_seg" },
+        { "id": "service", "tekst": "Vi spør om det er på service", "konsekvens": "Det viser seg at det ligger der.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Høyreapparatet er borte igjen, og det er ikkje i jakka eller ved senga. Farmor sit og smiler til det ho trur er ein samtale.",
+    "provenans": "Vrien er en åpning i historien: apparatet forsvant i går.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-017",
+    "tittel": "Farmor sover på dagen",
+    "tema": "helse",
+    "alvor": 2,
+    "dager": [6, 7],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Farmor sover når middagen er klar. Vekker vi henne?",
+      "alternativer": [
+        { "id": "vekk", "tekst": "Vi vekker henne", "konsekvens": "Hun kommer til bordet, og er ikke helt våken.", "retning": "inviter" },
+        { "id": "sove", "tekst": "Vi lar henne sove", "konsekvens": "Middagen går uten henne, og tallerkenen blir stående.", "retning": "trekk_seg" },
+        { "id": "mat", "tekst": "Vi setter mat til side", "konsekvens": "Hun spiser senere, og det blir en annen kveld.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Farmor søv i stolen det meste av dagen, og ho vaknar ikkje når bordet blir dekt. Ho har ikkje ete sidan frukost.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-018",
+    "tittel": "Maten smaker ingenting",
+    "tema": "helse",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Maten smaker ingenting. Krydrer vi mer?",
+      "alternativer": [
+        { "id": "krydre", "tekst": "Vi krydrer mer", "konsekvens": "Det hjelper litt, og alle smaker.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Måltidet blir stille, og tallerkenene blir fulle.", "retning": "lat_som" },
+        { "id": "spor", "tekst": "Vi spør om noen er blitt forkjølet", "konsekvens": "Det viser seg at to ikke kjenner smak.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Maten smakar ingenting i dag, og alle seier det same utan å meine noko med det. Det er ingen som spør kvifor.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-019",
+    "tittel": "Treningsgruppa for farmor",
+    "tema": "helse",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Farmor vil i treningsgruppa. Følger vi henne dit?",
+      "alternativer": [
+        { "id": "folg", "tekst": "Noen kjører henne", "konsekvens": "Det blir en tur ut, og hun kommer hjem fornøyd.", "retning": "inviter" },
+        { "id": "selv", "tekst": "Hun går selv", "konsekvens": "Det tar tid, og hun blir sliten.", "retning": "trekk_seg" },
+        { "id": "heime", "tekst": "Vi finner noe hun kan gjøre hjemme", "konsekvens": "Det blir en stol og noen øvelser.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Farmor vil begynne i ei treningsgruppe, og ho har spurt om nokon kan køyre henne dit. Ho har ikkje spurt rett ut.",
+    "provenans": "Tilbudet kom i dag, og farmor ville prøve.",
+    "neste": []
+  },
+  {
+    "id": "vri-helse-020",
+    "tittel": "En samtale om kroppen",
+    "tema": "helse",
+    "alvor": 2,
+    "dager": [8, 9],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "sporsmal": "Noen vil snakke om kroppen sin. Hører vi etter?",
+      "alternativer": [
+        { "id": "lytt", "tekst": "Vi hører etter", "konsekvens": "Det blir en lang samtale, og maten blir kald.", "retning": "snakk_om_det" },
+        { "id": "tema", "tekst": "Vi bytter tema", "konsekvens": "Vedkommende stopper, og sier ikke mer.", "retning": "trekk_seg" },
+        { "id": "over", "tekst": "Vi sier at det sikkert går over", "konsekvens": "Det blir stille, og alle spiser videre.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Nokon vil snakke om kroppen sin, og har byrja to gonger utan å kome vidare. Det er ikkje eit spørsmål, berre ei opning.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  }
+]
