@@ -10,24 +10,9 @@
       "budsjett_endring_kr": -40,
       "sporsmal": "Regningen kom i dag. Hva gjør vi med middagen?",
       "alternativer": [
-        {
-          "id": "kutt_middagen",
-          "tekst": "Middagen kuttes til det billigste vi har",
-          "konsekvens": "Regningen blir lettere, og alle merker at det ble en annen kveld.",
-          "retning": "trekk_seg"
-        },
-        {
-          "id": "spise_som_planlagt",
-          "tekst": "Vi spiser som planlagt og tar regningen i morgen",
-          "konsekvens": "Kvelden blir som tenkt, og tallet ligger der likevel.",
-          "retning": "lat_som"
-        },
-        {
-          "id": "snakke_om_regningen",
-          "tekst": "Vi legger regningen på bordet og snakker om den",
-          "konsekvens": "Det blir en samtale om penger midt i middagen.",
-          "retning": "snakk_om_det"
-        }
+        { "id": "kutt_middagen", "tekst": "Middagen kuttes til det billigste vi har", "konsekvens": "Regningen blir lettere, og alle merker at det ble en annen kveld.", "retning": "trekk_seg" },
+        { "id": "spise_som_planlagt", "tekst": "Vi spiser som planlagt og tar regningen i morgen", "konsekvens": "Kvelden blir som tenkt, og tallet ligger der likevel.", "retning": "lat_som" },
+        { "id": "snakke_om_regningen", "tekst": "Vi legger regningen på bordet og snakker om den", "konsekvens": "Det blir en samtale om penger midt i middagen.", "retning": "snakk_om_det" }
       ],
       "datakobling": [
         { "tjeneste": "prisindeks", "effekt": "matprisene har steget, og regningen kommer på toppen" }
@@ -48,18 +33,8 @@
       "budsjett_endring_kr": 60,
       "sporsmal": "Naboen vil handle sammen. Sier vi ja?",
       "alternativer": [
-        {
-          "id": "dele",
-          "tekst": "Vi deler handlingen og kvitteringen",
-          "konsekvens": "Det blir billigere, og noen andre får se hva vi kjøper.",
-          "retning": "inviter"
-        },
-        {
-          "id": "takk_nei",
-          "tekst": "Vi takker nei og handler selv",
-          "konsekvens": "Vi beholder regningen og oss selv for oss selv.",
-          "retning": "trekk_seg"
-        }
+        { "id": "dele", "tekst": "Vi deler handlingen og kvitteringen", "konsekvens": "Det blir billigere, og noen andre får se hva vi kjøper.", "retning": "inviter" },
+        { "id": "takk_nei", "tekst": "Vi takker nei og handler selv", "konsekvens": "Vi beholder regningen og oss selv for oss selv.", "retning": "trekk_seg" }
       ],
       "datakobling": [
         { "tjeneste": "prisindeks", "effekt": "prisene har steget, og det merkes på begge hus" }
@@ -67,6 +42,413 @@
     },
     "fortelling": "Naboen ringer og spør om å slå sammen handlelisten. Det er et lite spørsmål som betyr noe.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-003",
+    "tittel": "Kortet blir avvist i kassa",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -40,
+      "sporsmal": "Kortet virker ikke. Hva gjør vi med varene?",
+      "alternativer": [
+        { "id": "betal_kontant", "tekst": "Vi betaler med kontantene i skuffen", "konsekvens": "Handelen går gjennom, og konvolutten blir tynnere.", "retning": "trekk_seg" },
+        { "id": "sett_tilbake", "tekst": "Vi setter det dyreste tilbake", "konsekvens": "Det blir mindre mat, og ingen sier hvorfor.", "retning": "husets" },
+        { "id": "spor_han", "tekst": "Vi spør om han kan betale", "konsekvens": "Han betaler, og alle husker det.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Kortet blir avvist to gonger, og køa bak står stille. Ho legg det andre kortet på bandet utan å seie noko.",
+    "provenans": "Kortet ble avvist i butikken, og kveldens budsjett er senket.",
+    "neste": ["vri-okonomi-011"]
+  },
+  {
+    "id": "vri-okonomi-004",
+    "tittel": "Strømmen er dyrest rett før middag",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [2, 3, 4],
+    "utloser": { "type": "data", "tjeneste": "prisindeks" },
+    "virkning": {
+      "budsjett_endring_kr": -25,
+      "sporsmal": "Vi kan lage maten før prisen topper seg. Rekker vi det?",
+      "alternativer": [
+        { "id": "lag_tidleg", "tekst": "Vi lager maten nå og varmer den opp", "konsekvens": "Middagen blir ferdig tidlig, og ingen nevner strømmen.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter til prisen faller", "konsekvens": "Alle blir sultne, og middagen blir sen.", "retning": "lat_som" },
+        { "id": "kald_mat", "tekst": "Vi spiser kaldt i dag", "konsekvens": "Det går fort, og det kjennes som en vanlig tirsdag.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "prisen er høyest i timen middagen lages" }
+      ]
+    },
+    "fortelling": "Klokka er fem, og straumprisen står på telefonen. Ingen seier noko, men komfyren blir stående urørt.",
+    "provenans": "Vrien kom fordi strømprisen er høy når middagen skal lages.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-005",
+    "tittel": "Forsikringen på huset har gått opp",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [4, 5, 6],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "budsjett_endring_kr": -50,
+      "sporsmal": "Forsikringa har gått opp. Ringer vi dem?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer og spør hva som har endret seg", "konsekvens": "Noen får svar, og regningen blir en samtale.", "retning": "snakk_om_det" },
+        { "id": "betal", "tekst": "Vi betaler og legger brevet bort", "konsekvens": "Kvelden går videre, og brevet ligger i skuffen.", "retning": "lat_som" },
+        { "id": "egenandel", "tekst": "Vi øker egenandelen for å senke prisen", "konsekvens": "Det blir billigere nå, og dyrere hvis noe skjer.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Brevet fra forsikringa ligger på benken med beløpet øverst. Det er ingen som har åpnet det, men konvolutten er borte.",
+    "provenans": "Brevet kom i dag, og kveldens budsjett er senket.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-006",
+    "tittel": "Fryseren er verdt penger",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [3],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "budsjett_endring_kr": 80,
+      "sporsmal": "Maten i fryseren er verdt penger. Skal vi regne den med?",
+      "alternativer": [
+        { "id": "tell", "tekst": "Vi teller opp og bruker det vi har", "konsekvens": "Middagen blir billig, og fryseren blir lettere.", "retning": "husets" },
+        { "id": "la_ligge", "tekst": "Vi lar fryseren være som den er", "konsekvens": "Det kjøpes nytt, og det gamle blir liggende.", "retning": "trekk_seg" },
+        { "id": "gi_bort", "tekst": "Vi gir noe til naboen", "konsekvens": "Det blir plass, og noen andre får middag.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Det er fem poser igjen i fryseren, og kvar av dei har ein dato. Ingen har lyst til å rekne på kva dei er verd.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-007",
+    "tittel": "Kvitteringen stemmer ikke",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "budsjett_endring_kr": 35,
+      "sporsmal": "Prisen var feil. Går vi tilbake med kvitteringen?",
+      "alternativer": [
+        { "id": "gaa_tilbake", "tekst": "Vi går tilbake og sier fra", "konsekvens": "Det ordner seg i kassa, og det tar en halvtime.", "retning": "husets" },
+        { "id": "la_det_vaere", "tekst": "Vi lar det være", "konsekvens": "Ingen orker, og alle vet at det var feil.", "retning": "lat_som" },
+        { "id": "ring", "tekst": "Vi ringer butikken i morgen", "konsekvens": "Det blir en telefonsamtale ingen gleder seg til.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "På kvitteringen står det ein pris som ikkje lignar den på hylla. Det er tretti kroner, og det er ikkje pengane som irriterer.",
+    "provenans": "Kvitteringen viste feil pris, og kveldens budsjett er justert.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-008",
+    "tittel": "En ukjent sum på kontoen",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Det står penger på kontoen fra en ukjent avsender. Hva gjør vi?",
+      "alternativer": [
+        { "id": "ring_banken", "tekst": "Vi ringer banken med en gang", "konsekvens": "Banken tar det alvorlig, og kvelden blir en annen.", "retning": "husets" },
+        { "id": "la_ligge", "tekst": "Vi lar pengene ligge til noen spør", "konsekvens": "Ingen spør, og summen blir stående.", "retning": "lat_som" },
+        { "id": "spor_familien", "tekst": "Vi spør om noen har sendt dem", "konsekvens": "Alle sier nei, og én sier det for fort.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det har kome inn pengar på kontoen frå nokon ingen kjenner. Ingen vil vere den første som seier at det kan vere feil.",
+    "provenans": "Pengene kom inn i dag, og ingen vet hvorfor.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-009",
+    "tittel": "Noen vil kjøpe stolen etter far",
+    "tema": "okonomi",
+    "alvor": 3,
+    "dager": [3, 4, 5, 6],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "budsjett_endring_kr": 300,
+      "sporsmal": "Noen vil kjøpe stolen. Selger vi den?",
+      "alternativer": [
+        { "id": "selg", "tekst": "Vi selger den", "konsekvens": "Det blir penger og en tom plass.", "retning": "trekk_seg" },
+        { "id": "behold", "tekst": "Vi beholder den", "konsekvens": "Ingen bruker den, og ingen vil si det.", "retning": "husets" },
+        { "id": "la_han_bestemme", "tekst": "Vi lar han som kom avgjøre", "konsekvens": "Han sier noe alle hører.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Det har kome ein melding frå nokon som vil kjøpe stolen etter far. Stolen står på rommet, og ingen sit i han.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": ["vri-okonomi-020"]
+  },
+  {
+    "id": "vri-okonomi-010",
+    "tittel": "Sekken med flasker i gangen",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "budsjett_endring_kr": 45,
+      "sporsmal": "Panten står i gangen. Hva bruker vi den til?",
+      "alternativer": [
+        { "id": "dessert", "tekst": "Vi bruker panten på dessert", "konsekvens": "Det blir noe søtt etter middag, og det var ikke planlagt.", "retning": "inviter" },
+        { "id": "konto", "tekst": "Vi setter pengene inn", "konsekvens": "Det blir et lite beløp, og ingen merker det.", "retning": "husets" },
+        { "id": "gi_bort", "tekst": "Vi gir panten til noen andre", "konsekvens": "Sekken blir borte, og det er en lettelse.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det står ein sekk med tomflasker i gangen, samla gjennom vinteren. Ingen har levert han, og ingen vil kaste han.",
+    "provenans": "Vrien er en åpning i historien, ikke en tilfeldighet.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-011",
+    "tittel": "Han legger penger på benken",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [2, 3, 4],
+    "utloser": { "type": "stemme", "retning": "inviter" },
+    "virkning": {
+      "budsjett_endring_kr": 150,
+      "sporsmal": "Han vil betale for seg. Tar vi imot?",
+      "alternativer": [
+        { "id": "ta_imot", "tekst": "Vi tar imot pengene", "konsekvens": "Det blir lettere for alle, og litt rart.", "retning": "husets" },
+        { "id": "la_ligge", "tekst": "Vi lar dem ligge", "konsekvens": "De blir liggende hele påsken.", "retning": "lat_som" },
+        { "id": "neste_gang", "tekst": "Vi sier at han kan betale neste gang", "konsekvens": "Han nikker, og det blir en avtale.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Han har lagt eit par hundrelappar på benken, utan å seie kva dei er for. Dei ligg der når middagen blir sett på bordet.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-012",
+    "tittel": "Lammet er tyngre enn bestilt",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "budsjett_endring_kr": -120,
+      "sporsmal": "Lammet ble dyrere enn avtalt. Tar vi det med hjem?",
+      "alternativer": [
+        { "id": "ta_med", "tekst": "Vi tar det med og betaler", "konsekvens": "Middagen blir god, og regningen blir større.", "retning": "inviter" },
+        { "id": "be_om_mindre", "tekst": "Vi ber om et mindre stykke", "konsekvens": "Det tar tid, og det blir en annen rett.", "retning": "husets" },
+        { "id": "bytt", "tekst": "Vi bytter til noe billigere", "konsekvens": "Det blir ikke lammelår i år.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Lammet som ble hentet i dag er tyngre enn det som ble bestilt. Det ligger på benken, og prisen står på lappen.",
+    "provenans": "Kjøttet ble dyrere enn bestilt, og kveldens budsjett er senket.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-013",
+    "tittel": "Banken vil ha svar om kontoen",
+    "tema": "okonomi",
+    "alvor": 3,
+    "dager": [4, 5, 6, 7, 8],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Banken vil ha et svar. Hvem svarer?",
+      "alternativer": [
+        { "id": "mor", "tekst": "Mor svarer selv", "konsekvens": "Hun tar telefonen på kjøkkenet, med døra igjen.", "retning": "husets" },
+        { "id": "sammen", "tekst": "To av dem ringer sammen", "konsekvens": "Det blir en samtale der ingen vil være den første.", "retning": "snakk_om_det" },
+        { "id": "vent", "tekst": "Ingen svarer i dag", "konsekvens": "Fristen kommer nærmere, og brevet blir liggende.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det ligg eit brev frå banken om kontoen etter far. Det har lege der i fleire dagar, og fristen står med lita skrift.",
+    "provenans": "Vrien er en åpning i historien: brevet har ligget der hele uka.",
+    "neste": ["vri-okonomi-020"]
+  },
+  {
+    "id": "vri-okonomi-014",
+    "tittel": "Vipps virker ikke",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [3, 4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Vipps virker ikke. Hvordan gjør vi opp?",
+      "alternativer": [
+        { "id": "kontant", "tekst": "Noen finner kontanter", "konsekvens": "Det blir gjort opp, og alle ser sedlene.", "retning": "husets" },
+        { "id": "la_gaa", "tekst": "Vi lar det gå", "konsekvens": "Det blir en liten gjeld ingen snakker om.", "retning": "lat_som" },
+        { "id": "skriv_opp", "tekst": "Vi skriver det opp på en lapp", "konsekvens": "Lappen blir hengende på kjøleskapet.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Vipps er nede, og han vil betale tilbake for handelen. Ingen har kontantar, og ingen vil skylde noko.",
+    "provenans": "Vipps var nede, og oppgjøret ble en liten sak i kvelden.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-015",
+    "tittel": "Tilbudsavisen på kjøleskapet",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [4],
+    "utloser": { "type": "data", "tjeneste": "prisindeks" },
+    "virkning": {
+      "budsjett_endring_kr": 60,
+      "sporsmal": "Tilbudene endrer listen. Skriver vi den om?",
+      "alternativer": [
+        { "id": "skriv_om", "tekst": "Vi skriver listen etter tilbudene", "konsekvens": "Det blir billigere, og noe av det planlagte forsvinner.", "retning": "husets" },
+        { "id": "hold", "tekst": "Vi holder oss til planen", "konsekvens": "Det koster mer, og det var planen.", "retning": "lat_som" },
+        { "id": "begge", "tekst": "Vi kjøper litt av begge", "konsekvens": "Det blir mer mat enn fem spiser.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "matprisene har steget siden listen ble skrevet" }
+      ]
+    },
+    "fortelling": "Tilbodsavisa heng på kjøleskapet ved sida av handlelista. Det er to prisar som ikkje liknar kvarandre.",
+    "provenans": "Vrien kom fordi matprisene har steget siden listen ble skrevet.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-016",
+    "tittel": "Konvolutten merket påske",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [1, 2, 3],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "budsjett_endring_kr": 200,
+      "sporsmal": "Påskepengene ligger i skuffen. Bruker vi dem?",
+      "alternativer": [
+        { "id": "bruk", "tekst": "Vi bruker dem på middagene", "konsekvens": "Det blir bedre mat, og konvolutten blir tom.", "retning": "husets" },
+        { "id": "spar", "tekst": "Vi lar dem ligge", "konsekvens": "Det blir en knapp uke, og ingen klager.", "retning": "trekk_seg" },
+        { "id": "litt", "tekst": "Vi bruker litt av dem", "konsekvens": "Det holder til én kveld, og alle vet hvilken.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det ligg ein konvolutt i skuffen med «påske» skrive på. Han har lege der sidan januar, og ingen har opna han.",
+    "provenans": "Vrien er en åpning i historien: konvolutten har ligget der hele vinteren.",
+    "neste": ["vri-okonomi-021"]
+  },
+  {
+    "id": "vri-okonomi-017",
+    "tittel": "Regningen fra legevakten",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [5, 6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -80,
+      "sporsmal": "Regningen fra januar er ikke betalt. Betaler vi den nå?",
+      "alternativer": [
+        { "id": "betal", "tekst": "Vi betaler den med en gang", "konsekvens": "Det blir gjort, og kvelden blir litt stillere.", "retning": "husets" },
+        { "id": "ring", "tekst": "Vi ringer og spør om den stemmer", "konsekvens": "Noen får snakke med noen om den natta.", "retning": "snakk_om_det" },
+        { "id": "vent", "tekst": "Vi venter til over påske", "konsekvens": "Den blir liggende, og alle vet det.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det har kome ein regning frå legevakten, frå den natta i januar. Ho har lege i ein haug med post.",
+    "provenans": "Regningen kom fram i dag, og kveldens budsjett er senket.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-018",
+    "tittel": "Kvitteringene i jakkelomma",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Jakka har kvitteringer fra januar i lomma. Kaster vi dem?",
+      "alternativer": [
+        { "id": "kast", "tekst": "Vi kaster dem", "konsekvens": "Det tar to sekunder, og ingen sier noe.", "retning": "trekk_seg" },
+        { "id": "skuff", "tekst": "Vi legger dem i skuffen", "konsekvens": "De blir liggende der neste påske også.", "retning": "lat_som" },
+        { "id": "se", "tekst": "Vi ser på dem sammen", "konsekvens": "Det blir en samtale om en vanlig uke i januar.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det ligg kvitteringar frå januar i jakkelomma, saman med handlelista frå den veka. Papiret er mjukt i kanten.",
+    "provenans": "Vrien er en åpning i historien: jakka har ikke vært brukt siden januar.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-019",
+    "tittel": "To flere til bords",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [7],
+    "utloser": { "type": "data", "tjeneste": "prisindeks" },
+    "virkning": {
+      "budsjett_endring_kr": -70,
+      "sporsmal": "Det er to flere enn planlagt. Hva gjør vi med maten?",
+      "alternativer": [
+        { "id": "del_tynnare", "tekst": "Vi deler tynnere", "konsekvens": "Alle får litt, og ingen blir mett.", "retning": "husets" },
+        { "id": "lag_meir", "tekst": "Vi lager mer med det vi har", "konsekvens": "Det blir en annen rett enn planlagt.", "retning": "inviter" },
+        { "id": "butikk", "tekst": "Noen går i butikken", "konsekvens": "Middagen blir sen, og det merkes.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "porsjonene koster mer enn planlagt" }
+      ]
+    },
+    "fortelling": "Naboane har med seg to til, og gryta er berekna på sju. Det er ikkje nok, og alle ser det samtidig.",
+    "provenans": "Vrien kom fordi maten er dyrere enn da bordet ble planlagt.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-020",
+    "tittel": "Arven skal deles",
+    "tema": "okonomi",
+    "alvor": 3,
+    "dager": [7, 8, 9],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "sporsmal": "Arven skal deles. Tar vi det nå?",
+      "alternativer": [
+        { "id": "naa", "tekst": "Vi tar det nå, mens alle er her", "konsekvens": "Det blir en kveld med papir og tålmodighet.", "retning": "snakk_om_det" },
+        { "id": "etter_paaske", "tekst": "Vi venter til etter påske", "konsekvens": "Det blir utsatt, og alle er enige om å late som.", "retning": "lat_som" },
+        { "id": "mor", "tekst": "Vi lar mor bestemme", "konsekvens": "Hun sier at hun skal se på det, og ingen spør når.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Det skal delast noko etter far, og ingen har lyst til å begynne. Papira ligg i ei mappe som ingen opnar.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-021",
+    "tittel": "Konvolutten er tom",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [5, 6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.1 },
+    "virkning": {
+      "budsjett_endring_kr": -60,
+      "sporsmal": "Pengene i skuffen er borte. Spør vi hvem som har tatt dem?",
+      "alternativer": [
+        { "id": "spor_rett", "tekst": "Vi spør rett ut", "konsekvens": "Spørsmålet blir stilt ved bordet, og alle må svare.", "retning": "snakk_om_det" },
+        { "id": "la_ligge", "tekst": "Vi lar det være", "konsekvens": "Ingen sier noe, og konvolutten blir liggende tom.", "retning": "lat_som" },
+        { "id": "fyll_paa", "tekst": "Vi legger nye penger i den", "konsekvens": "Det ser ut som før, og det er bare én som vet.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Konvolutten som lå i skuffen er tom. Det er ingen som har sagt at dei har teke pengane, og ingen vil spørje.",
+    "provenans": "Konvolutten ble funnet tom, og kveldens budsjett er senket.",
+    "neste": []
+  },
+  {
+    "id": "vri-okonomi-022",
+    "tittel": "Fisken er dyrere i dag",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [2, 3, 5],
+    "utloser": { "type": "data", "tjeneste": "prisindeks" },
+    "virkning": {
+      "budsjett_endring_kr": -60,
+      "sporsmal": "Fisken koster mer i dag. Tar vi den likevel?",
+      "alternativer": [
+        { "id": "ta_den", "tekst": "Vi tar den og betaler", "konsekvens": "Det blir fisk, og regningen blir større.", "retning": "husets" },
+        { "id": "bytt", "tekst": "Vi bytter til noe annet", "konsekvens": "Det blir ikke fisk i dag, og alle merker det.", "retning": "trekk_seg" },
+        { "id": "mindre", "tekst": "Vi kjøper mindre", "konsekvens": "Porsjonene blir mindre, og ingen klager.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "prisen på fisk har gått opp siden i går" }
+      ]
+    },
+    "fortelling": "Fisken ligg på isen med ny lapp. Det er same fisken som i går, og prisen er ein annan.",
+    "provenans": "Vrien kom fordi prisen på fisk har gått opp siden i går.",
     "neste": []
   }
 ]
