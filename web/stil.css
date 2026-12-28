@@ -26,6 +26,7 @@ body {
 
 header.topp {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
@@ -194,6 +195,40 @@ footer {
 footer p { margin: 0 0 0.5rem; }
 
 :focus-visible { outline: 3px solid var(--aksent); outline-offset: 2px; }
+
+/* Hopp forbi scenen for den som navigerer med tastatur. */
+.hopp {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--flate);
+  color: var(--aksent);
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--aksent);
+  border-radius: 0 0 var(--radius) 0;
+  z-index: 10;
+}
+
+.hopp:focus { left: 0; }
+
+/* Tommelen trenger større flater enn musepekeren. */
+@media (pointer: coarse) {
+  .alternativ button.stem {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.6rem 1rem;
+  }
+  .hvorfor { min-height: 44px; padding: 0.5rem 0; }
+  .avvist summary { padding: 0.5rem 0; }
+  .hopp { padding: 0.9rem 1.1rem; }
+}
+
+/* Under 420 px blir to kolonner i provenansen for trangt: merket over teksten. */
+@media (max-width: 420px) {
+  .provenans li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .provenans .merke { padding-top: 0; }
+  .forhold li { font-size: 0.82rem; }
+}
 
 @media (prefers-color-scheme: dark) {
   :root {
