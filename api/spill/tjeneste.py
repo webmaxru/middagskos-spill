@@ -12,7 +12,7 @@ from datetime import date, timedelta
 
 from . import data as data_modul
 from . import dager as dager_modul
-from . import husregler, konfig as konfig_modul, provenans, stemmer, vrier
+from . import bruk, husregler, konfig as konfig_modul, provenans, stemmer, vrier
 from .klient import Beslutningsklient, ModellFeil, lag_klient
 from .lager import Lager, lag_lager
 
@@ -70,8 +70,13 @@ def _scor(lager: Lager, klient: Beslutningsklient, dato: date, innhold: dict, be
     sporsmal = SPORSMAL.get(beslutning.get("type", "middag"), STANDARD_SPORSMAL)
     try:
         svar = klient.vurder(_tilstand(innhold, beslutning, alternativ, forhold), sporsmal)
-    except ModellFeil:
+    except ModellFeil as feil:
+        bruk.registrer(lager, dato, "modell", ok=False, feil=str(feil)[:200],
+                       modell=konf.foundry_deployment, beslutning=beslutning["id"])
         return None, ""
+    bruk.registrer(lager, dato, "modell", ok=True, varighet_ms=int(svar.varighet_s * 1000),
+                   inn_tokens=svar.input_tokens, ut_tokens=svar.output_tokens,
+                   modell=svar.modell, beslutning=beslutning["id"])
     lager.sett("provenans", pk, rk, {"svar": svar.sannsynligheter, "deployment": svar.modell,
                                      "sett": konfig_modul.naa().isoformat(timespec="seconds")})
     return dict(svar.sannsynligheter), svar.modell
@@ -163,7 +168,7 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
     dag = dager_modul.dagens(dato)
     innhold = dag.innhold
     husstand = innhold.get("husstand") or {}
-    forhold = data_modul.hent_forhold(innhold, konf)
+    forhold = data_modul.hent_forhold(innhold, konf, lager=lager, dato=dato)
     vri = _velg_vri(dato, dag, forhold, lager)
 
     motor = {"navn": "Microsoft-Decision-1.1", "deployment": konf.foundry_deployment,
@@ -175,7 +180,7 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
     for beslutning in innhold.get("beslutninger") or []:
         godkjente, avviste = husregler.vurder(beslutning.get("alternativer") or [], husstand)
         talt = stemmer.er_talt(konf, dato, naa)
-        telling = stemmer.telling(lager, dato, beslutning["id"], beslutning.get("alternativer") or []) if talt else None
+        telling = stemmer.telling(lager, dato, beslutning["id"], beslutning.get("alternativer") or [], konf) if talt else None
         alternativer = []
         for alternativ in godkjente:
             svar, deployment = _scor(lager, klient, dato, innhold, beslutning, alternativ, forhold, konf)

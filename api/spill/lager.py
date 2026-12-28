@@ -29,6 +29,10 @@ def fra_tabell(verdi):
 
 
 class Lager:
+    def sikre(self, tabell: str) -> None:
+        """Sørger for at tabellen finnes. Lageret som ikke trenger det gjør ingenting."""
+        return None
+
     def hent(self, tabell: str, pk: str, rk: str) -> dict | None:
         raise NotImplementedError
 
@@ -65,6 +69,15 @@ class TabellLager(Lager):
         self.konto = konto
         self._klienter: dict[str, object] = {}
         self._laas = threading.Lock()
+        self._sikret: set[str] = set()
+
+    def sikre(self, tabell: str) -> None:
+        """Lager tabellen hvis den ikke finnes, én gang per prosess. Nye tabeller trenger da ingen mal."""
+        with self._laas:
+            if tabell in self._sikret:
+                return
+            self._sikret.add(tabell)
+        self._klient(tabell).create_table_if_not_exists()
 
     def _klient(self, tabell: str):
         from azure.data.tables import TableClient

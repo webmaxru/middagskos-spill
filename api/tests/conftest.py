@@ -18,4 +18,4 @@ def uten_nett(monkeypatch):
     """Ingen kall til MET, SSB eller Entur i testene."""
     from spill import tjeneste
 
-    monkeypatch.setattr(tjeneste.data_modul, "hent_forhold", lambda dag, konf: {})
+    monkeypatch.setattr(tjeneste.data_modul, "hent_forhold", lambda dag, konf, lager=None, dato=None: {})
