@@ -1,4 +1,5 @@
-# Deployer nettsiden til spillets Static Web App.
+# Deployer nettsiden til den eksisterende Static Web App-en pozitiv-swa. Malen oppretter ingen app;
+# abonnementet er over Free-taket, så publiseringen går med deployment-tokenet i stedet.
 # Krever i miljøet «produksjon»: secret AZURE_STATIC_WEB_APPS_API_TOKEN,
 # variablene SPILL_API_URL og SPILL_NETTSIDE_URL.
 name: Deploy nettside
