@@ -1,9 +1,10 @@
 // middagskos-spillet: egne ressurser med prefikset «spill» i den samme ressursgruppen som
 // middagsvelgeren (rg-middagskos).
 //
-// Prinsipp: spillet eier sin egen lagring, sin egen funksjonsapp og sin egen nettside, og
-// deler bare modellen. Det opprettes ingen e-postressurs, ingen Foundry-ressurs, ingen ny
-// modell-deployment, ingen Log Analytics-arbeidsflate og ingen Key Vault her. Se docs/ARKITEKTUR.md.
+// Prinsipp: spillet eier sin egen lagring og sin egen funksjonsapp, publiserer nettsiden til den
+// eksisterende Static Web App-en, og deler bare modellen. Det opprettes ingen e-postressurs, ingen
+// Foundry-ressurs, ingen ny modell-deployment, ingen Log Analytics-arbeidsflate og ingen Key Vault
+// her. Se docs/ARKITEKTUR.md.
 
 targetScope = 'resourceGroup'
 
@@ -20,10 +21,6 @@ param miljo string = 'prod'
 
 @description('Region for backend og lagring.')
 param lokasjon string = resourceGroup().location
-
-@description('Region for Static Web Apps-metadata (tjenesten er global; bare noen regioner er tillatt).')
-@allowed([ 'westeurope', 'eastus2', 'centralus', 'westus2', 'eastasia' ])
-param swaLokasjon string = 'westeurope'
 
 @description('Python-versjon for funksjonsappen.')
 @allowed([ '3.11', '3.12', '3.13' ])
@@ -44,8 +41,8 @@ param kontakt string = ''
 @description('Eget domene for nettsiden, f.eks. «middagskos.no». Tomt til domenet er flyttet fra verktøyet.')
 param egetDomene string = ''
 
-@description('GitHub-repo som publiserer nettsiden. Bevarer kildemetadata ved ny utrulling.')
-param swaRepoUrl string = 'https://github.com/webmaxru/middagskos-spill'
+@description('Eksisterende Static Web App som nettsiden publiseres til. Malen oppretter ingen ny.')
+param nettsideNavn string = 'pozitiv-swa'
 
 @description('Navnet på den eksisterende Foundry-kontoen i samme ressursgruppe. Tomt = ingen deling.')
 param foundryKontoNavn string = 'proj-middagskos-resource'
@@ -189,18 +186,12 @@ resource rolleModell 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (
 
 // ---------------------------------------------------------------- Static Web App
 
-resource frontend 'Microsoft.Web/staticSites@2024-04-01' = {
-  name: '${navnBase}-web'
-  location: swaLokasjon
-  tags: tagger
-  sku: { name: 'Free', tier: 'Free' }
-  properties: {
-    allowConfigFileUpdates: true
-    stagingEnvironmentPolicy: 'Enabled'
-    repositoryUrl: swaRepoUrl
-    branch: 'main'
-    provider: 'GitHub'
-  }
+// Abonnementet har flere Static Web Apper paa Free-planen enn taket paa 10 per abonnement, saa en ny
+// app kan ikke opprettes her; utrullingen stopper paa InvalidSkuName. Nettsiden publiseres derfor til
+// en app som finnes fra for, med deployment-tokenet sitt (AZURE_STATIC_WEB_APPS_API_TOKEN).
+// Se docs/DRIFT.md.
+resource frontend 'Microsoft.Web/staticSites@2024-04-01' existing = {
+  name: nettsideNavn
 }
 
 // Eget domene settes først når verktøyet har flyttet til velg.middagskos.no (docs/DRIFT.md).

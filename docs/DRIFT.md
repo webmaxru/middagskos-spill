@@ -11,14 +11,17 @@
 2. **Miljøet `produksjon` i `webmaxru/middagskos-spill`** med de samme navnene som verktøyet bruker:
    secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_STATIC_WEB_APPS_API_TOKEN`;
    variabler `SPILL_RESSURSGRUPPE` (`rg-middagskos`), `SPILL_FUNKSJONSAPP`, `SPILL_API_URL`, `SPILL_NETTSIDE_URL`.
-   De tre første hemmelighetene er de samme verdiene som i det gamle miljøet. SWA-tokenet er nytt og kommer
-   fra spillets egen Static Web App etter at infrastrukturen er rullet ut, så den legger du inn etter steg 4.
+   De tre første hemmelighetene er de samme verdiene som i det gamle miljøet. SWA-tokenet er nytt og hentes
+   fra `pozitiv-swa` etter at infrastrukturen er rullet ut: `az staticwebapp secrets list -n pozitiv-swa
+   -g rg-middagskos --query properties.apiKey -o tsv`. Steg 2-skriptet gjør det selv.
 3. **Actions, General, Workflow permissions:** allow GitHub Actions to create and approve pull requests.
    apply-patch-arbeidsflyten trenger det for å åpne PR-en.
 4. **Infrastruktur først, med what-if.** Kjør `Infrastruktur` med `modus=what-if`, se at ingenting i
-   `rg-middagskos` slettes eller endres, og kjør så `create`. Det oppretter spillets egne ressurser og
-   rolletildelingen på Foundry, ikke noe annet. Deretter fyller du inn `SPILL_FUNKSJONSAPP`, `SPILL_API_URL`
-   og `SPILL_NETTSIDE_URL` fra utdataene, og SWA-tokenet fra portalen.
+   `rg-middagskos` slettes eller endres, og kjør så `create`. Det oppretter spillets lagring, plan,
+   funksjonsapp og identitet, og rolletildelingen på Foundry, ikke noe annet. Det oppretter ingen
+   Static Web App; nettsiden publiseres til den som finnes (se under). Deretter fyller du inn
+   `SPILL_FUNKSJONSAPP`, `SPILL_API_URL` og `SPILL_NETTSIDE_URL` fra utdataene, og SWA-tokenet fra
+   `pozitiv-swa`.
 5. **Første pipeline:** `CI/CD` på main. Den kjører tester, deployer API, deployer nettsiden og sjekker
    `/api/helse` og at nettsiden viser riktig commit.
 
@@ -30,22 +33,26 @@ Spillet skal bo på `middagskos.no`, men domenet er i dag verktøyets. Rekkeføl
 
 1. Verktøyet flyttes til `velg.middagskos.no`: nytt custom domain på verktøyets Static Web App, DNS-post i
    Cloudflare, og først når det svarer, oppdateres verktøyets egne lenker og e-postmaler.
-2. Deretter fjernes apex og `www` fra verktøyets Static Web App, og spillets Static Web App tar dem.
+2. Deretter fjernes apex og `www` fra verktøyets Static Web App, og `pozitiv-swa` tar dem.
 3. Til slutt settes `egetDomene = 'middagskos.no'` i `infra/main.bicepparam` og infrastrukturen rulles ut på nytt.
 
 Rekkefølgen betyr noe: legges apex på spillet før verktøyet har fått subdomenet, mister verktøyet adressen
 sin, og e-postlenkene i mandagsbrevet peker på feil sted. Domenearbeidet gjøres i den andre oppgaven
 (`velg.middagskos.no`), ikke her.
 
-## Klokka
+## Nettsiden: pozitiv-swa
 
-Stemmingen åpner 16:00 og telles 18:30 norsk tid, og det er samme tall i koden, i infrastrukturen,
-i README og her. Middagen skrives 19:00 fra tellingen, så 18:30 er ikke et pyntetall: flyttes det,
-må hele kveldsløkka flyttes.
+Abonnementet har flere Static Web Apper på Free-planen enn Microsofts tak på 10 per abonnement
+(https://learn.microsoft.com/en-us/azure/static-web-apps/quotas), så en ny app kan ikke opprettes:
+utrullingen stopper på `InvalidSkuName`. Malen oppretter derfor ingen Static Web App, og publiserer i
+stedet til `pozitiv-swa`, som er flyttet til `rg-middagskos`. Appen beholder navnet og standardadressen
+sin; `az staticwebapp show -n pozitiv-swa -g rg-middagskos --query defaultHostname -o tsv` gir den.
+Egne domener settes på samme app som før, gjennom `egetDomene` i `infra/main.bicepparam`.
 
-Den lokale serveren (`api/spill/serv.py`) tar `SPILL_KLOKKE=17:00` for å se og stemme utenfor
-vinduet når du jobber. Variabelen finnes bare der, aldri i funksjonsappen i Azure, og skjermbilder
-tatt med den viser fortsatt 18:30 i teksten fordi den leser konfigurasjonen.
+Publiseringen skjer med deployment-tokenet, ikke ved å koble appen til repoet, fordi det er token-veien
+som er pålitelig. Tokenet hentes med `az staticwebapp secrets list -n pozitiv-swa -g rg-middagskos
+--query properties.apiKey -o tsv` og lagres som hemmeligheten `AZURE_STATIC_WEB_APPS_API_TOKEN`. Skal
+spillet en gang ha en egen app, krever det en ledig Free-plass i abonnementet eller Standard-planen.
 
 ## Grenser
 
