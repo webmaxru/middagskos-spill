@@ -60,7 +60,9 @@ def _scor(lager: Lager, klient: Beslutningsklient, dato: date, innhold: dict, be
           alternativ: dict, forhold: dict, konf) -> tuple[dict[str, float] | None, str]:
     """Modellens svar per spørsmål, bufret per dag og alternativ. None når modellen ikke svarte."""
     pk = dato.isoformat()
-    rk = f"score:{beslutning['id']}:{alternativ['id']}"
+    # Nøkkelen tar med hvilken motor som svarte. Uten det ble svarene fra mocken servert videre etter at
+    # leverandøren ble byttet, og kortet sa Foundry mens tallene fortsatt var mock.
+    rk = f"score:{konf.ki_leverandor}:{beslutning['id']}:{alternativ['id']}"
     bufret = lager.hent("provenans", pk, rk)
     if bufret and bufret.get("svar"):
         return dict(bufret["svar"]), str(bufret.get("deployment") or "")
