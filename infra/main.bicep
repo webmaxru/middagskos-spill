@@ -163,6 +163,30 @@ resource tabellDagsstatus 'Microsoft.Storage/storageAccounts/tableServices/table
   name: 'dagsstatus'
 }
 
+// Tabellene under ble opprettet av koden ved første skriving, og «paameldinger» ble glemt: en
+// påmelding med gyldig adresse svarte 500 fordi tabellen ikke fantes. Koden sikrer dem nå selv,
+// men de står her også, så et nytt miljø er ferdig fra start uten å vente på en forespørsel.
+// api/tests/test_tabeller.py holder listen lik den koden bruker.
+resource tabellBruk 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-01' = {
+  parent: tabellTjeneste
+  name: 'bruk'
+}
+
+resource tabellVrier 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-01' = {
+  parent: tabellTjeneste
+  name: 'vrier'
+}
+
+resource tabellKontroll 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-01' = {
+  parent: tabellTjeneste
+  name: 'kontroll'
+}
+
+resource tabellPaameldinger 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-01' = {
+  parent: tabellTjeneste
+  name: 'paameldinger'
+}
+
 // ---------------------------------------------------------------- rolletildelinger
 
 resource rolleBlob 'Microsoft.Authorization/roleAssignments@2022-04-01' = {

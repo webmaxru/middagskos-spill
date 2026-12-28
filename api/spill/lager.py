@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import logging
 import threading
 from datetime import datetime
+
+logger = logging.getLogger(__name__)
 
 # Azure Table storage tar bare skalarer. Strukturerte verdier lagres som JSON, så provenansen kan
 # ligge i samme rad som resten: modellens svar per spørsmål er et objekt, ikke et tall.
@@ -77,7 +80,14 @@ class MinneLager(Lager):
 
 
 class TabellLager(Lager):
-    """Azure Table storage med administrert identitet. Ingen delt nøkkel."""
+    """Azure Table storage med administrert identitet. Ingen delt nøkkel.
+
+    Hver operasjon som trenger tabellen sørger for at den finnes først. Det er lagt her og ikke i
+    hver modul med vilje: epost.py skrev til «paameldinger» uten å kalle sikre, malen deklarerte
+    ikke tabellen, og en påmelding med gyldig adresse svarte 500 med tom kropp. Ligger sikringen i
+    lageret, kan ingen modul glemme den, og en ny tabell virker fra første kall uten en
+    Infrastruktur-kjøring. Malen deklarerer dem i tillegg, så et tomt miljø er ferdig fra start.
+    """
 
     def __init__(self, konto: str) -> None:
         self.konto = konto
@@ -90,8 +100,19 @@ class TabellLager(Lager):
         with self._laas:
             if tabell in self._sikret:
                 return
+        try:
+            self._klient(tabell).create_table_if_not_exists()
+        except Exception:
+            # Tabellen merkes ikke som sikret: et senere kall prøver igjen i stedet for å arve feilen.
+            logger.warning("Tabellen «%s» finnes ikke og ble ikke opprettet", tabell, exc_info=True)
+            raise
+        with self._laas:
             self._sikret.add(tabell)
-        self._klient(tabell).create_table_if_not_exists()
+
+    def _tabell(self, tabell: str):
+        """Tabellen, opprettet om den mangler. Brukes av alt som ikke tåler at den er borte."""
+        self.sikre(tabell)
+        return self._klient(tabell)
 
     def _klient(self, tabell: str):
         from azure.data.tables import TableClient
@@ -109,6 +130,8 @@ class TabellLager(Lager):
     def hent(self, tabell: str, pk: str, rk: str) -> dict | None:
         from azure.core.exceptions import ResourceNotFoundError
 
+        # Ingen sikre her: en tabell som ikke finnes leses som «ingen rad», og en lesing skal ikke
+        # opprette noe. Skrivingen som følger etter en slik lesing sikrer tabellen selv.
         try:
             entitet = self._klient(tabell).get_entity(partition_key=pk, row_key=rk)
         except ResourceNotFoundError:
@@ -120,12 +143,12 @@ class TabellLager(Lager):
         entitet = {navn: til_tabell(verdi) for navn, verdi in data.items()}
         entitet["PartitionKey"] = pk
         entitet["RowKey"] = rk
-        self._klient(tabell).upsert_entity(entitet)
+        self._tabell(tabell).upsert_entity(entitet)
 
     def skann(self, tabell: str, pk: str, med_nokler: bool = False) -> list[dict]:
         spoersmaal = f"PartitionKey eq '{pk}'"
         rader = []
-        for entitet in self._klient(tabell).query_entities(spoersmaal):
+        for entitet in self._tabell(tabell).query_entities(spoersmaal):
             rad = {k: fra_tabell(v) for k, v in entitet.items()
                    if k not in ("PartitionKey", "RowKey", "Timestamp", "etag")}
             if med_nokler:
@@ -138,7 +161,7 @@ class TabellLager(Lager):
         from azure.core.exceptions import ResourceNotFoundError
 
         try:
-            self._klient(tabell).delete_entity(partition_key=pk, row_key=rk)
+            self._tabell(tabell).delete_entity(partition_key=pk, row_key=rk)
         except ResourceNotFoundError:
             return
 
