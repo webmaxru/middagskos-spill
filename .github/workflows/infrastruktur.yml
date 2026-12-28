@@ -1,4 +1,5 @@
-# Ruller ut spillets infrastruktur med Bicep. Kjør what-if først.
+# Ruller ut spillets infrastruktur med Bicep. Standard er create; what-if er et eget valg.
+# En what-if går grønn uten å lage noe, så den er ikke standard.
 # Malen oppretter rolletildelinger, så identiteten trenger Role Based Access Control Administrator
 # på ressursgruppen i tillegg til Contributor.
 name: Infrastruktur
@@ -7,10 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       modus:
-        description: "what-if = vis endringer, create = rull ut"
+        description: "create = rull ut, what-if = vis endringer uten å gjøre dem"
         type: choice
-        options: [what-if, create]
-        default: what-if
+        options: [create, what-if]
+        default: create
 
 permissions:
   id-token: write
@@ -23,6 +24,12 @@ jobs:
     environment: produksjon
     steps:
       - uses: actions/checkout@v4
+      - name: Vis hva kjøringen gjør
+        run: |
+          echo "### Infrastruktur: ${{ inputs.modus }}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ inputs.modus }}" = "what-if" ]; then
+            echo "what-if gjør ingen endringer. Kjør på nytt med create for å rulle ut." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
