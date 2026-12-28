@@ -114,7 +114,7 @@
       } else if (aarsak.kind === "model") {
         var svar = "«" + aarsak.question + "» " + tall(Number(aarsak.probability).toFixed(2)) +
           (aarsak.scale ? " av " + aarsak.scale : "") + " · " + aarsak.band;
-        liste.appendChild(linje("Modell", "modell", svar, "· " + aarsak.deployment));
+        liste.appendChild(linje("Modell", "modell", svar, ""));
       } else if (aarsak.kind === "crowd") {
         var folk = aarsak.votes + (aarsak.votes === 1 ? " stemme" : " stemmer") + " · " +
           Math.round(aarsak.share * 100) + " prosent" + (aarsak.depth ? " · dybde " + aarsak.depth : "");
@@ -417,6 +417,49 @@
       .catch(function () { if (dag) foelgTellingen(dag); });
   }
 
+  function visVri(data) {
+    var seksjon = document.getElementById("vri");
+    var vri = data.vri;
+    if (!seksjon) return;
+    if (!vri || !vri.id) {
+      seksjon.hidden = true;
+      return;
+    }
+    tekst(document.getElementById("vri-tittel"), vri.tittel || "Kveldens vri");
+    tekst(document.getElementById("vri-fortelling"), vri.fortelling || "");
+    tekst(document.getElementById("vri-provenans"), vri.provenans || "");
+
+    var bevis = document.getElementById("vri-bevis");
+    bevis.innerHTML = "";
+    (vri.bevis || []).forEach(function (aarsak) {
+      if (aarsak && aarsak.kind === "data") {
+        var hoved = aarsak.value + (aarsak.unit ? " " + aarsak.unit : "");
+        var under = "· " + aarsak.service + " · sett " + klokke(aarsak.observed_at) +
+          (aarsak.effect ? ". " + aarsak.effect : "");
+        bevis.appendChild(linje("Data", "data", hoved, under));
+      }
+    });
+
+    var sporsmal = document.getElementById("vri-sporsmal");
+    var alternativer = document.getElementById("vri-alternativer");
+    alternativer.innerHTML = "";
+    tekst(sporsmal, vri.sporsmal || "");
+    sporsmal.hidden = !vri.sporsmal;
+    (vri.alternativer || []).forEach(function (alternativ) {
+      var li = document.createElement("li");
+      li.textContent = alternativ.tekst || alternativ.id;
+      if (alternativ.konsekvens) {
+        var k = document.createElement("span");
+        k.className = "kilde";
+        k.textContent = " · " + alternativ.konsekvens;
+        li.appendChild(k);
+      }
+      alternativer.appendChild(li);
+    });
+
+    seksjon.hidden = false;
+  }
+
   function tegn(data) {
     dag = data;
     tellingForsoek = 0;
@@ -443,6 +486,8 @@
       forhold.appendChild(li);
     });
 
+    visVri(data);
+
     var beholder = document.getElementById("beslutninger");
     beholder.innerHTML = "";
     if (!liste.length) {
@@ -456,8 +501,8 @@
     var motor = document.getElementById("motor");
     var motorData = data.motor || {};
     var merknad = motorData.merknad ? " " + motorData.merknad : "";
-    tekst(motor, "Motoren er Microsoft-Decision-1.1 i Foundry, deployment " + (motorData.deployment || "") +
-      " (" + (motorData.modus || "ukjent") + "). Hvert kort viser dataverdien, modellens spørsmål og stemmetallet." + merknad);
+    tekst(motor, "Hvert valg er vurdert av beslutningsmodellen. Kortet viser spørsmålet den fikk, svaret " +
+      "og dataverdien bak, og ingenting er skrevet etterpå." + merknad);
 
     var krediteringer = [];
     liste.forEach(function (b) {

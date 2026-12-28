@@ -1,0 +1,72 @@
+[
+  {
+    "id": "vri-okonomi-001",
+    "tittel": "Strømregningen kommer samme dag som middagen",
+    "tema": "okonomi",
+    "alvor": 2,
+    "dager": [4, 5, 6],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.25 },
+    "virkning": {
+      "budsjett_endring_kr": -40,
+      "sporsmal": "Regningen kom i dag. Hva gjør vi med middagen?",
+      "alternativer": [
+        {
+          "id": "kutt_middagen",
+          "tekst": "Middagen kuttes til det billigste vi har",
+          "konsekvens": "Regningen blir lettere, og alle merker at det ble en annen kveld.",
+          "retning": "trekk_seg"
+        },
+        {
+          "id": "spise_som_planlagt",
+          "tekst": "Vi spiser som planlagt og tar regningen i morgen",
+          "konsekvens": "Kvelden blir som tenkt, og tallet ligger der likevel.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "snakke_om_regningen",
+          "tekst": "Vi legger regningen på bordet og snakker om den",
+          "konsekvens": "Det blir en samtale om penger midt i middagen.",
+          "retning": "snakk_om_det"
+        }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "matprisene har steget, og regningen kommer på toppen" }
+      ]
+    },
+    "fortelling": "Strømregningen ligger på benken med tallene mot seg. Ingen har sagt noe om den, men alle har sett den.",
+    "provenans": "Regningen kom i dag, og budsjettet for kvelden er senket.",
+    "neste": ["vri-okonomi-002"]
+  },
+  {
+    "id": "vri-okonomi-002",
+    "tittel": "Naboen tilbyr å dele handlingen",
+    "tema": "okonomi",
+    "alvor": 1,
+    "dager": [5, 6, 7],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "budsjett_endring_kr": 60,
+      "sporsmal": "Naboen vil handle sammen. Sier vi ja?",
+      "alternativer": [
+        {
+          "id": "dele",
+          "tekst": "Vi deler handlingen og kvitteringen",
+          "konsekvens": "Det blir billigere, og noen andre får se hva vi kjøper.",
+          "retning": "inviter"
+        },
+        {
+          "id": "takk_nei",
+          "tekst": "Vi takker nei og handler selv",
+          "konsekvens": "Vi beholder regningen og oss selv for oss selv.",
+          "retning": "trekk_seg"
+        }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "prisene har steget, og det merkes på begge hus" }
+      ]
+    },
+    "fortelling": "Naboen ringer og spør om å slå sammen handlelisten. Det er et lite spørsmål som betyr noe.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  }
+]

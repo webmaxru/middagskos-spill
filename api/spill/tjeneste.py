@@ -7,11 +7,12 @@ Scoringen bufres per dag og alternativ, så alle lesere ser samme svar og modell
 
 from __future__ import annotations
 
-from datetime import date
+import logging
+from datetime import date, timedelta
 
 from . import data as data_modul
 from . import dager as dager_modul
-from . import husregler, konfig as konfig_modul, provenans, stemmer
+from . import husregler, konfig as konfig_modul, provenans, stemmer, vrier
 from .klient import Beslutningsklient, ModellFeil, lag_klient
 from .lager import Lager, lag_lager
 
@@ -121,6 +122,38 @@ def _avviste_provenans(avviste, alle_alternativer: list[dict], husstand: dict,
     return ut
 
 
+def _forrige_retning(lager: Lager, dato: date) -> str | None:
+    """Hva kvelden før endte med. Stemmevrier henger sammen med den, ikke med tilfeldigheter."""
+    status = lager.hent(stemmer.DAGSSTATUS, (dato - timedelta(days=1)).isoformat(), "vinner")
+    return (status or {}).get("retning")
+
+
+def _velg_vri(dato: date, dag, forhold: dict, lager: Lager) -> dict | None:
+    try:
+        return vrier.velg(dato, dag.nr, forhold=forhold, forrige_retning=_forrige_retning(lager, dato),
+                          lager=lager)
+    except Exception:  # en vri skal aldri stoppe kvelden
+        logging.getLogger(__name__).warning("Kunne ikke velge vri for %s", dato.isoformat(), exc_info=True)
+        return None
+
+
+def _vri_bevis(vri: dict, forhold: dict) -> list[dict]:
+    """Den nøyaktige verdien som utløste vrien, når det var en verdi som utløste den."""
+    utloser = vri.get("utloser") or {}
+    if utloser.get("type") != "data":
+        return []
+    opplysning = (forhold or {}).get(utloser.get("tjeneste"))
+    if opplysning is None or not getattr(opplysning, "ok", False):
+        return []
+    effekt = ""
+    for kobling in (vri.get("virkning") or {}).get("datakobling") or []:
+        if kobling.get("tjeneste") == utloser.get("tjeneste"):
+            effekt = kobling.get("effekt", "")
+    record = provenans.datakilde(utloser["tjeneste"], opplysning.verdi, getattr(opplysning, "enhet", ""),
+                                 getattr(opplysning, "sett", ""), effekt)
+    return [record] if record else []
+
+
 def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
               lager: Lager | None = None, naa=None) -> dict:
     konf = konf or konfig_modul.fra_miljo()
@@ -131,6 +164,7 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
     innhold = dag.innhold
     husstand = innhold.get("husstand") or {}
     forhold = data_modul.hent_forhold(innhold, konf)
+    vri = _velg_vri(dato, dag, forhold, lager)
 
     motor = {"navn": "Microsoft-Decision-1.1", "deployment": konf.foundry_deployment,
              "modus": "husregler", "merknad": ""}
@@ -207,5 +241,6 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
         "scene": innhold.get("scene") or {},
         "forhold": [f.som_json() for f in forhold.values()],
         "beslutninger": beslutninger,
+        "vri": {**vrier.som_json(vri), "bevis": _vri_bevis(vri, forhold)} if vri else None,
         "motor": motor,
     }
