@@ -1,0 +1,418 @@
+[
+  {
+    "id": "vri-vaer-001",
+    "tittel": "Vannet stiger i gata",
+    "tema": "vaer",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Vannet stiger i gata. Flytter vi bilen?",
+      "alternativer": [
+        { "id": "flytt", "tekst": "Vi flytter bilen", "konsekvens": "Det blir en tur i regnet, og bilen står tørt.", "retning": "husets" },
+        { "id": "staa", "tekst": "Vi lar den stå", "konsekvens": "Det blir vann i bilen, og ingen sier noe.", "retning": "lat_som" },
+        { "id": "nabo", "tekst": "Vi hjelper naboen med hans bil også", "konsekvens": "Det blir to biler og en historie.", "retning": "inviter" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "regnet har fylt gata med vann" }
+      ]
+    },
+    "fortelling": "Vatnet stig i gata, og det står over kumlokket utanfor. Bilen står på det lågaste punktet i innkjøyrselen.",
+    "provenans": "Vrien kom fordi regnet har fylt gata med vann.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-002",
+    "tittel": "Vinden tar trampolinen",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Trampolinen har blåst over gjerdet. Henter vi den?",
+      "alternativer": [
+        { "id": "hent", "tekst": "Vi henter den", "konsekvens": "Vi må inn i naboens hage, og det blir en prat.", "retning": "husets" },
+        { "id": "ligg", "tekst": "Vi lar den ligge", "konsekvens": "Den blir liggende der til noen sier noe.", "retning": "lat_som" },
+        { "id": "nabo", "tekst": "Vi spør naboen om hjelp", "konsekvens": "Han ler, og det blir en liten samtale.", "retning": "inviter" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det blåser, og trampolinen står løst" }
+      ]
+    },
+    "fortelling": "Vinden har teke trampolina over gjerdet, og ho ligg no i hagen til naboen. Det er ikkje første gong.",
+    "provenans": "Vrien kom fordi det blåser, og trampolinen ikke sto fast.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-003",
+    "tittel": "Strømbrudd",
+    "tema": "vaer",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "budsjett_endring_kr": -200,
+      "sporsmal": "Strømmen er borte. Hva gjør vi med middagen?",
+      "alternativer": [
+        { "id": "kald", "tekst": "Vi lager kald mat", "konsekvens": "Det blir brød og pålegg, og alle spiser.", "retning": "husets" },
+        { "id": "ute", "tekst": "Vi går ut og spiser", "konsekvens": "Det koster penger, og det blir en annen kveld.", "retning": "trekk_seg" },
+        { "id": "lys", "tekst": "Vi dekker bordet med stearinlys", "konsekvens": "Det blir varmt i stemningen, om ikke i maten.", "retning": "inviter" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "strømmen gikk etter vindkastene" }
+      ]
+    },
+    "fortelling": "Straumen har gått, og det er mørkt i hele gata. Stearinlysa er funne fram, og komfyren er kald.",
+    "provenans": "Vrien kom fordi strømmen gikk i hele gata.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-004",
+    "tittel": "Det snør i påska",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [7, 8],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Det snør, og naboene skal komme. Måker vi?",
+      "alternativer": [
+        { "id": "maak", "tekst": "Vi måker trappa", "konsekvens": "Det blir gjort, og gjestene kommer tørre inn.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi lar det ligge", "konsekvens": "Gjestene må sparke seg vei.", "retning": "lat_som" },
+        { "id": "avlys", "tekst": "Vi spør om de vil komme likevel", "konsekvens": "De sier ja, og kommer våte.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det snør, og det legger seg på trappa" }
+      ]
+    },
+    "fortelling": "Det snør i påska, og det legg seg på trappa. Naboane skal komme, og ingen har måkt.",
+    "provenans": "Vrien kom fordi det snør, og trappa er full.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-005",
+    "tittel": "Taket lekker",
+    "tema": "vaer",
+    "alvor": 3,
+    "dager": [5, 6],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "budsjett_endring_kr": -400,
+      "sporsmal": "Taket lekker. Hvem ringer håndverkeren?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer med en gang", "konsekvens": "Det blir en avtale, og en regning.", "retning": "husets" },
+        { "id": "botte", "tekst": "Vi setter fram flere bøtter", "konsekvens": "Det holder i natt, og ikke lenger.", "retning": "lat_som" },
+        { "id": "nabo", "tekst": "Vi spør naboen hvem han bruker", "konsekvens": "Det blir et tips og en historie om hans eget tak.", "retning": "snakk_om_det" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "regnet har funnet en vei gjennom taket" }
+      ]
+    },
+    "fortelling": "Det lekker frå taket, og det står ei bøtte under lekkasjen. Lyden av vatn i bøtta er det høgaste i huset.",
+    "provenans": "Vrien kom fordi regnet har funnet en vei gjennom taket.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-006",
+    "tittel": "Klærne tørker ikke",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Klærne tørker ikke ute. Hvor henger vi dem?",
+      "alternativer": [
+        { "id": "inne", "tekst": "Vi henger dem inne", "konsekvens": "Det blir fullt i stua, og det tørker.", "retning": "husets" },
+        { "id": "trommel", "tekst": "Vi bruker tørketrommelen", "konsekvens": "Det går fort, og det koster strøm.", "retning": "lat_som" },
+        { "id": "ute", "tekst": "De får henge ute", "konsekvens": "Det lukter fukt i morgen også.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Kleda har hengt ute i to dagar utan å tørke. Det luktar fukt i hele gangen, og stativet står i vegen.",
+    "provenans": "Klærne tørket ikke, og kvelden fikk et praktisk spørsmål.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-007",
+    "tittel": "Det er kaldt i huset",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "budsjett_endring_kr": -60,
+      "sporsmal": "Det er kaldt inne. Skrur vi opp varmen?",
+      "alternativer": [
+        { "id": "opp", "tekst": "Vi skrur opp", "konsekvens": "Det blir varmt, og strømregningen blir større.", "retning": "husets" },
+        { "id": "teppe", "tekst": "Vi henter tepper", "konsekvens": "Alle sitter med hvert sitt teppe.", "retning": "trekk_seg" },
+        { "id": "tidleg", "tekst": "Vi går tidlig i seng", "konsekvens": "Kvelden blir kort, og det er greit.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det er kaldt i huset, og ingen har skrudd opp varmen. Alle sit med jakka på, og ingen seier at det er kaldt.",
+    "provenans": "Det ble kaldt i huset, og kvelden måtte varme seg opp.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-008",
+    "tittel": "Tåka ligger over fjorden",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Tåka ligger tett. Går noen ut etter middag?",
+      "alternativer": [
+        { "id": "tur", "tekst": "Vi går en tur", "konsekvens": "Det blir en kort tur i tåka, og alle holder sammen.", "retning": "inviter" },
+        { "id": "inne", "tekst": "Vi blir inne", "konsekvens": "Det blir en rolig kveld, og ingen går ut.", "retning": "husets" },
+        { "id": "ein", "tekst": "En går ut alene", "konsekvens": "Det tar en halvtime, og ingen spør hvor.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Tåka ligg tett over fjorden, og ein ser ikkje andre sida. Det er stille ute, på ein måte som gjer huset høgare.",
+    "provenans": "Vrien er en åpning i historien: tåka kom inn om ettermiddagen.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-009",
+    "tittel": "Haglet kommer",
+    "tema": "vaer",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Haglet kommer. Henter vi inn det som står ute?",
+      "alternativer": [
+        { "id": "hent", "tekst": "Vi henter alt inn", "konsekvens": "Det blir vått på gulvet, men det blir gjort.", "retning": "husets" },
+        { "id": "staa", "tekst": "Det får stå", "konsekvens": "Haglet ødelegger det som står der.", "retning": "lat_som" },
+        { "id": "dekk", "tekst": "Vi dekker det til", "konsekvens": "Det holder, og det er raskt gjort.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Haglet kjem brått, og det som står ute står framleis ute. Ingen har teke inn noko, fordi ingen har brydd seg.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-010",
+    "tittel": "Det er meldt sol",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [8, 9],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Det er meldt sol. Spiser vi ute?",
+      "alternativer": [
+        { "id": "ute", "tekst": "Vi spiser ute", "konsekvens": "Det blir kaldt, men det blir en kveld ingen glemmer.", "retning": "inviter" },
+        { "id": "inne", "tekst": "Vi spiser inne", "konsekvens": "Det blir som vanlig, og sola får vente.", "retning": "lat_som" },
+        { "id": "vurder", "tekst": "Vi bestemmer i morgen", "konsekvens": "Det blir en avgjørelse som aldri blir tatt.", "retning": "husets" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er meldt sol i morgen" }
+      ]
+    },
+    "fortelling": "Det er meldt sol i morgon, første gong på ei veke. Nokon har alt byrja å snakke om å ete ute.",
+    "provenans": "Vrien kom fordi det er meldt sol, og huset vil ut.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-011",
+    "tittel": "Varmepumpen har frosset",
+    "tema": "vaer",
+    "alvor": 2,
+    "dager": [1, 2],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -250,
+      "sporsmal": "Varmepumpen virker ikke. Ringer vi noen?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer service", "konsekvens": "Det blir en avtale og en regning.", "retning": "husets" },
+        { "id": "ovn", "tekst": "Vi setter fram en ovn", "konsekvens": "Det blir varmt i stua, og kaldt på rommene.", "retning": "lat_som" },
+        { "id": "vent", "tekst": "Vi venter til i morgen", "konsekvens": "Det blir en kald natt.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Varmepumpa har frosse, og det kjem kald luft ut av henne. Det står ein feilkode i vindauget som ingen kjenner.",
+    "provenans": "Varmepumpen stoppet, og kvelden ble kald.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-012",
+    "tittel": "Det lukter røyk fra pipa",
+    "tema": "vaer",
+    "alvor": 3,
+    "dager": [6, 7],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det lukter røyk fra pipa. Sjekker vi?",
+      "alternativer": [
+        { "id": "sjekk", "tekst": "Noen går ut og ser", "konsekvens": "Det viser seg å være naboens pipe.", "retning": "husets" },
+        { "id": "brann", "tekst": "Vi ringer brannvesenet", "konsekvens": "De kommer, og det var ingenting.", "retning": "snakk_om_det" },
+        { "id": "luft", "tekst": "Vi lufter ut", "konsekvens": "Lukta blir borte, og ingen sier mer.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det luktar røyk frå pipa, og det er ikkje ved som brenn. Lukta kjem i kast, og ingen vil vere den som seier det først.",
+    "provenans": "Vrien er en åpning i historien: lukta kom da det ble kaldere.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-013",
+    "tittel": "Snøen ligger tungt på taket",
+    "tema": "vaer",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "budsjett_endring_kr": -300,
+      "sporsmal": "Det er mye snø på taket. Måker vi?",
+      "alternativer": [
+        { "id": "maak", "tekst": "Vi måker taket", "konsekvens": "Det blir en hard dag, og det blir gjort.", "retning": "husets" },
+        { "id": "ring", "tekst": "Vi ringer noen som kan gjøre det", "konsekvens": "Det koster penger, og det blir trygt.", "retning": "trekk_seg" },
+        { "id": "vent", "tekst": "Vi venter og ser", "konsekvens": "Snøen blir liggende, og alle tenker på den.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det har kommet mye snø, og taket bærer den" }
+      ]
+    },
+    "fortelling": "Det har kome mykje snø, og han ligg tungt på taket. Ingen har vore oppe for å måke, og ingen veit kor mykje han tåler.",
+    "provenans": "Vrien kom fordi det har kommet mye snø, og taket bærer den.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-014",
+    "tittel": "Vinduet har knust",
+    "tema": "vaer",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "budsjett_endring_kr": -500,
+      "sporsmal": "Et vindu har knust. Hva gjør vi først?",
+      "alternativer": [
+        { "id": "tett", "tekst": "Vi tetter med papp", "konsekvens": "Det blir tett nok for natten.", "retning": "husets" },
+        { "id": "glass", "tekst": "Vi ringer glassmester", "konsekvens": "Det blir en regning og en time.", "retning": "snakk_om_det" },
+        { "id": "flytt", "tekst": "Vi flytter oss til et annet rom", "konsekvens": "Det blir kaldt i stua, og middagen flyttes.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "vinden tok et vindu" }
+      ]
+    },
+    "fortelling": "Eit vindauge har knust i vinden, og det står opent inn til stua. Det er kaldt, og det er glas på gulvet.",
+    "provenans": "Vrien kom fordi vinden tok et vindu.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-015",
+    "tittel": "Det er varmt for årstiden",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [7, 8],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Det er varmt ute. Griller vi?",
+      "alternativer": [
+        { "id": "grill", "tekst": "Vi griller", "konsekvens": "Det blir en kveld ute, og maten blir enkel.", "retning": "inviter" },
+        { "id": "vanleg", "tekst": "Vi lager vanlig middag", "konsekvens": "Det blir som planlagt, og sola går ned.", "retning": "husets" },
+        { "id": "ute_inne", "tekst": "Vi spiser ute, men lager inne", "konsekvens": "Det blir to flyttinger og en god kveld.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er uvanlig varmt for årstiden" }
+      ]
+    },
+    "fortelling": "Det er varmt for årstida, og sola har stått på verandaen heile dagen. Nokon har alt sett på grillen.",
+    "provenans": "Vrien kom fordi det er uvanlig varmt for årstiden.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-016",
+    "tittel": "Regnet slår mot ruta",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [6],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Regnet slår mot ruta. Flytter vi veden inn?",
+      "alternativer": [
+        { "id": "flytt", "tekst": "Vi bærer den inn", "konsekvens": "Det blir vått i gangen, og tørt i ovnen.", "retning": "husets" },
+        { "id": "staa", "tekst": "Den får stå", "konsekvens": "Den blir våt, og det merkes i morgen.", "retning": "trekk_seg" },
+        { "id": "dekk", "tekst": "Vi dekker den til", "konsekvens": "Det holder det verste regnet.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Regnet slår mot ruta, og det er meldt meir. Veden ligg ute utan tak, og det er ingen som har flytta han.",
+    "provenans": "Vrien kom fordi regnet kom tilbake, og veden sto ute.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-017",
+    "tittel": "Det er glatt på trappa",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Det er glatt på trappa. Strør vi?",
+      "alternativer": [
+        { "id": "stro", "tekst": "Vi strør", "konsekvens": "Det tar fem minutter, og farmor kan gå.", "retning": "husets" },
+        { "id": "rundt", "tekst": "Vi går rundt", "konsekvens": "Det blir en omvei, og trappa blir liggende.", "retning": "trekk_seg" },
+        { "id": "nabo", "tekst": "Vi spør naboen om han har strøsand", "konsekvens": "Det blir en pose og en prat.", "retning": "inviter" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er glatt på trappa" }
+      ]
+    },
+    "fortelling": "Det er glatt på trappa, og farmor skal ut i morgon. Det er ikkje strødd, og ingen har tenkt på det.",
+    "provenans": "Vrien kom fordi det er glatt, og trappa er ikke strødd.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-018",
+    "tittel": "Det er meldt storm",
+    "tema": "vaer",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Det er meldt storm. Sikrer vi hagen?",
+      "alternativer": [
+        { "id": "sikre", "tekst": "Vi sikrer alt", "konsekvens": "Det blir en time ute i vinden.", "retning": "husets" },
+        { "id": "staa", "tekst": "Det får stå", "konsekvens": "Stolene blåser over ende i natt.", "retning": "lat_som" },
+        { "id": "nabo", "tekst": "Vi hjelper naboen også", "konsekvens": "Det blir en felles innsats i vinden.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Det er meldt storm, og hagen står som han står. Ingen har teke inn møblar eller sikra noko, fordi ingen har gidda.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": ["vri-vaer-005"]
+  },
+  {
+    "id": "vri-vaer-019",
+    "tittel": "Frost om natten",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Det er meldt frost. Tar vi inn blomstene?",
+      "alternativer": [
+        { "id": "inn", "tekst": "Vi bærer dem inn", "konsekvens": "Det blir fullt i stua, og de overlever.", "retning": "husets" },
+        { "id": "ute", "tekst": "De får stå", "konsekvens": "Noen av dem tåler det, og noen gjør det ikke.", "retning": "trekk_seg" },
+        { "id": "dekk", "tekst": "Vi dekker dem til", "konsekvens": "Det holder natten over.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det er meldt frost om natta, og blomstene står ute i potter. Det er for tidleg på året, men det er ikkje første gong.",
+    "provenans": "Vrien kom fordi det er meldt frost, og plantene står ute.",
+    "neste": []
+  },
+  {
+    "id": "vri-vaer-020",
+    "tittel": "Varmen kommer tilbake",
+    "tema": "vaer",
+    "alvor": 1,
+    "dager": [9],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det er blitt varmt. Spiser vi siste middag ute?",
+      "alternativer": [
+        { "id": "ute", "tekst": "Vi dekker bordet ute", "konsekvens": "Det blir en siste kveld i lyset.", "retning": "inviter" },
+        { "id": "inne", "tekst": "Vi spiser inne", "konsekvens": "Det blir som de andre kveldene.", "retning": "husets" },
+        { "id": "halv", "tekst": "Vi sitter ute etterpå", "konsekvens": "Middagen blir inne, og kaffen blir ute.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Varmen har kome tilbake, og snøen på plenen er borte. Det er siste kveld, og det er lyst lenge.",
+    "provenans": "Vrien er en åpning i historien: været snudde til siste kveld.",
+    "neste": []
+  }
+]
