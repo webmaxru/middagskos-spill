@@ -24,6 +24,26 @@ jobs:
     environment: produksjon
     steps:
       - uses: actions/checkout@v4
+
+      # Malen deklarerer hele listen av app-innstillinger, og en utrulling skriver den som hele listen.
+      # To av innstillingene er hemmeligheter og står derfor ikke i malen; de settes lenger ned, etter
+      # utrullingen. Denne sjekken går først, så en kjøring som ikke kan sette dem tilbake stopper før
+      # den har fjernet dem.
+      - name: Kontroller at hemmelighetene finnes
+        if: inputs.modus == 'create'
+        env:
+          SPILL_ADMIN_NOKKEL: ${{ secrets.SPILL_ADMIN_NOKKEL }}
+          SPILL_EPOST_HEMMELIGHET: ${{ secrets.SPILL_EPOST_HEMMELIGHET }}
+        run: |
+          set -euo pipefail
+          mangler=0
+          for navn in SPILL_ADMIN_NOKKEL SPILL_EPOST_HEMMELIGHET; do
+            if [ -z "${!navn}" ]; then
+              echo "::error::$navn mangler som hemmelighet i miljøet produksjon. Utrullingen ville fjernet den fra appen uten å sette den tilbake, så den er stoppet før den begynte. Se docs/DRIFT.md."
+              mangler=1
+            fi
+          done
+          exit "$mangler"
       - name: Vis hva kjøringen gjør
         run: |
           echo "### Infrastruktur: ${{ inputs.modus }}" >> "$GITHUB_STEP_SUMMARY"
@@ -42,3 +62,30 @@ jobs:
             --resource-group "${{ vars.SPILL_RESSURSGRUPPE }}" \
             --name "spill-${{ github.run_number }}" \
             --parameters infra/main.bicepparam
+
+      # Her og ikke i malen: verdiene er hemmeligheter, og det som står i malen havner i utrullings-
+      # historikken, som alle med leserett på ressursgruppen kan åpne. Kommandoen får verdiene fra
+      # miljøet, ikke fra kommandolinjen i klartekst i loggen, og GitHub maskerer dem. Etterpå sjekkes
+      # det at de faktisk står der, uten å skrive verdiene.
+      - name: Sett hemmelighetene som ikke står i malen
+        if: inputs.modus == 'create'
+        env:
+          SPILL_ADMIN_NOKKEL: ${{ secrets.SPILL_ADMIN_NOKKEL }}
+          SPILL_EPOST_HEMMELIGHET: ${{ secrets.SPILL_EPOST_HEMMELIGHET }}
+        run: |
+          set -euo pipefail
+          APP="${{ vars.SPILL_FUNKSJONSAPP }}"
+          RG="${{ vars.SPILL_RESSURSGRUPPE }}"
+          az functionapp config appsettings set -g "$RG" -n "$APP" \
+            --settings "SPILL_ADMIN_NOKKEL=$SPILL_ADMIN_NOKKEL" \
+                       "SPILL_EPOST_HEMMELIGHET=$SPILL_EPOST_HEMMELIGHET" \
+            --output none
+          for navn in SPILL_ADMIN_NOKKEL SPILL_EPOST_HEMMELIGHET; do
+            satt=$(az functionapp config appsettings list -g "$RG" -n "$APP" \
+              --query "[?name=='$navn'].name" -o tsv)
+            if [ "$satt" != "$navn" ]; then
+              echo "::error::$navn kom ikke på plass etter utrullingen."
+              exit 1
+            fi
+            echo "$navn er satt."
+          done

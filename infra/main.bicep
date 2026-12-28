@@ -257,6 +257,11 @@ resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
   properties: { reserved: true }
 }
 
+// Hele listen av app-innstillinger på funksjonsappen. En utrulling skriver denne listen som hele
+// listen, så alt som bare er satt for hånd forsvinner ved neste kjøring: nye innstillinger skal inn
+// her. To innstillinger er hemmeligheter og står med vilje ikke her, SPILL_ADMIN_NOKKEL og
+// SPILL_EPOST_HEMMELIGHET. De settes av Infrastruktur-arbeidsflyten etter utrullingen, fra
+// GitHub-secrets, slik at verdiene aldri havner i utrullingshistorikken. Se docs/DRIFT.md.
 var appInnstillinger = [
   { name: 'AzureWebJobsStorage__accountName', value: lagring.name }
   { name: 'AzureWebJobsStorage__credential', value: 'managedidentity' }

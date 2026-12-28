@@ -9,11 +9,14 @@
    Organization `webmaxru`, repository `middagskos-spill`, entity type **Environment**, environment `produksjon`,
    name `github-middagskos-spill`. Uten denne dør første deploy på innlogging, og det ser ut som kodefeil.
 2. **Miljøet `produksjon` i `webmaxru/middagskos-spill`** med de samme navnene som verktøyet bruker:
-   secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_STATIC_WEB_APPS_API_TOKEN`;
+   secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_STATIC_WEB_APPS_API_TOKEN`,
+   `SPILL_ADMIN_NOKKEL`, `SPILL_EPOST_HEMMELIGHET`;
    variabler `SPILL_RESSURSGRUPPE` (`rg-middagskos`), `SPILL_FUNKSJONSAPP`, `SPILL_API_URL`, `SPILL_NETTSIDE_URL`.
    De tre første hemmelighetene er de samme verdiene som i det gamle miljøet. SWA-tokenet er nytt og hentes
    fra `pozitiv-swa` etter at infrastrukturen er rullet ut: `az staticwebapp secrets list -n pozitiv-swa
    -g rg-middagskos --query properties.apiKey -o tsv`. Steg 2-skriptet gjør det selv.
+   De to siste er spillets egne: de står ikke i malen og settes av `Infrastruktur` etter utrullingen, se
+   «To innstillinger står ikke i malen» under.
 3. **Actions, General, Workflow permissions:** allow GitHub Actions to create and approve pull requests.
    apply-patch-arbeidsflyten trenger det for å åpne PR-en.
 4. **Infrastruktur først.** Kjør `Infrastruktur` med `modus=create`. Vil du se endringene først, kjør
@@ -26,7 +29,30 @@
    `/api/helse` og at nettsiden viser riktig commit. Har den kjørt før infrastrukturen og variablene
    fantes, kjør den på nytt etter steg 4; den stopper på første steg som mangler noe.
 
-Ingen av stegene krever en hemmelighet i repoet, og ingen av dem oppretter e-postressurser.
+Ingen av stegene legger en hemmelighet i repoet, og ingen av dem oppretter e-postressurser.
+
+## To innstillinger står ikke i malen
+
+`infra/main.bicep` deklarerer hele listen av app-innstillinger på funksjonsappen, og en utrulling skriver
+den listen som hele listen. Alt som bare er satt for hånd forsvinner derfor ved neste `Infrastruktur`-kjøring
+med `create`. Det gjelder to verdier som er hemmeligheter, og som derfor ikke skal inn i malen, i
+`infra/main.bicepparam` eller i utrullingshistorikken:
+
+| App-innstilling | Hemmelighet i miljøet `produksjon` | Hva den gjør |
+| --- | --- | --- |
+| `SPILL_ADMIN_NOKKEL` | `SPILL_ADMIN_NOKKEL` | nøkkelen bakrommet krever i `x-admin-nokkel`. Tom = panelet av. |
+| `SPILL_EPOST_HEMMELIGHET` | `SPILL_EPOST_HEMMELIGHET` | nøkkelen bekreft- og avmeldingslenkene utledes fra. Er den tom, er påmeldingen stengt. Endres den, slutter lenker som alt er sendt å virke. |
+
+`Infrastruktur` sjekker først at begge hemmelighetene finnes og stopper uten å røre noe hvis en mangler.
+Etter utrullingen setter den dem med `az functionapp config appsettings set` og kontrollerer at de står der.
+Verdiene går fra miljøet til kommandoen, aldri ut i loggen, og aldri inn i utrullingshistorikken.
+
+Funksjonsappen leser innstillingene på nytt ved hver forespørsel (`konfig.fra_miljo()` inne i hver
+funksjon), så en verdi som settes etter utrullingen virker fra neste forespørsel. Selve app-innstillingene
+leses bare ved oppstart av prosessen, og Azure restarter appen når de endres; et eget restart-steg trengs ikke.
+
+En ny innstilling som ikke er en hemmelighet hører i `appInnstillinger` i malen. Da er den med i what-if, og
+den overlever utrullingen.
 
 ## Domenet middagskos.no
 
