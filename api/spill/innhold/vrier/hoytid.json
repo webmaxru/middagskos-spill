@@ -1,0 +1,390 @@
+[
+  {
+    "id": "vri-hoytid-001",
+    "tittel": "Appelsinene er ikke kjøpt",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Vi har glemt appelsinene. Kjøper vi dem?",
+      "alternativer": [
+        { "id": "kjop", "tekst": "Vi kjøper en hel pose", "konsekvens": "Det blir appelsiner til hele uka.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Det blir en påske uten appelsinlukt.", "retning": "trekk_seg" },
+        { "id": "nabo", "tekst": "Vi låner et par av naboen", "konsekvens": "Det blir en liten tjeneste og en prat.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Det er ikkje appelsinar i huset, og det er påske. Det er ikkje ein katastrofe, men det er noko som manglar på bordet.",
+    "provenans": "Appelsinene manglet da bordet ble dekket.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-002",
+    "tittel": "Påskekrimmen er utsolgt",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Påskekrimmen er utsolgt. Hva leser vi?",
+      "alternativer": [
+        { "id": "gammal", "tekst": "Vi finner en gammel bok", "konsekvens": "Det blir en kjent historie på nytt.", "retning": "husets" },
+        { "id": "lan", "tekst": "Vi låner av noen", "konsekvens": "Det blir en bok med andres lukt i.", "retning": "inviter" },
+        { "id": "ingen", "tekst": "Ingen leser i år", "konsekvens": "Det blir en påske uten krim.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Påskekrimmen er utsolgt i butikken, og det er berre pocketbøker igjen. Det er ein tradisjon som ikkje vil gå i oppfylling i år.",
+    "provenans": "Boken var utsolgt, og kvelden måtte finne en annen.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-003",
+    "tittel": "Eggene skal fargelegges",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Skal vi fargelegge egg i år?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi fargelegger alle eggene", "konsekvens": "Det blir søl og farger, og alle er med.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi koker dem som de er", "konsekvens": "Det blir enklere, og litt mindre påske.", "retning": "trekk_seg" },
+        { "id": "nokre", "tekst": "Vi fargelegger noen", "konsekvens": "Det blir en liten haug med farger.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det står eit glass med fargestoff i skapet, og det har stått der sidan i fjor. Egga ligg i kjøleskapet og ventar.",
+    "provenans": "Vrien er en åpning i historien: fargestoffet sto framme.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-004",
+    "tittel": "Påsketuren i regnet",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Det er meldt regn. Går vi på påsketur likevel?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi går likevel", "konsekvens": "Det blir vått, og det blir en historie.", "retning": "husets" },
+        { "id": "bli", "tekst": "Vi blir hjemme", "konsekvens": "Det blir en innedag med kortspill.", "retning": "trekk_seg" },
+        { "id": "kjore", "tekst": "Vi kjører et sted det er tørt", "konsekvens": "Det blir en tur i bil, og en annen rute.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er meldt regn hele dagen" }
+      ]
+    },
+    "fortelling": "Det er meldt regn heile dagen, og påsketuren har vore planlagt i veker. Nokon har alt teke på seg støvlane.",
+    "provenans": "Vrien kom fordi det er meldt regn på turdagen.",
+    "neste": ["vri-transport-011"]
+  },
+  {
+    "id": "vri-hoytid-005",
+    "tittel": "Hytta står tom",
+    "tema": "hoytid",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "budsjett_endring_kr": -500,
+      "sporsmal": "Hytta står tom. Drar vi dit?",
+      "alternativer": [
+        { "id": "dra", "tekst": "Vi drar", "konsekvens": "Det blir en tur, og en annen påske enn planlagt.", "retning": "inviter" },
+        { "id": "bli", "tekst": "Vi blir hjemme", "konsekvens": "Det blir en påske i huset, som før.", "retning": "husets" },
+        { "id": "lane", "tekst": "Vi låner den bort", "konsekvens": "Det blir stille her, og folk på hytta.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Hytta står tom, og det er ledig der i påska. Nøkkelen ligg i skuffen, og ingen har spurt om nokon vil dit.",
+    "provenans": "Vrien er en åpning i historien: hytta har stått tom siden i høst.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-006",
+    "tittel": "Slekta vil komme innom",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Slekta vil komme innom. Sier vi ja?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Det blir kaffe og flere stoler.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier at det ikke passer", "konsekvens": "Det blir et nei som må gjentas.", "retning": "trekk_seg" },
+        { "id": "kort", "tekst": "Vi sier at de kan komme en time", "konsekvens": "Det blir et kort besøk, og det holder.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Slekta ringer og vil kome innom i påska. Det er ikkje eit besøk som var planlagt, men det er ikkje uventa heller.",
+    "provenans": "Telefonen kom, og slekta ville innom.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-007",
+    "tittel": "Påskeeggjakten",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [7, 8],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Skal vi gjemme påskeegg?",
+      "alternativer": [
+        { "id": "gjem", "tekst": "Vi gjemmer egg i hele hagen", "konsekvens": "Det blir leiting og latter og et egg ingen finner.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi deler dem ut i stedet", "konsekvens": "Det blir ingen leiting, men alle får.", "retning": "trekk_seg" },
+        { "id": "nokre", "tekst": "Vi gjemmer noen få", "konsekvens": "Det blir en kort jakt, og det er nok.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Det er påskeegg å gøyme, og den yngste har alt byrja å leite i hagen. Egga ligg i ein pose på kjøkkenet.",
+    "provenans": "Vrien er en åpning i historien: posen med egg sto framme.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-008",
+    "tittel": "Fisken på langfredag",
+    "tema": "hoytid",
+    "alvor": 2,
+    "dager": [6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Det pleier å være fisk på langfredag. Holder vi på det?",
+      "alternativer": [
+        { "id": "hald", "tekst": "Vi holder på fisken", "konsekvens": "Det blir fisk, og alle vet hvorfor.", "retning": "husets" },
+        { "id": "bryt", "tekst": "Vi lager noe annet", "konsekvens": "Det blir en ny rett, og en gammel tradisjon mindre.", "retning": "trekk_seg" },
+        { "id": "ny", "tekst": "Vi lager fisk, men en ny rett", "konsekvens": "Det blir både gammelt og nytt.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det har vore fisk på langfredag i mange år, og i år er det ingen som har sagt at det skal vere det. Tradisjonen står i fare for å falle bort.",
+    "provenans": "Tradisjonen kom opp, og ingen hadde tatt ansvar for den.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-009",
+    "tittel": "Påskebordet",
+    "tema": "hoytid",
+    "alvor": 2,
+    "dager": [7],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "sporsmal": "Hva skal stå på påskebordet?",
+      "alternativer": [
+        { "id": "same", "tekst": "Det samme som alltid", "konsekvens": "Det blir gjenkjennelig, og ingen blir overrasket.", "retning": "husets" },
+        { "id": "nytt", "tekst": "Noe nytt i år", "konsekvens": "Det blir en overraskelse, og en diskusjon.", "retning": "inviter" },
+        { "id": "lite", "tekst": "Bare det nødvendige", "konsekvens": "Det blir et enkelt bord, og det er greit.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Påskebordet skal dekkes, og det er ulike meiningar om kva som skal stå på det. Nokon vil ha det som før, andre vil ha noko nytt.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-010",
+    "tittel": "Påskekortet fra farmor",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Farmor har sendt påskekort. Svarer vi?",
+      "alternativer": [
+        { "id": "svar", "tekst": "Vi sender et kort tilbake", "konsekvens": "Det blir kjøpt, skrevet og sendt.", "retning": "inviter" },
+        { "id": "ring", "tekst": "Vi ringer i stedet", "konsekvens": "Det blir en samtale, og hun blir glad.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det ligge", "konsekvens": "Kortet blir stående på hylla.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det har kome eit påskekort frå farmor, med ei hilsen som er skriven med stor skrift. Det ligg på hylla saman med andre kort.",
+    "provenans": "Kortet kom i posten, og det venter på et svar.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-011",
+    "tittel": "Skiløypa er preparert",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Skiløypa er preparert. Går noen på ski?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Noen går på ski", "konsekvens": "Det blir en tur i løypa, og vonde lår.", "retning": "inviter" },
+        { "id": "bli", "tekst": "Vi blir hjemme", "konsekvens": "Det blir en dag inne, og ski står i boden.", "retning": "trekk_seg" },
+        { "id": "seinare", "tekst": "Vi går senere", "konsekvens": "Det blir en tur i solnedgang.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "løypa er preparert, og det er kaldt nok" }
+      ]
+    },
+    "fortelling": "Skiløypa er preparert, og det er kaldt nok til at snøen held. Det er ikkje mange dagar igjen av det.",
+    "provenans": "Vrien kom fordi løypa er preparert og været holder.",
+    "neste": ["vri-hoytid-004"]
+  },
+  {
+    "id": "vri-hoytid-012",
+    "tittel": "Påskenøttene",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Det er påskenøtter i avisa. Løser vi dem?",
+      "alternativer": [
+        { "id": "loys", "tekst": "Vi løser dem sammen", "konsekvens": "Det blir en time med blyant og feil svar.", "retning": "inviter" },
+        { "id": "la", "tekst": "Vi lar dem være", "konsekvens": "Avisa blir liggende til neste dag.", "retning": "trekk_seg" },
+        { "id": "alle", "tekst": "Alle får hver sin nøtt", "konsekvens": "Det blir konkurranse ved bordet.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Det er påskenøtter i avisa, og nokon har alt byrja på den første. Blyanten ligg ved sida av tallerkenen.",
+    "provenans": "Påskenøttene kom i avisa, og kvelden fikk en oppgave.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-013",
+    "tittel": "Den gule duken",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [1],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Den gule duken er borte. Finner vi den?",
+      "alternativer": [
+        { "id": "leit", "tekst": "Vi leter i alle skap", "konsekvens": "Det tar en halvtime, og den ligger nederst.", "retning": "husets" },
+        { "id": "annen", "tekst": "Vi bruker en annen duk", "konsekvens": "Det blir en påske uten den gule.", "retning": "lat_som" },
+        { "id": "ny", "tekst": "Vi kjøper en ny", "konsekvens": "Det blir en ny duk, og en gammel historie.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Den gule duken skal på bordet, slik den alltid skal i påska. Ingen veit kvar han er, og skapet er fullt av andre dukar.",
+    "provenans": "Vrien er en åpning i historien: duken har vært borte siden i fjor.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-014",
+    "tittel": "Gjærbaksten",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Vi skal bake gjærbakst. Rekker vi det?",
+      "alternativer": [
+        { "id": "bak", "tekst": "Vi baker alt", "konsekvens": "Det blir brett på brett, og sent.", "retning": "husets" },
+        { "id": "kjop", "tekst": "Vi kjøper resten", "konsekvens": "Det blir ferdig bakst og en tom ovn.", "retning": "lat_som" },
+        { "id": "dropp", "tekst": "Vi dropper det", "konsekvens": "Deigen blir stående til den ikke er god.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det skal bakast gjærbakst, og deigen står til heving. Det er meir deig enn nokon hugsar å ha laga før.",
+    "provenans": "Deigen ble satt i dag, og kvelden måtte romme den.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-015",
+    "tittel": "Påskefilmen på TV",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [6],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Påskefilmen går på TV. Ser vi den?",
+      "alternativer": [
+        { "id": "se", "tekst": "Vi ser den", "konsekvens": "Det blir en kjent slutt og en rolig kveld.", "retning": "husets" },
+        { "id": "annet", "tekst": "Vi gjør noe annet", "konsekvens": "Det blir stille i stua, og TV-en står på.", "retning": "trekk_seg" },
+        { "id": "etter", "tekst": "Vi ser den etter middag", "konsekvens": "Det blir kaffe og film, og det er nok.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Det går den same påskefilmen på TV som alltid, og alle veit korleis han sluttar. Han står på i bakgrunnen utan at nokon har bestemt det.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-016",
+    "tittel": "Det er tomt for påskegodt",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "budsjett_endring_kr": -150,
+      "sporsmal": "Det er tomt for påskegodt. Kjøper vi mer?",
+      "alternativer": [
+        { "id": "kjop", "tekst": "Vi kjøper mer", "konsekvens": "Det blir godt og dyrt, og fatet blir fullt.", "retning": "lat_som" },
+        { "id": "nei", "tekst": "Vi klarer oss uten", "konsekvens": "Det blir et tomt fat, og ingen klager.", "retning": "husets" },
+        { "id": "del", "tekst": "Vi deler det som er igjen", "konsekvens": "Det blir en liten bit hver.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det er tomt for påskegodt, og butikken er open til seks. Det er ikkje eit stort tap, men det er eit tomt fat på bordet.",
+    "provenans": "Godtet var borte, og fatet sto tomt.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-017",
+    "tittel": "Bjørkekvistene",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Skal vi ha bjørkekvister på bordet?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Noen går ut og henter", "konsekvens": "Det blir vått og grønt, og det blir påske.", "retning": "husets" },
+        { "id": "nei", "tekst": "Vi dropper kvistene", "konsekvens": "Bordet blir bart, og det er greit.", "retning": "trekk_seg" },
+        { "id": "ute", "tekst": "Vi setter dem ute på trappa", "konsekvens": "Det blir pynt i regnet i stedet.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Det skal vere bjørkekvistar på bordet, slik det har vore kvar påske. Nokon har gløymt å hente dei, og trea står ute i regnet.",
+    "provenans": "Vrien er en åpning i historien: kvistene har manglet siden søndag.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-018",
+    "tittel": "Alle andre reiser bort",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [6, 8],
+    "utloser": { "type": "stemme", "retning": "inviter" },
+    "virkning": {
+      "sporsmal": "Alle andre reiser bort. Hva gjør vi?",
+      "alternativer": [
+        { "id": "bli", "tekst": "Vi blir hjemme", "konsekvens": "Det blir en stille påske i et tomt nabolag.", "retning": "husets" },
+        { "id": "dagstur", "tekst": "Vi tar en dagstur", "konsekvens": "Det blir en tur uten bagasje.", "retning": "inviter" },
+        { "id": "late", "tekst": "Vi later som vi reiser", "konsekvens": "Vi pakker ingenting, og ingen spør igjen.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Alle andre reiser bort i påska, og det er stille i gata. Nokon har spurt kvifor vi ikkje gjer det same.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-019",
+    "tittel": "Den siste kvelden i påska",
+    "tema": "hoytid",
+    "alvor": 2,
+    "dager": [9],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det er siste kveld i påska. Gjør vi noe spesielt?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi gjør noe sammen", "konsekvens": "Det blir en avslutning ingen hadde planlagt.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi tar det som det kommer", "konsekvens": "Det blir en vanlig kveld, og det er også en avslutning.", "retning": "trekk_seg" },
+        { "id": "kaffe", "tekst": "Vi tar kaffe og blir sittende", "konsekvens": "Det blir sent, og det er nok.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det er siste kveld i påska, og ingen har sagt kva som skal skje. Det er framleis tid til å gjere noko som høyrer påska til.",
+    "provenans": "Vrien er en åpning i historien: siste kveld kom uten plan.",
+    "neste": []
+  },
+  {
+    "id": "vri-hoytid-020",
+    "tittel": "Bålet på stranda",
+    "tema": "hoytid",
+    "alvor": 1,
+    "dager": [7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Det er bål på stranda. Går vi?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi går ned", "konsekvens": "Det blir bål, og sand i skoene.", "retning": "inviter" },
+        { "id": "bli", "tekst": "Vi blir hjemme", "konsekvens": "Det blir stille, og ilden sees fra vinduet.", "retning": "trekk_seg" },
+        { "id": "seint", "tekst": "Vi går ned senere", "konsekvens": "Vi rekker glørne, og det er nok.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det er bål på stranda i kveld, og nokon har alt gått ned. Det er ikkje arrangert, berre nokon som har tenkt på det.",
+    "provenans": "Bålet ble tent, og kvelden fikk et alternativ.",
+    "neste": []
+  }
+]
