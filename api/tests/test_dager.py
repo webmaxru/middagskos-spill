@@ -26,6 +26,7 @@ def test_utenfor_sesongen_brukes_provedag():
 
 
 def test_dag_uten_innhold_er_ærlig():
-    dag = dager.dagens(date(2027, 3, 22))
+    rad = {"nr": 9, "dato": "2027-03-29", "dag": "Andre påskedag", "tittel": "Test", "fil": ""}
+    dag = dager._dag_fra(rad, prove=False)
     assert dag.innhold["beslutninger"] == []
     assert "ikke skrevet" in dag.innhold["scene"]["fortelling"]

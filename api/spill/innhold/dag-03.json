@@ -1,0 +1,159 @@
+{
+  "nr": 3,
+  "dato": "2027-03-23",
+  "scene": {
+    "aapning": "Fryseren er full av middagar som aldri ble spist.",
+    "replikk": "«Det står namn og dato på alt. Kvifor det?»",
+    "fortelling": "Tirsdag, og det er blitt fem til bords. Fryseren har ligget der siden januar, med porsjonspakker merket med dato og hvem som skulle hatt dem. Ingen har åpnet den siden. I dag er det den som må tømmes, for det er ikke plass til noe nytt.",
+    "tid": "19:00",
+    "sted": "Molde"
+  },
+  "husstand": {
+    "personer": 5,
+    "allergi": [
+      "skalldyr"
+    ],
+    "budsjett_kr": 80,
+    "senest_ankomst": "19:00",
+    "liker": [
+      "fisk"
+    ],
+    "tabu": "navnene på pakkene i fryseren"
+  },
+  "data": {
+    "sted": {
+      "navn": "Molde",
+      "lat": 62.7375,
+      "lon": 7.1591
+    },
+    "prisindeks": false
+  },
+  "beslutninger": [
+    {
+      "id": "middag",
+      "type": "middag",
+      "tittel": "Hva tas opp fra fryseren?",
+      "sporsmal": "Det er fem i huset og ingenting er handlet.",
+      "alternativer": [
+        {
+          "id": "fiskegrateng",
+          "tekst": "Fiskegrateng, den eldste pakken først",
+          "konsekvens": "Den er merket januar, og alle ser datoen når den legges på bordet.",
+          "retning": "husets",
+          "pris_kr": 0,
+          "allergener": [
+            "fisk",
+            "melk",
+            "hvete"
+          ],
+          "smak": [
+            "fisk"
+          ],
+          "rester": true,
+          "datakobling": [
+            {
+              "tjeneste": "prisindeks",
+              "effekt": "ingenting er kjøpt i dag"
+            }
+          ]
+        },
+        {
+          "id": "kjottkaker_frys",
+          "tekst": "Kjøttkaker og ertestuing fra fryseren",
+          "konsekvens": "Ingen liker det særlig, men ingen kan klage på mat som er tatt opp.",
+          "retning": "lat_som",
+          "pris_kr": 0,
+          "allergener": [
+            "hvete",
+            "melk",
+            "erter"
+          ],
+          "rester": true
+        },
+        {
+          "id": "handle_lite",
+          "tekst": "Handle litt ved siden av, så det blir en ordentlig middag",
+          "konsekvens": "Fryseren blir stående, og regningen kommer på toppen.",
+          "retning": "trekk_seg",
+          "pris_kr": 145,
+          "allergener": [
+            "melk"
+          ]
+        },
+        {
+          "id": "rekesalat",
+          "tekst": "Reker på brød, som det står i den ene pakken",
+          "konsekvens": "Den pakken er merket med et navn ingen vil si høyt.",
+          "retning": "snakk_om_det",
+          "pris_kr": 0,
+          "allergener": [
+            "skalldyr",
+            "hvete"
+          ],
+          "rester": true
+        }
+      ]
+    },
+    {
+      "id": "plass",
+      "type": "plass",
+      "tittel": "Hvor skal han sove?",
+      "sporsmal": "Kofferten står fortsatt i gangen.",
+      "alternativer": [
+        {
+          "id": "gjesterommet",
+          "tekst": "Gjesterommet, som er ryddet siden januar",
+          "konsekvens": "Det er det eneste rommet i huset som er tomt, og alle vet hvorfor.",
+          "retning": "snakk_om_det",
+          "reise": true
+        },
+        {
+          "id": "sofaen",
+          "tekst": "Sofaen i stua",
+          "konsekvens": "Han sover midt i huset, og ingen kan gå forbi uten å se ham.",
+          "retning": "inviter",
+          "reise": true
+        },
+        {
+          "id": "hotell",
+          "tekst": "Han finner et hotell selv",
+          "konsekvens": "Han blir ikke i huset, men han blir i byen.",
+          "retning": "trekk_seg",
+          "reise": true
+        }
+      ]
+    },
+    {
+      "id": "replikk",
+      "type": "replikk",
+      "tittel": "Hva blir sagt om merkene i fryseren?",
+      "sporsmal": "Det står navn og dato på hver pakke, og han har sett det.",
+      "alternativer": [
+        {
+          "id": "forklar",
+          "tekst": "«Vi lager mat til dem som kommer. Sånn har vi alltid gjort.»",
+          "konsekvens": "Det er sant, og det forklarer ingenting.",
+          "retning": "lat_som"
+        },
+        {
+          "id": "si_sannheten",
+          "tekst": "«Det er maten etter far. Vi har ikke klart å kaste den.»",
+          "konsekvens": "Det blir stille, og han legger gaffelen ned.",
+          "retning": "snakk_om_det",
+          "datakobling": [
+            {
+              "tjeneste": "vaer",
+              "effekt": "det er kaldt og klart, vinduene står på gløtt"
+            }
+          ]
+        },
+        {
+          "id": "bytt_tema",
+          "tekst": "«Det blir fint vær i morgen.»",
+          "konsekvens": "Ingen svarer, og fryseren blir stående halvfull.",
+          "retning": "trekk_seg"
+        }
+      ]
+    }
+  ]
+}
