@@ -6,6 +6,8 @@
 
   var API = (window.SPILL_API || "").replace(/\/$/, "");
   var TIDSGRENSE_MS = 12000;
+  var TELLING_SPORRING_MS = 60000;
+  var TELLING_MAKS = 15;
   var KLIENT_NOKKEL = "middagskos.klient";
   var STEMME_NOKKEL = "middagskos.stemmer";
   var dag = null;
@@ -384,8 +386,40 @@
     hoved.parentElement.insertBefore(p, hoved);
   }
 
+  // Etter at klokka har passert tellingen skal resultatet dukke opp uten at noen laster siden på nytt.
+  // Vi spør det lille /telling-endepunktet, ikke hele dagen, og gir oss etter et kvarter.
+  var tellingForsoek = 0;
+
+  function foelgTellingen(data) {
+    var liste = Array.isArray(data.beslutninger) ? data.beslutninger : [];
+    var venter = liste.some(function (b) { return b.stemmer && b.stemmer.status !== "talt"; });
+    if (!venter) return;
+    var talt = null;
+    liste.forEach(function (b) { if (!talt && b.stemmer && b.stemmer.talt_kl) talt = b.stemmer.talt_kl; });
+    if (!talt) return;
+    var naa = new Date();
+    var deler = String(talt).split(":");
+    var teller = new Date(naa.getFullYear(), naa.getMonth(), naa.getDate(),
+                          Number(deler[0]) || 0, Number(deler[1]) || 0);
+    if (naa.getTime() < teller.getTime()) return;
+    if (tellingForsoek >= TELLING_MAKS) return;
+    tellingForsoek += 1;
+    setTimeout(sjekkTellingen, TELLING_SPORRING_MS);
+  }
+
+  function sjekkTellingen() {
+    hent(API + "/telling", { tidsgrense: 8000 })
+      .then(function (svar) { return svar.ok ? svar.json() : null; })
+      .then(function (t) {
+        if (t && t.status === "talt") { lastDagen(); return; }
+        if (dag) foelgTellingen(dag);
+      })
+      .catch(function () { if (dag) foelgTellingen(dag); });
+  }
+
   function tegn(data) {
     dag = data;
+    tellingForsoek = 0;
     var scene = data.scene || {};
     var liste = Array.isArray(data.beslutninger) ? data.beslutninger : [];
     var navn = data.dag && data.dag.navn ? data.dag.navn : "Middag";
@@ -442,6 +476,7 @@
       beholder.parentElement.insertBefore(prove, beholder);
     }
     kanskjeAlleTre();
+    foelgTellingen(data);
   }
 
   function lastDagen() {
