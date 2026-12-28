@@ -1,0 +1,393 @@
+[
+  {
+    "id": "vri-samfunn-001",
+    "tittel": "Kommunen vil ha svar om eiendomsskatten",
+    "tema": "samfunn",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "budsjett_endring_kr": -300,
+      "sporsmal": "Kommunen vil ha svar om eiendomsskatten. Svarer vi?",
+      "alternativer": [
+        { "id": "svar", "tekst": "Vi fyller ut og sender", "konsekvens": "Det blir gjort, og det koster penger.", "retning": "husets" },
+        { "id": "klag", "tekst": "Vi klager på vurderingen", "konsekvens": "Det blir en sak som tar tid.", "retning": "snakk_om_det" },
+        { "id": "vent", "tekst": "Vi lar fristen gå", "konsekvens": "Det blir en purring, og et høyere beløp.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Kommunen har sendt eit skjema om eigedomsskatten, og det skal svarast på før påske. Det ligg på benken med fristen øvst.",
+    "provenans": "Skjemaet kom i dag, og fristen er før påske.",
+    "neste": ["vri-samfunn-013"]
+  },
+  {
+    "id": "vri-samfunn-002",
+    "tittel": "Dugnad i borettslaget",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det er dugnad i borettslaget. Går vi?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi går", "konsekvens": "Det blir raking og kaffe, og en time i solen.", "retning": "inviter" },
+        { "id": "betale", "tekst": "Vi betaler oss fri", "konsekvens": "Det blir gjort opp, og noen andre raker.", "retning": "lat_som" },
+        { "id": "ein", "tekst": "En av oss går", "konsekvens": "Det blir en halv dugnad, og en forklaring.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det er dugnad i borettslaget på laurdag, og lappen heng i oppgangen. Nokon må gå, og ingen har meldt seg.",
+    "provenans": "Vrien er en åpning i historien: lappen har hengt der hele uka.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-003",
+    "tittel": "NAV vil ha en samtale",
+    "tema": "samfunn",
+    "alvor": 3,
+    "dager": [5, 6],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "NAV vil ha en samtale. Hvem går?",
+      "alternativer": [
+        { "id": "den_det_gjelder", "tekst": "Den det gjelder går", "konsekvens": "Det blir en samtale ingen andre hører.", "retning": "husets" },
+        { "id": "sammen", "tekst": "To går sammen", "konsekvens": "Det blir lettere å huske hva som ble sagt.", "retning": "snakk_om_det" },
+        { "id": "ingen", "tekst": "Ingen går", "konsekvens": "Det blir en ny innkalling, og en dårligere sak.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "NAV har kalla inn til ein samtale rett etter påske. Brevet ligg i den digitale postkassen, og ingen har nemnt det.",
+    "provenans": "Vrien er en åpning i historien: innkallingen kom før påske.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-004",
+    "tittel": "Skolen sender melding om tur",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "budsjett_endring_kr": -200,
+      "sporsmal": "Skolen vil ha svar om turen. Svarer vi?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi svarer ja", "konsekvens": "Det blir en tur, og en regning.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi svarer nei", "konsekvens": "Det blir en dag hjemme, og en forklaring.", "retning": "trekk_seg" },
+        { "id": "kostar", "tekst": "Vi spør hva det koster", "konsekvens": "Det blir et svar, og en avgjørelse.", "retning": "snakk_om_det" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "turen gjennomføres bare hvis været holder" }
+      ]
+    },
+    "fortelling": "Skulen sender melding om ein tur i påska, og det kjem an på vêret om dei gjennomfører. Det skal svarast i dag.",
+    "provenans": "Vrien kom fordi været avgjør om turen blir noe av.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-005",
+    "tittel": "Søpla blir ikke hentet",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Søpla ble ikke hentet. Ringer vi kommunen?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer og spør", "konsekvens": "Det blir en beskjed om at bilen kommer senere.", "retning": "husets" },
+        { "id": "lagre", "tekst": "Vi setter sekkene i garasjen", "konsekvens": "Det lukter, men det blir tørt.", "retning": "lat_som" },
+        { "id": "stasjon", "tekst": "Vi kjører til gjenvinningsstasjonen", "konsekvens": "Det tar en time, og det blir gjort.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "været stoppet renovasjonen" }
+      ]
+    },
+    "fortelling": "Søpla skulle vore henta i dag, men bilen kom ikkje. Det står tre sekker ved porten, og det er meldt regn.",
+    "provenans": "Vrien kom fordi været stoppet renovasjonen.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-006",
+    "tittel": "Biblioteket er stengt",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.1 },
+    "virkning": {
+      "sporsmal": "Biblioteket er stengt. Hva gjør vi med bøkene?",
+      "alternativer": [
+        { "id": "lever", "tekst": "Vi leverer dem etter påske", "konsekvens": "Det blir en bot, og en forklaring.", "retning": "husets" },
+        { "id": "les", "tekst": "Vi leser ferdig den ene", "konsekvens": "Det blir en stille kveld med en bok.", "retning": "lat_som" },
+        { "id": "gi", "tekst": "Vi låner dem videre til noen", "konsekvens": "Det blir en avtale ingen har papir på.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Biblioteket er stengt i påska, og bøkene skulle vore levert. Dei ligg i ein haug ved døra, og ein av dei er nesten lesen ut.",
+    "provenans": "Biblioteket stengte, og bøkene ble en sak i kvelden.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-007",
+    "tittel": "Valg i borettslaget",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det er valg i borettslaget. Stiller vi?",
+      "alternativer": [
+        { "id": "still", "tekst": "Noen stiller", "konsekvens": "Det blir møter og ansvar, og en stemme mer.", "retning": "inviter" },
+        { "id": "stem", "tekst": "Vi stemmer, men stiller ikke", "konsekvens": "Det blir en lapp i postkassen.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Styret blir valgt uten oss.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det skal veljast nytt styre i borettslaget, og det manglar folk. Nokon har spurt om nokon her vil stille.",
+    "provenans": "Vrien er en åpning i historien: valget ble kunngjort i dag.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-008",
+    "tittel": "Idrettslaget samler inn penger",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -200,
+      "sporsmal": "Idrettslaget samler inn penger. Gir vi?",
+      "alternativer": [
+        { "id": "gi", "tekst": "Vi kjøper lodd", "konsekvens": "Det blir en slant og et håp om premie.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Arket blir liggende, og den yngste sier ingenting.", "retning": "trekk_seg" },
+        { "id": "ting", "tekst": "Vi gir noe til loddetrekningen", "konsekvens": "Det blir en premie ingen husker hvem ga.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Idrettslaget sel lodd for å få nye mål i hallen. Det er den yngste som har arket med seg, og det er nesten fullt.",
+    "provenans": "Loddsalget kom i dag, og arket ligger på bordet.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-009",
+    "tittel": "Kirken ringer",
+    "tema": "samfunn",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Kirken spør om hjelp. Sier vi ja?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Det blir noen timer i påska, og det er greit.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir et nei som ingen forklarer.", "retning": "trekk_seg" },
+        { "id": "kva", "tekst": "Vi spør hva det gjelder", "konsekvens": "Det viser seg å være kaffe og stoler.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det ringer frå kyrkja, og dei treng nokon til å hjelpe i påska. Det er ikkje eit spørsmål om tru, berre om tid.",
+    "provenans": "Telefonen kom fra kirken, og kvelden fikk et spørsmål.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-010",
+    "tittel": "Brev i den digitale postkassen",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.25 },
+    "virkning": {
+      "sporsmal": "Det ligger brev i den digitale postkassen. Åpner vi?",
+      "alternativer": [
+        { "id": "opne", "tekst": "Vi åpner alle", "konsekvens": "Det blir papir og spørsmål, og noe må gjøres.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter til over påske", "konsekvens": "Brevene blir liggende, og fristene løper.", "retning": "lat_som" },
+        { "id": "andre", "tekst": "Vi ber noen andre se på dem", "konsekvens": "Det blir en tjeneste og en gjengjeld.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det har kome tre brev i den digitale postkassen, og ingen av dei er opna. Det eine er frå kommunen, dei to andre veit ingen kva er.",
+    "provenans": "Brevene kom i dag, og ingen har åpnet dem.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-011",
+    "tittel": "Veiarbeid utenfor",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Veien utenfor er stengt. Hvordan kommer vi ut?",
+      "alternativer": [
+        { "id": "omvei", "tekst": "Vi kjører omveien", "konsekvens": "Det tar tjue minutter mer, og det går.", "retning": "husets" },
+        { "id": "gaa", "tekst": "Vi går over platen", "konsekvens": "Det blir en tur med poser i hendene.", "retning": "trekk_seg" },
+        { "id": "nabo", "tekst": "Vi spør naboen om skyss", "konsekvens": "Det blir en avtale og en takk.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Veien utanfor er gravd opp, og det er lagt ut ei plate over grøfta. Bilen kjem seg ikkje ut, og bussen går frå andre sida.",
+    "provenans": "Veiarbeidet startet i dag, og veien er stengt.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-012",
+    "tittel": "Vaktmesteren vil ha nøkkel",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Vaktmesteren vil ha nøkkel. Gir vi den?",
+      "alternativer": [
+        { "id": "gi", "tekst": "Vi gir ham en nøkkel", "konsekvens": "Det blir enklere for alle, og mindre privat.", "retning": "husets" },
+        { "id": "folg", "tekst": "Vi følger ham ned i stedet", "konsekvens": "Det blir en tur i kjelleren og en prat.", "retning": "snakk_om_det" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Han sier at det er greit, og går.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Vaktmesteren vil ha ein nøkkel til kjelleren, og han spør om det same kvar gong. Det er ikkje eit stort spørsmål, men det er eit spørsmål.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-013",
+    "tittel": "Skatteoppgjøret",
+    "tema": "samfunn",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "budsjett_endring_kr": 600,
+      "sporsmal": "Skatteoppgjøret er kommet. Sjekker vi det?",
+      "alternativer": [
+        { "id": "sjekk", "tekst": "Vi går gjennom tallene", "konsekvens": "Det blir en kveld med papir og en mulig feil.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar det gå", "konsekvens": "Tallet blir stående som det er.", "retning": "lat_som" },
+        { "id": "regnskap", "tekst": "Vi spør noen som kan det", "konsekvens": "Det blir en telefon og et råd.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Skatteoppgjeret har kome, og talet står i appen. Det er ikkje stort, men det er nok til at nokon opnar appen fleire gonger.",
+    "provenans": "Skatteoppgjøret kom i dag, og tallet måtte ses på.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-014",
+    "tittel": "Frivilligsentralen trenger hjelp",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [6, 7],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Frivilligsentralen trenger hjelp. Melder vi oss?",
+      "alternativer": [
+        { "id": "meld", "tekst": "Vi melder oss", "konsekvens": "Det blir et par timer, og en annen påske.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi lar det være", "konsekvens": "Det blir en annonse ingen svarer på.", "retning": "trekk_seg" },
+        { "id": "time", "tekst": "En av oss tar en time", "konsekvens": "Det blir kort, men det blir gjort.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Frivilligsentralen treng nokon til å dele ut mat i påska. Det står i annonsen at det berre er eit par timar.",
+    "provenans": "Vrien er en åpning i historien: annonsen sto i avisa i dag.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-015",
+    "tittel": "Foreldremøte etter påske",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Det er foreldremøte etter påske. Går vi?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi går", "konsekvens": "Det blir en kveld med andres meninger.", "retning": "husets" },
+        { "id": "referat", "tekst": "Vi spør om referat", "konsekvens": "Det blir et referat ingen leser.", "retning": "lat_som" },
+        { "id": "passar", "tekst": "Vi sier at det ikke passer", "konsekvens": "Det blir en beskjed og en lettelse.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det er foreldremøte rett etter påske, og innkallingen ligg på kjøleskapet. Ingen har svart på om dei kjem.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-016",
+    "tittel": "Kommunen vil sette inn vannmåler",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -150,
+      "sporsmal": "Kommunen vil installere vannmåler. Sier vi ja?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Det blir en formiddag hjemme og en ny regning.", "retning": "husets" },
+        { "id": "spor", "tekst": "Vi spør hva det koster", "konsekvens": "Det blir et svar som ikke er helt tydelig.", "retning": "snakk_om_det" },
+        { "id": "utsett", "tekst": "Vi utsetter det", "konsekvens": "Det blir en ny dato etter påske.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Kommunen vil setje inn vassmålar, og det skal skje i påska. Det betyr at nokon må vere heime ein formiddag.",
+    "provenans": "Vrien kom med brevet om vannmåleren.",
+    "neste": ["vri-samfunn-019"]
+  },
+  {
+    "id": "vri-samfunn-017",
+    "tittel": "Matavfallet skal sorteres",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Matavfallet skal sorteres. Begynner vi nå?",
+      "alternativer": [
+        { "id": "start", "tekst": "Vi begynner med en gang", "konsekvens": "Det blir en bøtte på benken og litt søl.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter til neste uke", "konsekvens": "Det blir som før, og posene blir liggende.", "retning": "lat_som" },
+        { "id": "nabo", "tekst": "Vi spør naboen hvordan de gjør det", "konsekvens": "Det blir en prat over gjerdet om bøtter.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Det har kome nye posar til matavfall, og dei ligg i postkassen. Kommunen vil at alt skal sorterast frå neste veke.",
+    "provenans": "De nye posene kom i dag, og sorteringen begynner snart.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-018",
+    "tittel": "Innbyggerundersøkelsen",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [5, 6, 8],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "sporsmal": "Kommunen spør hva som er viktig. Svarer vi?",
+      "alternativer": [
+        { "id": "svar", "tekst": "Vi svarer sammen", "konsekvens": "Det blir en samtale om hva som mangler her.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar skjemaet ligge", "konsekvens": "Det blir liggende til fristen går.", "retning": "lat_som" },
+        { "id": "eit_svar", "tekst": "En av oss svarer alene", "konsekvens": "Det blir ett svar, og det er ikke alles.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Kommunen har sendt ei innbyggarundersøking, og spør kva som er viktig i nærmiljøet. Skjemaet er kort, og ingen har byrja.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-019",
+    "tittel": "Vannet blir stengt noen timer",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Vannet blir stengt i noen timer. Hva gjør vi?",
+      "alternativer": [
+        { "id": "fyll", "tekst": "Vi fyller bøtter og kjeler", "konsekvens": "Det blir vann nok til middagen.", "retning": "husets" },
+        { "id": "ring", "tekst": "Vi ringer kommunen og spør", "konsekvens": "Det viser seg å gjelde hele gata.", "retning": "snakk_om_det" },
+        { "id": "vent", "tekst": "Vi lar det stå til", "konsekvens": "Det blir ingen vann til oppvasken.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Kommunen skal skifte ein kum i gata, og vatnet blir stengt nokre timar midt i middagen. Lappen heng i oppgangen.",
+    "provenans": "Vrien er en åpning i historien: lappen om vannstengningen kom i går.",
+    "neste": []
+  },
+  {
+    "id": "vri-samfunn-020",
+    "tittel": "Planleggingen av 17. mai",
+    "tema": "samfunn",
+    "alvor": 1,
+    "dager": [8, 9],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det skal planlegges 17. mai. Melder vi oss?",
+      "alternativer": [
+        { "id": "meld", "tekst": "Vi melder oss", "konsekvens": "Det blir et møte i mai, og noe å glede seg til.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir en 17. mai som alle andre.", "retning": "trekk_seg" },
+        { "id": "tenkje", "tekst": "Vi tenker på det", "konsekvens": "Det blir et kanskje som blir til et nei.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det skal planleggast 17. mai alt no, og det er sett ned ei gruppe. Nokon har spurt om huset vil vere med.",
+    "provenans": "Vrien er en åpning i historien: invitasjonen kom siste kveld.",
+    "neste": []
+  }
+]
