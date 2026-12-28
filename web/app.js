@@ -239,9 +239,22 @@
     soyle.className = "soyle";
     beslutning.alternativer.forEach(function (a) {
       var andel = beslutning.stemmer.fordeling[a.id] || 0;
+      // Navnet og tallet staar paa linja, og andelen er en stang under. Da holder kortet
+      // maalet ogsaa naar de tre valgene staar side om side.
       var rad = document.createElement("div");
-      rad.style.width = Math.max(8, Math.round(andel * 100)) + "%";
-      rad.textContent = a.tekst + " " + Math.round(andel * 100) + " prosent";
+      rad.className = "soyle-rad";
+      var navn = document.createElement("span");
+      navn.className = "soyle-navn";
+      navn.textContent = a.tekst;
+      var tall = document.createElement("span");
+      tall.className = "soyle-tall";
+      tall.textContent = Math.round(andel * 100) + " prosent";
+      var stang = document.createElement("span");
+      stang.className = "soyle-stang";
+      stang.style.width = Math.max(6, Math.round(andel * 100)) + "%";
+      rad.appendChild(navn);
+      rad.appendChild(tall);
+      rad.appendChild(stang);
       soyle.appendChild(rad);
     });
     boks.appendChild(soyle);

@@ -9,6 +9,10 @@
   --folk: #3f5c2a;
   --flate: #ffffff;
   --radius: 10px;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Bredden siden får bruke når det er plass. Under 1180 px faller alt til én kolonne. */
+  --ramme: 74rem;
+  --luft: clamp(1rem, 3.2vw, 2.4rem);
 }
 
 * { box-sizing: border-box; }
@@ -20,8 +24,18 @@ body {
   background: var(--papir);
   color: var(--blekk);
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: clamp(17px, 0.35vw + 16px, 19px);
+  line-height: 1.6;
+}
+
+/* Skjulte seksjoner skal ikke ta plass, uansett hvilken display-regel de ellers har. */
+[hidden] { display: none !important; }
+
+.ramme {
+  width: 100%;
+  max-width: var(--ramme);
+  margin-inline: auto;
+  padding-inline: var(--luft);
 }
 
 header.topp {
@@ -29,49 +43,63 @@ header.topp {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
-  padding: 1.1rem clamp(1rem, 4vw, 3rem);
+  gap: 0.35rem 1.5rem;
+  padding: 1.1rem max(var(--luft), calc((100% - var(--ramme)) / 2 + var(--luft)));
   border-bottom: 1px solid var(--strek);
 }
 
-.merke { margin: 0; font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase; }
-.dato { margin: 0; color: var(--dempa); font-size: 0.95rem; }
+.merke { margin: 0; font-size: 0.95rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.dato { margin: 0; color: var(--dempa); font-size: 0.92rem; font-family: var(--sans); }
 
-main { max-width: 68ch; margin: 0 auto; padding: clamp(1.2rem, 4vw, 2.4rem) clamp(1rem, 4vw, 1.5rem) 3rem; }
+main.ramme { padding-block: clamp(1.1rem, 2.6vw, 2rem) clamp(2rem, 5vw, 3.4rem); }
 
-h1 { font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem; font-weight: 600; }
+h1 { font-size: clamp(1.75rem, 2.4vw + 1rem, 3.2rem); line-height: 1.1; margin: 0 0 0.9rem; font-weight: 600; text-wrap: balance; }
 
-.replikk { font-style: italic; color: var(--dempa); margin: 0 0 0.9rem; }
+.replikk { font-style: italic; color: var(--dempa); font-size: 1.06rem; margin: 0 0 0.9rem; }
 
-.fortelling { margin: 0 0 1.4rem; }
+.fortelling { margin: 0 0 1.3rem; max-width: 60ch; }
 
-.forhold { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; padding: 0; }
+.forhold { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; }
 
 .forhold li {
   border: 1px solid var(--strek);
   background: var(--flate);
   border-radius: 999px;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.86rem;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.84rem;
+  font-family: var(--sans);
 }
 
 .forhold .kilde { color: var(--dempa); }
 
+/* Forklaringen står som en inngang over historien: et lite merke til venstre, teksten til høyre. */
 .forklaring {
-  border: 1px solid var(--strek);
-  background: var(--flate);
-  border-radius: var(--radius);
-  padding: 1rem 1.2rem;
-  margin: 0 0 1.6rem;
+  display: grid;
+  gap: 0.5rem 2.5rem;
+  border-block: 1px solid var(--strek);
+  padding-block: 1rem 1.1rem;
+  margin: 0 0 clamp(1.3rem, 3vw, 2.2rem);
 }
 
-.forklaring h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
-.forklaring p { margin: 0; color: var(--dempa); font-size: 0.98rem; }
+.forklaring h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aksent);
+  padding-top: 0.4rem;
+}
 
-.hero { margin: 0 0 1.8rem; }
+.forklaring p { margin: 0; color: var(--dempa); font-size: 1.02rem; max-width: 64ch; }
 
-.hero img {
+/* Kvelden: historien til venstre, bildet til høyre når det er plass. */
+.kveld { display: grid; gap: clamp(1.1rem, 3vw, 2rem); margin: 0 0 clamp(1.6rem, 4vw, 2.8rem); }
+
+.bilde { margin: 0; }
+
+.bilde img {
   display: block;
   width: 100%;
   height: auto;
@@ -79,63 +107,152 @@ h1 { font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem
   border: 1px solid var(--strek);
 }
 
-.hero figcaption {
-  margin-top: 0.5rem;
+.bilde figcaption {
+  margin-top: 0.55rem;
   color: var(--dempa);
   font-size: 0.85rem;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--sans);
 }
+
+/* Kveldens vri: en egen flate, med verdien som utløste den ved siden av historien. */
+.vri {
+  display: grid;
+  gap: 1rem 2.4rem;
+  background: var(--flate);
+  border: 1px solid var(--strek);
+  border-left: 4px solid var(--aksent);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 2.2vw, 1.4rem) clamp(1rem, 2.4vw, 1.6rem);
+  margin: 0 0 clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.vri-merke {
+  margin: 0 0 0.35rem;
+  color: var(--aksent);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.vri h2 { font-size: 1.35rem; margin: 0 0 0.5rem; line-height: 1.2; }
+.vri-fortelling { margin: 0 0 0.6rem; max-width: 58ch; }
+.vri-provenans { margin: 0; color: var(--dempa); font-size: 0.94rem; max-width: 58ch; }
+
+.vri-valg { display: grid; gap: 0.5rem; align-content: start; }
+
+.vri-bevis, .vri-alternativer { margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+
+.vri-bevis { display: grid; gap: 0.35rem; }
+.vri-bevis:empty { display: none; }
+
+.vri-bevis li {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  gap: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+}
+
+.vri-bevis .merke {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  color: var(--data);
+  padding-top: 0.12rem;
+}
+
+.vri-bevis .kreditering { color: var(--dempa); }
+
+.vri-sporsmal { margin: 0.2rem 0 0; font-weight: 600; }
+
+.vri-alternativer { display: grid; gap: 0.3rem; padding-left: 1.1rem; list-style: disc; }
+.vri-alternativer li { margin: 0; }
+.vri-alternativer .kilde { color: var(--dempa); }
+
+.status { min-height: 1.4rem; margin: 0 0 0.5rem; color: var(--dempa); font-size: 0.9rem; }
+
+/* De tre valgene står side om side når bredden tillater det. */
+.beslutninger {
+  display: grid;
+  gap: clamp(0.9rem, 2vw, 1.3rem);
+  align-items: start;
+  margin: 0 0 clamp(1.6rem, 4vw, 2.6rem);
+  scroll-margin-top: 1rem;
+  counter-reset: valg;
+}
+
+.beslutninger > .laster, .beslutninger > .feil, .beslutninger > .prove { grid-column: 1 / -1; }
 
 .beslutning {
-  border-top: 1px solid var(--strek);
-  padding: 1.6rem 0 0.6rem;
-}
-
-.beslutning h2 { font-size: 1.25rem; margin: 0 0 0.2rem; }
-
-.beslutning .sporsmal { margin: 0 0 1rem; color: var(--dempa); }
-
-.alternativer { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-
-.alternativ {
+  display: flex;
+  flex-direction: column;
   background: var(--flate);
   border: 1px solid var(--strek);
   border-radius: var(--radius);
-  padding: 0.85rem 0.95rem;
+  padding: clamp(0.85rem, 1.6vw, 1.15rem);
+}
+
+/* Nummeret gjør de tre kortene til ett sett, uten at noen må lese rekkefølgen ut av teksten. */
+.beslutning::before {
+  counter-increment: valg;
+  content: "Valg " counter(valg);
+  display: block;
+  margin: 0 0 0.3rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aksent);
+}
+
+.beslutning h2 { font-size: 1.16rem; margin: 0 0 0.15rem; line-height: 1.25; }
+
+.beslutning .sporsmal { margin: 0 0 0.9rem; color: var(--dempa); font-size: 0.95rem; }
+
+.alternativer { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+
+.alternativ {
+  background: var(--papir);
+  border: 1px solid var(--strek);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
 }
 
 .alternativ.valgt { border-color: var(--aksent); box-shadow: inset 3px 0 0 var(--aksent); }
 
-.alternativ .rad { display: flex; gap: 0.75rem; align-items: flex-start; }
+.alternativ .rad { display: flex; gap: 0.65rem; align-items: flex-start; }
 
 .alternativ button.stem {
   flex: 0 0 auto;
-  margin-top: 0.15rem;
-  border: 1px solid var(--strek);
-  background: var(--papir);
+  margin-top: 0.1rem;
+  border: 1.5px solid var(--dempa);
+  background: var(--flate);
   color: var(--blekk);
   border-radius: 999px;
-  padding: 0.35rem 0.8rem;
+  padding: 0.3rem 0.75rem;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.83rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.alternativ button.stem:hover { border-color: var(--aksent); }
+.alternativ button.stem:hover { border-color: var(--aksent); background: var(--aksent); color: #fff; }
 .alternativ button.stem[aria-pressed="true"] { background: var(--aksent); border-color: var(--aksent); color: #fff; }
 .alternativ button.stem:disabled { opacity: 0.5; cursor: default; }
 
-.alternativ .tekst { font-weight: 600; }
-.alternativ .konsekvens { color: var(--dempa); font-size: 0.95rem; }
+.alternativ .tekst { font-weight: 600; line-height: 1.35; }
+.alternativ .konsekvens { color: var(--dempa); font-size: 0.9rem; margin-top: 0.15rem; }
 
 .hvorfor {
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
   border: 0;
   background: none;
   color: var(--aksent);
   font: inherit;
-  font-size: 0.9rem;
-  padding: 0.15rem 0;
+  font-size: 0.88rem;
+  padding: 0.1rem 0;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -145,8 +262,8 @@ h1 { font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem
   margin-top: 0.6rem;
   border-top: 1px dashed var(--strek);
   padding-top: 0.6rem;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.86rem;
+  font-family: var(--sans);
+  font-size: 0.84rem;
 }
 
 .provenans[hidden] { display: none; }
@@ -170,16 +287,37 @@ h1 { font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem
 .provenans .kreditering { color: var(--dempa); margin: 0.5rem 0 0; font-size: 0.78rem; }
 .provenans .merknad { color: var(--dempa); margin: 0.5rem 0 0; font-size: 0.8rem; }
 
-.avvist { margin-top: 1rem; font-size: 0.88rem; color: var(--dempa); }
+.avvist { margin-top: 0.9rem; font-size: 0.88rem; color: var(--dempa); }
 .avvist summary { cursor: pointer; }
 .avvist ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
 .avvist li { margin-bottom: 0.8rem; }
 .avvistgrunn { margin: 0 0 0.2rem; }
 .avvist .provenans { border-top: 1px solid var(--strek); }
 
-.stemmetallet { margin-top: 0.9rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.86rem; }
-.stemmetallet .soyle { display: grid; gap: 0.25rem; margin-top: 0.4rem; }
-.stemmetallet .soyle div { background: var(--strek); border-radius: 3px; padding: 0.1rem 0.4rem; color: var(--blekk); }
+.stemmetallet {
+  margin-top: 0.9rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--strek);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  color: var(--dempa);
+}
+
+.stemmetallet p { margin: 0; }
+
+.stemmetallet .soyle { display: grid; gap: 0.5rem; margin-top: 0.55rem; }
+
+.stemmetallet .soyle-rad { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 0.5rem; align-items: baseline; }
+.stemmetallet .soyle-navn { color: var(--blekk); line-height: 1.3; }
+.stemmetallet .soyle-tall { color: var(--dempa); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stemmetallet .soyle-stang {
+  grid-column: 1 / -1;
+  height: 6px;
+  margin-top: 0.15rem;
+  border-radius: 3px;
+  background: var(--aksent);
+  opacity: 0.5;
+}
 
 .laster, .feil { color: var(--dempa); }
 .feil { border: 1px solid var(--aksent); border-radius: var(--radius); padding: 0.7rem 0.9rem; }
@@ -197,30 +335,80 @@ h1 { font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem
   cursor: pointer;
 }
 
-.status { min-height: 1.4rem; margin: 0 0 0.6rem; color: var(--dempa); font-size: 0.9rem; }
-
 .sete {
-  margin-top: 2rem;
   border: 1px solid var(--strek);
   border-radius: var(--radius);
   background: var(--flate);
   padding: 1rem 1.2rem;
+  margin: 0 0 clamp(1.4rem, 3vw, 2rem);
+  max-width: 46rem;
 }
 
 .sete h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
 .sete p { margin: 0; color: var(--dempa); font-size: 0.95rem; }
 
-footer {
-  max-width: 68ch;
-  margin: 0 auto;
-  padding: 1.5rem clamp(1rem, 4vw, 1.5rem) 3rem;
+.pamelding {
+  display: grid;
+  gap: 1rem 2.6rem;
   border-top: 1px solid var(--strek);
-  color: var(--dempa);
-  font-size: 0.85rem;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding-top: clamp(1.2rem, 3vw, 2rem);
+  margin: 0;
 }
 
-footer p { margin: 0 0 0.5rem; }
+.pamelding h2 { font-size: 1.3rem; margin: 0 0 0.5rem; line-height: 1.25; }
+.pamelding p { margin: 0 0 0.8rem; color: var(--dempa); font-size: 0.96rem; max-width: 46ch; }
+.pamelding .stengt { font-size: 0.92rem; }
+
+.pamelding form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.pamelding label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; width: 100%; }
+
+.pamelding input[type="email"] {
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--strek);
+  border-radius: var(--radius);
+  background: var(--flate);
+  color: var(--blekk);
+  font: inherit;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.pamelding .samtykke { flex-direction: row; align-items: flex-start; gap: 0.55rem; font-weight: 400; max-width: 26rem; }
+.pamelding .samtykke input { margin-top: 0.3rem; flex: 0 0 auto; }
+
+.pamelding button {
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--aksent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pamelding .status { margin: 0.7rem 0 0; }
+
+footer {
+  border-top: 1px solid var(--strek);
+  padding: clamp(1.2rem, 3vw, 2rem) max(var(--luft), calc((100% - var(--ramme)) / 2 + var(--luft))) clamp(2rem, 5vw, 3rem);
+  color: var(--dempa);
+  font-size: 0.85rem;
+  font-family: var(--sans);
+  display: grid;
+  gap: 0.5rem 2.6rem;
+}
+
+footer p { margin: 0; }
+footer .kreditering { color: var(--dempa); }
 
 :focus-visible { outline: 3px solid var(--aksent); outline-offset: 2px; }
 
@@ -255,7 +443,45 @@ footer p { margin: 0 0 0.5rem; }
 @media (max-width: 420px) {
   .provenans li { grid-template-columns: 1fr; gap: 0.1rem; }
   .provenans .merke { padding-top: 0; }
-  .forhold li { font-size: 0.82rem; }
+  .vri-bevis li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .forhold li { font-size: 0.8rem; }
+}
+
+/* Nettbrett: to kort i bredden. Telefonen beholder én kolonne. */
+@media (min-width: 720px) {
+  .beslutninger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forklaring { grid-template-columns: 13rem minmax(0, 1fr); align-items: start; }
+  footer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Tre valg i to kolonner gir et enslig kort til slutt. Det tar hele bredden i stedet,
+   med alternativene ved siden av hverandre, til det er plass til tre kolonner. */
+@media (min-width: 720px) and (max-width: 1079px) {
+  .beslutning:nth-child(3):last-child { grid-column: 1 / -1; }
+  .beslutning:nth-child(3):last-child .alternativer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Skrivebord: kvelden og bildet side om side, og tre valg i bredden. */
+@media (min-width: 1000px) {
+  .kveld {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    column-gap: clamp(1.6rem, 4vw, 3.4rem);
+    align-items: start;
+  }
+  .kveld > .scene { grid-column: 1; grid-row: 1; }
+  .kveld > .bilde { grid-column: 2; grid-row: 1; }
+  .vri { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .vri-valg { border-left: 1px solid var(--strek); padding-left: 1.4rem; }
+  .pamelding { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+@media (min-width: 1080px) {
+  .beslutninger { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Svært brede skjermer: siden får litt mer å stå i, men aldri mer enn at teksten er lett å lese. */
+@media (min-width: 1600px) {
+  :root { --ramme: 84rem; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -271,73 +497,9 @@ footer p { margin: 0 0 0.5rem; }
     --folk: #a8c68a;
   }
   .alternativ button.stem[aria-pressed="true"] { color: #16140f; }
+  .pamelding button { color: #16140f; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
-}
-
-.vri {
-  border-left: 3px solid var(--strek);
-  padding: 0.2rem 0 0.2rem 1.1rem;
-  margin: 0 0 1.8rem;
-}
-
-.vri-merke {
-  margin: 0 0 0.3rem;
-  color: var(--dempa);
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.vri h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
-.vri-fortelling { margin: 0 0 0.6rem; }
-.vri-provenans { margin: 0 0 0.6rem; color: var(--dempa); font-size: 0.92rem; }
-.vri-bevis, .vri-alternativer { margin: 0.2rem 0 0.8rem; padding-left: 1.1rem; }
-.vri-bevis:empty { display: none; }
-.vri-sporsmal { margin: 0.6rem 0 0.3rem; font-weight: 600; }
-.vri-alternativer li { margin: 0 0 0.35rem; }
-
-.kveldsbilde { margin: 0 0 1.6rem; }
-
-.kveldsbilde img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
-  border: 1px solid var(--strek);
-}
-
-.pamelding {
-  border-top: 1px solid var(--strek);
-  margin: 2rem 0 0;
-  padding: 1.4rem 0 0;
-}
-
-.pamelding h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
-.pamelding p { margin: 0 0 1rem; color: var(--dempa); font-size: 0.95rem; }
-.pamelding [hidden] { display: none; }
-.pamelding form { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
-.pamelding label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; }
-.pamelding input[type="email"] {
-  min-height: 44px;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--strek);
-  border-radius: var(--radius);
-  font: inherit;
-  min-width: min(24rem, 100%);
-}
-.pamelding .samtykke { flex-direction: row; align-items: flex-start; gap: 0.55rem; font-weight: 400; }
-.pamelding .samtykke input { margin-top: 0.25rem; }
-.pamelding button {
-  min-height: 44px;
-  padding: 0.6rem 1.2rem;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--aksent);
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
 }
