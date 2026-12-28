@@ -1,0 +1,389 @@
+[
+  {
+    "id": "vri-nabolag-001",
+    "tittel": "Naboen spiller høy musikk",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Naboen spiller høy musikk. Sier vi fra?",
+      "alternativer": [
+        { "id": "si_fra", "tekst": "Vi sier fra", "konsekvens": "Det blir en kort samtale over gjerdet.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Bassen fortsetter gjennom middagen.", "retning": "lat_som" },
+        { "id": "bank", "tekst": "Vi banker på", "konsekvens": "Det blir en prat i døra, og musikken blir lavere.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Naboen har musikk på, og bassen går gjennom veggen. Det er ikkje seint enno, men det er høgt nok til at alle høyrer kven som spelar.",
+    "provenans": "Musikken kom gjennom veggen, og kvelden fikk et spørsmål.",
+    "neste": ["vri-nabolag-017"]
+  },
+  {
+    "id": "vri-nabolag-002",
+    "tittel": "Naboen vil låne hagebordet",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Naboen vil låne hagebordet. Låner vi det bort?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi låner det bort", "konsekvens": "Det blir båret over gjerdet, og det kommer tilbake.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir et nei uten forklaring.", "retning": "trekk_seg" },
+        { "id": "hjelp", "tekst": "Vi hjelper ham å bære", "konsekvens": "Det blir en tur og en prat.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Naboen vil låne hagebordet til helga, og han spør roleg. Bordet står ute og har stått der sidan i fjor.",
+    "provenans": "Naboen spurte om hagebordet, og kvelden måtte svare.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-003",
+    "tittel": "Felles oppkjørsel",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Naboen har måkt sin del. Måker vi vår?",
+      "alternativer": [
+        { "id": "maak", "tekst": "Vi måker vår del", "konsekvens": "Det blir jevnt, og ingen sier noe.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Kanten blir stående hele påsken.", "retning": "lat_som" },
+        { "id": "hjelp", "tekst": "Vi måker hans også", "konsekvens": "Det blir gjort, og han ser det.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Naboen har måka sin del av oppkjøyrselen, og det er ein kant mellom hans og vår. Kanten blir meir synleg for kvar time.",
+    "provenans": "Vrien er en åpning i historien: naboen måkte først.",
+    "neste": ["vri-nabolag-016"]
+  },
+  {
+    "id": "vri-nabolag-004",
+    "tittel": "Naboens hund",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Naboens hund har vært i hagen. Sier vi fra?",
+      "alternativer": [
+        { "id": "si_fra", "tekst": "Vi sier fra", "konsekvens": "Det blir en samtale om gjerde og ansvar.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Hunden kommer tilbake i morgen.", "retning": "lat_som" },
+        { "id": "gjerde", "tekst": "Vi setter opp et gjerde", "konsekvens": "Det koster penger, og det holder.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Naboens hund har vore i hagen igjen, og det står spor etter han i bedet. Han står i sin eigen hage og ser uskuldig ut.",
+    "provenans": "Hunden hadde vært i hagen, og kvelden fikk en sak.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-005",
+    "tittel": "Pakken til naboen",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Det står en pakke til naboen på trappa. Tar vi den inn?",
+      "alternativer": [
+        { "id": "inn", "tekst": "Vi tar den inn", "konsekvens": "Det blir en pakke i gangen og en beskjed.", "retning": "inviter" },
+        { "id": "staa", "tekst": "Den får stå", "konsekvens": "Den blir våt, og naboen sier ingenting.", "retning": "trekk_seg" },
+        { "id": "ring", "tekst": "Vi ringer naboen", "konsekvens": "Han sier at vi kan ta den inn.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det står ein pakke til naboen på trappa, og det er meldt regn. Han er ikkje heime, og pakken har stått der sidan i formiddag.",
+    "provenans": "Pakken kom mens naboen var borte.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-006",
+    "tittel": "Nye naboer flytter inn",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Nye naboer flytter inn. Går vi over med noe?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi går over med noe", "konsekvens": "Det blir en kort prat og en kake.", "retning": "inviter" },
+        { "id": "vent", "tekst": "Vi venter", "konsekvens": "De blir boende uten å hilse på oss.", "retning": "lat_som" },
+        { "id": "hils", "tekst": "Vi hilser over gjerdet", "konsekvens": "Det blir et nikk og ikke mer.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det flyttar inn nye folk i huset ved sida av, og det står flyttekasser på trappa. Ingen har helsa på dei enno.",
+    "provenans": "Vrien er en åpning i historien: de nye naboene kom i dag.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-007",
+    "tittel": "Gjerdet står feil",
+    "tema": "nabolag",
+    "alvor": 2,
+    "dager": [6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.1 },
+    "virkning": {
+      "budsjett_endring_kr": -400,
+      "sporsmal": "Gjerdet står på naboens tomt. Tar vi det opp?",
+      "alternativer": [
+        { "id": "snakk", "tekst": "Vi snakker med naboen", "konsekvens": "Det blir en samtale om grenser og år.", "retning": "snakk_om_det" },
+        { "id": "flytt", "tekst": "Vi flytter gjerdet", "konsekvens": "Det koster penger, og det blir riktig.", "retning": "husets" },
+        { "id": "staa", "tekst": "Det får stå", "konsekvens": "Det blir stående, og alle vet det.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Gjerdet mellom husa står eit stykke inn på naboens tomt, og det har stått sånn i mange år. Naboen har målt, og han har funne det ut.",
+    "provenans": "Naboen målte tomta, og gjerdet står feil.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-008",
+    "tittel": "Felles søppeldunk",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Naboen har fylt vår dunk. Sier vi fra?",
+      "alternativer": [
+        { "id": "si_fra", "tekst": "Vi sier fra", "konsekvens": "Det blir en samtale om hvem som fyller hva.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Dunken blir full igjen neste uke.", "retning": "lat_som" },
+        { "id": "del", "tekst": "Vi deler dunken", "konsekvens": "Det blir en avtale, og en ny dunk.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Naboen har fylt vår søppeldunk, og lokket står ikkje att. Det er ikkje mykje, men det er vår dunk.",
+    "provenans": "Dunken var full av naboens søppel.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-009",
+    "tittel": "Naboen vil ha nøkkel",
+    "tema": "nabolag",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Naboen vil ha nøkkel. Gir vi den?",
+      "alternativer": [
+        { "id": "gi", "tekst": "Vi gir ham en nøkkel", "konsekvens": "Det blir enklere, og mindre privat.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir et nei som henger i lufta.", "retning": "trekk_seg" },
+        { "id": "post", "tekst": "Han får bare ta posten", "konsekvens": "Det blir en halv avtale.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Naboen vil ha nøkkel til huset, fordi han vatnar blomstrane når vi er borte. Han spør roleg, og han har gjort det før.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-010",
+    "tittel": "Gatelyset er ødelagt",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Gatelyset er ødelagt. Melder vi det?",
+      "alternativer": [
+        { "id": "meld", "tekst": "Vi melder det", "konsekvens": "Det blir en sak, og lyset kommer tilbake.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Det blir mørkt i bakken hele påsken.", "retning": "lat_som" },
+        { "id": "nabo", "tekst": "Vi spør om naboen har meldt det", "konsekvens": "Det viser seg at ingen har gjort det.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Gatelyset utanfor er øydelagt, og det er mørkt i heile bakken. Ingen har meldt det, og alle går litt forsiktig.",
+    "provenans": "Vrien er en åpning i historien: lyset gikk i går.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-011",
+    "tittel": "Naboens bil står i veien",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Naboens bil står i innkjørselen. Ringer vi?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer", "konsekvens": "Han flytter bilen og beklager.", "retning": "snakk_om_det" },
+        { "id": "vent", "tekst": "Vi venter", "konsekvens": "Vi kommer oss ikke ut på en time.", "retning": "lat_som" },
+        { "id": "gaa", "tekst": "Vi går", "konsekvens": "Det blir en tur til fots, og bilen blir stående.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Naboens bil står i innkjøyrselen, og han står slik at vi ikkje kjem ut. Det er ikkje første gong, og han veit det kanskje ikkje.",
+    "provenans": "Bilen sto i veien da vi skulle ut.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-012",
+    "tittel": "Gatefesten",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [7, 8],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det er planlagt gatefest. Blir vi med?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi blir med", "konsekvens": "Det blir et bord i gata og prat med alle.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi blir hjemme", "konsekvens": "Det blir stille i huset, og liv i gata.", "retning": "trekk_seg" },
+        { "id": "hjelp", "tekst": "Vi hjelper til med bordene", "konsekvens": "Det blir bæring og en kaffe.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Det er planlagt gatefest i påska, og lappen heng i oppgangen. Nokon må vere med å ordne, og ingen har meldt seg.",
+    "provenans": "Vrien er en åpning i historien: lappen kom opp i dag.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-013",
+    "tittel": "Naboens barn",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Naboens barn vil inn. Slipper vi dem inn?",
+      "alternativer": [
+        { "id": "inn", "tekst": "Vi slipper dem inn", "konsekvens": "Det blir besøk og litt bråk.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier at det ikke passer", "konsekvens": "Barnet går hjem, og døra blir lukket.", "retning": "trekk_seg" },
+        { "id": "ring", "tekst": "Vi ringer foreldrene", "konsekvens": "Det blir en kort samtale og en henting.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Naboens barn står i døra og vil inn, og foreldra er ikkje heime. Det er ikkje eit problem, men det er eit ansvar.",
+    "provenans": "Naboens barn sto i døra.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-014",
+    "tittel": "Naboen vil dele straumavtale",
+    "tema": "nabolag",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "data", "tjeneste": "prisindeks" },
+    "virkning": {
+      "sporsmal": "Naboen vil dele strømavtale. Sier vi ja?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Det blir billigere, og et papir å forholde seg til.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir som før, og prisen blir stående.", "retning": "trekk_seg" },
+        { "id": "sjekk", "tekst": "Vi sjekker hva det koster", "konsekvens": "Det viser seg å ikke lønne seg.", "retning": "husets" }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "strømprisen har gått opp" }
+      ]
+    },
+    "fortelling": "Naboen vil dele straumavtale, fordi prisen har gått opp og han meiner det blir billegare for begge. Han har rekna på det.",
+    "provenans": "Vrien kom fordi strømprisen har gått opp.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-015",
+    "tittel": "Naboen er opprørt",
+    "tema": "nabolag",
+    "alvor": 2,
+    "dager": [6, 7, 8],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "sporsmal": "Naboen er opprørt. Hører vi på?",
+      "alternativer": [
+        { "id": "lytt", "tekst": "Vi hører på", "konsekvens": "Det blir en lang samtale på trappa.", "retning": "inviter" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Han går hjem med brevet.", "retning": "trekk_seg" },
+        { "id": "ordnar", "tekst": "Vi sier at det sikkert ordner seg", "konsekvens": "Han nikker, og går.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Naboen har fått eit brev frå kommunen og er opprørt. Han står på trappa og held brevet i handa, og han vil snakke.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-016",
+    "tittel": "Snøen fra naboens tak",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Naboens snø ligger i vår innkjørsel. Måker vi?",
+      "alternativer": [
+        { "id": "maak", "tekst": "Vi måker", "konsekvens": "Det tar en time, og det blir gjort.", "retning": "husets" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Innkjørselen blir stengt.", "retning": "lat_som" },
+        { "id": "si_fra", "tekst": "Vi sier fra til naboen", "konsekvens": "Han kommer med snøfreseren.", "retning": "snakk_om_det" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "snøen fra taket blåste ned i innkjørselen" }
+      ]
+    },
+    "fortelling": "Snøen frå naboens tak har blåst ned i vår innkjøyrsel, og det er ein halv meter. Det er ikkje hans feil, men det er vår innkjøyrsel.",
+    "provenans": "Vrien kom fordi snøen fra taket blåste ned i innkjørselen.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-017",
+    "tittel": "Naboens fest",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [8, 9],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Naboen har fest, og det er sent. Ringer vi?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer og sier fra", "konsekvens": "Det blir stille i hagen etter en stund.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Festen fortsetter, og vi sover dårlig.", "retning": "lat_som" },
+        { "id": "over", "tekst": "Vi går over", "konsekvens": "Det blir en prat, og kanskje et glass.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Naboen har fest, og det er blitt seint. Musikken er ikkje høg, men det er mange stemmer, og dei er ute i hagen.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-018",
+    "tittel": "Naboen vil dele hagen",
+    "tema": "nabolag",
+    "alvor": 2,
+    "dager": [7, 8],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Naboen vil dele hagen. Sier vi ja?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi sier ja", "konsekvens": "Det blir et gjerde, og en tydeligere grense.", "retning": "husets" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Hagen blir som den er, og naboen sier ingenting.", "retning": "trekk_seg" },
+        { "id": "snakk", "tekst": "Vi snakker om hvordan det skal se ut", "konsekvens": "Det blir en samtale om mer enn gjerde.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Naboen vil dele hagen i to med eit gjerde, fordi han vil ha ein plass til barna. Han har alt målt opp.",
+    "provenans": "Vrien er en åpning i historien: naboen hadde målt hagen.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-019",
+    "tittel": "Post i feil postkasse",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Naboen har fått post i vår postkasse. Leverer vi den?",
+      "alternativer": [
+        { "id": "lever", "tekst": "Vi leverer den", "konsekvens": "Det blir en tur og en takk.", "retning": "husets" },
+        { "id": "ligg", "tekst": "Vi lar den ligge", "konsekvens": "Den blir liggende i vår kasse.", "retning": "trekk_seg" },
+        { "id": "hand", "tekst": "Vi gir den i hånda", "konsekvens": "Det blir en kort samtale i døra.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Naboen har fått post i vår postkasse, og det er eit brev frå sjukehuset. Det er ikkje vårt, og det er ikkje meint for oss.",
+    "provenans": "Posten havnet i feil kasse.",
+    "neste": []
+  },
+  {
+    "id": "vri-nabolag-020",
+    "tittel": "Naboen vil hjelpe",
+    "tema": "nabolag",
+    "alvor": 1,
+    "dager": [8, 9],
+    "utloser": { "type": "stemme", "retning": "inviter" },
+    "virkning": {
+      "sporsmal": "Naboen vil hjelpe. Tar vi imot?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi tar imot", "konsekvens": "Det blir gjort noe sammen, og det går fort.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier at vi klarer det selv", "konsekvens": "Han går hjem, og vi blir alene om det.", "retning": "trekk_seg" },
+        { "id": "annet", "tekst": "Vi spør om noe annet i stedet", "konsekvens": "Det blir en annen oppgave, og en annen prat.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Naboen vil hjelpe til med noko, og han spør kva han kan gjere. Han står i døra med hendene i lomma og ventar på eit svar.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
+    "neste": []
+  }
+]

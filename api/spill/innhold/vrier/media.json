@@ -1,0 +1,391 @@
+[
+  {
+    "id": "vri-media-001",
+    "tittel": "Avisa kommer ikke",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Avisa er ikke kommet. Ringer vi?",
+      "alternativer": [
+        { "id": "ring", "tekst": "Vi ringer og spør", "konsekvens": "Det viser seg at den kommer i morgen.", "retning": "husets" },
+        { "id": "nett", "tekst": "Vi leser på nett", "konsekvens": "Det blir samme nyheter, men uten papir.", "retning": "lat_som" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Det blir en dag uten avis.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Avisa er ikkje komen i postkassen i dag, og det er første gong på mange år. Nokon har alt vore ute og sett.",
+    "provenans": "Avisa manglet, og kvelden startet med et lite spørsmål.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-002",
+    "tittel": "Gruppechatten",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.25 },
+    "virkning": {
+      "sporsmal": "Familiegruppen får en melding ingen svarer på. Svarer vi?",
+      "alternativer": [
+        { "id": "svar", "tekst": "Vi svarer", "konsekvens": "Det blir et svar alle ser.", "retning": "inviter" },
+        { "id": "la", "tekst": "Vi lar den stå", "konsekvens": "Den blir liggende øverst hele kvelden.", "retning": "lat_som" },
+        { "id": "privat", "tekst": "Vi skriver privat til den det gjelder", "konsekvens": "Det blir en annen samtale enn den i gruppa.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det har kome ei melding i familiegruppa som ingen har svart på. Ho ligg øvst i chatten og blir ikkje borte.",
+    "provenans": "Meldingen kom i dag, og den venter på et svar.",
+    "neste": ["vri-media-016"]
+  },
+  {
+    "id": "vri-media-003",
+    "tittel": "Nyhetene handler om noe kjent",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det er en sak fra nærmiljøet på nyhetene. Ser vi den?",
+      "alternativer": [
+        { "id": "se", "tekst": "Vi ser den sammen", "konsekvens": "Det blir en samtale om noen vi vet om.", "retning": "snakk_om_det" },
+        { "id": "av", "tekst": "Vi slår av", "konsekvens": "Det blir stille, og saken blir stående.", "retning": "trekk_seg" },
+        { "id": "seinare", "tekst": "Vi leser den senere", "konsekvens": "Det blir en sak ingen leser.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det er ei sak i nyheitene frå nærmiljøet, og nokon kjenner nokon i saka. Det står på skjermen utan at nokon har slått på.",
+    "provenans": "Vrien er en åpning i historien: saken kom på nyhetene i kveld.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-004",
+    "tittel": "Mobilen ligger på bordet",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Mobilen ligger på bordet. Legger vi den bort?",
+      "alternativer": [
+        { "id": "bort", "tekst": "Vi legger den bort", "konsekvens": "Det blir stille, og alle merker det.", "retning": "husets" },
+        { "id": "ligg", "tekst": "Den får ligge", "konsekvens": "Den lyser gjennom hele middagen.", "retning": "lat_som" },
+        { "id": "lyd", "tekst": "Vi setter den på lydløs", "konsekvens": "Den ligger der, men sier ingenting.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Mobilen ligg på bordet og lyser med jamne mellomrom. Ingen tek han, men alle ser kven som skriv.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-005",
+    "tittel": "Kringkastingsavgiften",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [1, 2],
+    "utloser": { "type": "data", "tjeneste": "prisindeks" },
+    "virkning": {
+      "budsjett_endring_kr": -300,
+      "sporsmal": "Kringkastingsavgiften har gått opp. Sjekker vi?",
+      "alternativer": [
+        { "id": "sjekk", "tekst": "Vi sjekker at det stemmer", "konsekvens": "Det gjør det, og det må betales.", "retning": "husets" },
+        { "id": "betal", "tekst": "Vi betaler med en gang", "konsekvens": "Det blir gjort, og brevet forsvinner.", "retning": "lat_som" },
+        { "id": "klag", "tekst": "Vi spør om det er riktig", "konsekvens": "Det blir en telefon og et svar.", "retning": "snakk_om_det" }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "avgiften har gått opp siden i fjor" }
+      ]
+    },
+    "fortelling": "Det har kome brev om kringkastingsavgifta, og beløpet er høgare enn i fjor. Det ligg mellom reklamen og eit brev frå banken.",
+    "provenans": "Vrien kom fordi avgiften har gått opp.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-006",
+    "tittel": "Podkasten om påska",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Det er en podkast om påsken. Hører vi?",
+      "alternativer": [
+        { "id": "hor", "tekst": "Vi hører på", "konsekvens": "Det blir en time med andres påske.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi slår av", "konsekvens": "Det blir stille, og maten blir laget.", "retning": "trekk_seg" },
+        { "id": "seinare", "tekst": "Vi hører senere", "konsekvens": "Den blir liggende ulest i køen.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det er ein podkast om påsketradisjonar, og nokon har alt trykt play. Stemmene fyller kjøkkenet mens maten blir laga.",
+    "provenans": "Podkasten ble satt på, og kvelden fikk en stemme i bakgrunnen.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-007",
+    "tittel": "Falsk nyhet i gruppa",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [6, 7],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Noen har delt en sak som ikke stemmer. Sier vi fra?",
+      "alternativer": [
+        { "id": "si_fra", "tekst": "Vi sier fra i gruppa", "konsekvens": "Det blir en diskusjon, og noen blir sur.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Saken blir stående som sann.", "retning": "lat_som" },
+        { "id": "sjekk", "tekst": "Vi sjekker og lenker til kilden", "konsekvens": "Det blir stille, og saken faller.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Nokon har delt ei sak i gruppa som ikkje stemmer, og det står i kommentarfeltet at det er feil. Saka blir likevel stående.",
+    "provenans": "Vrien er en åpning i historien: saken ble delt i dag.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-008",
+    "tittel": "Bildene fra i fjor",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Det ligger bilder fra i fjor på telefonen. Ser vi på dem?",
+      "alternativer": [
+        { "id": "se", "tekst": "Vi ser på dem sammen", "konsekvens": "Det blir en samtale om hvem som satt hvor.", "retning": "inviter" },
+        { "id": "slett", "tekst": "Vi sletter dem", "konsekvens": "Det tar et trykk, og ingen sier noe.", "retning": "trekk_seg" },
+        { "id": "la", "tekst": "Vi lar dem ligge", "konsekvens": "De blir liggende til neste påske.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det ligg bilete frå førre påske på telefonen, og nokon har alt byrja å bla. Det er same bord, same folk, andre klede.",
+    "provenans": "Bildene dukket opp, og kvelden fikk et tilbakeblikk.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-009",
+    "tittel": "Skjermtiden",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [7, 8],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Skjermtiden viser fem timer. Sier vi noe?",
+      "alternativer": [
+        { "id": "si", "tekst": "Vi sier det høyt", "konsekvens": "Det blir en samtale om hva tiden går til.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Tallet blir stående, og telefonen blir liggende.", "retning": "lat_som" },
+        { "id": "av", "tekst": "Vi skrur den av", "konsekvens": "Det blir stille, og alle merker det.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Skjermtida på telefonen viser fem timar, og det er meir enn nokon vil innrømme. Talet står der med store bokstavar.",
+    "provenans": "Skjermtiden ble sett, og kvelden fikk et tall å forholde seg til.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-010",
+    "tittel": "Radioen står på",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Radioen står på. Skrur vi den av?",
+      "alternativer": [
+        { "id": "av", "tekst": "Vi skrur den av", "konsekvens": "Det blir stille, og alle hører det.", "retning": "husets" },
+        { "id": "staa", "tekst": "Den får stå på", "konsekvens": "Stemmen fortsetter gjennom middagen.", "retning": "lat_som" },
+        { "id": "kanal", "tekst": "Vi bytter kanal", "konsekvens": "Det blir musikk i stedet for stemmer.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Radioen står på i bakgrunnen, på ein kanal ingen har valt. Det er vêr, trafikk og ein stemme som snakkar om noko heilt anna.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-011",
+    "tittel": "Avisa i postkassen",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Avisa har en sak om noen vi kjenner. Tar vi den med inn?",
+      "alternativer": [
+        { "id": "inn", "tekst": "Vi tar den med inn og leser", "konsekvens": "Det blir en samtale om noen andre.", "retning": "snakk_om_det" },
+        { "id": "ligg", "tekst": "Vi lar den ligge", "konsekvens": "Den blir liggende i postkassen.", "retning": "trekk_seg" },
+        { "id": "ute", "tekst": "Vi leser den ute", "konsekvens": "Det blir en kort lesing i vinden.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Avisa ligg i postkassen med ei overskrift om nokon i bygda. Det er ikkje nokon vi kjenner godt, men det er nokon vi veit om.",
+    "provenans": "Avisa kom med en sak om noen i bygda.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-012",
+    "tittel": "Nyhetene om kommunen",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [8, 9],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Nyhetene sender noe om kommunen. Ser vi?",
+      "alternativer": [
+        { "id": "se", "tekst": "Vi ser det", "konsekvens": "Det blir en kort sak, og en lang samtale etterpå.", "retning": "husets" },
+        { "id": "av", "tekst": "Vi slår av", "konsekvens": "Det blir stille, og saken går videre uten oss.", "retning": "trekk_seg" },
+        { "id": "seinare", "tekst": "Vi ser det senere", "konsekvens": "Det blir glemt.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Nyheitene sender noko om kommunen, og det er ikkje eit stort innslag. Det står på skjermen før nokon har bestemt at det skal stå på.",
+    "provenans": "Vrien er en åpning i historien: innslaget kom i kveld.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-013",
+    "tittel": "Melding fra en gammel venn",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "stemme", "retning": "inviter" },
+    "virkning": {
+      "sporsmal": "En gammel venn sender melding. Svarer vi?",
+      "alternativer": [
+        { "id": "svar", "tekst": "Vi svarer", "konsekvens": "Det blir en samtale som varer lenger enn ventet.", "retning": "inviter" },
+        { "id": "la", "tekst": "Vi lar den stå", "konsekvens": "Den blir liggende ulest.", "retning": "trekk_seg" },
+        { "id": "ring", "tekst": "Vi ringer i stedet", "konsekvens": "Det blir en samtale med stemme.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det har kome ei melding frå ein gammal ven som ingen har snakka med på lenge. Meldinga er kort, og ho krev eit svar.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-014",
+    "tittel": "Avisabonnementet har gått opp",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "data", "tjeneste": "prisindeks" },
+    "virkning": {
+      "budsjett_endring_kr": -200,
+      "sporsmal": "Avisabonnementet har gått opp. Sier vi det opp?",
+      "alternativer": [
+        { "id": "opp", "tekst": "Vi sier det opp", "konsekvens": "Det blir billigere, og avisa forsvinner.", "retning": "husets" },
+        { "id": "behold", "tekst": "Vi beholder det", "konsekvens": "Det koster mer, og vi leser videre.", "retning": "lat_som" },
+        { "id": "digital", "tekst": "Vi bytter til digitalt", "konsekvens": "Det blir billigere, og papiret blir borte.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "abonnementet har blitt dyrere" }
+      ]
+    },
+    "fortelling": "Avisabonnementet har gått opp, og det står i ein e-post som ingen har opna. Prisen er ikkje stor, men han er større enn før.",
+    "provenans": "Vrien kom fordi abonnementet har blitt dyrere.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-015",
+    "tittel": "Kryssordet på nett",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [6, 7],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Det er kryssord på nett. Løser vi det sammen?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi løser det sammen", "konsekvens": "Det blir en time med ord og feil.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi lar det være", "konsekvens": "Skjermen blir slått av.", "retning": "trekk_seg" },
+        { "id": "kvar", "tekst": "Hver for seg", "konsekvens": "Det blir en konkurranse ingen innrømmer.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det er kryssord på nett, og nokon har alt fylt inn dei første orda. Skjermen står på bordet mellom tallerkenene.",
+    "provenans": "Kryssordet ble åpnet, og kvelden fikk en oppgave.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-016",
+    "tittel": "Naboens innlegg",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "sporsmal": "Naboen har skrevet noe i en gruppe. Svarer vi?",
+      "alternativer": [
+        { "id": "svar", "tekst": "Vi svarer i gruppa", "konsekvens": "Det blir en diskusjon alle kan lese.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det stå", "konsekvens": "Innlegget blir stående uten svar.", "retning": "lat_som" },
+        { "id": "snakk", "tekst": "Vi snakker med ham i morgen", "konsekvens": "Det blir en samtale på trappa.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Naboen har skrive eit innlegg i ei lokalgruppe som handlar om noko alle meiner noko om. Det er ikkje stygt, men det er ikkje hyggeleg heller.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-017",
+    "tittel": "Bildet på veggen",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det henger et bilde på veggen. Tar vi det ned?",
+      "alternativer": [
+        { "id": "ned", "tekst": "Vi tar det ned", "konsekvens": "Det blir et merke etter spikeren.", "retning": "trekk_seg" },
+        { "id": "henge", "tekst": "Det får henge", "konsekvens": "Det blir hengende, og ingen ser det.", "retning": "lat_som" },
+        { "id": "bytt", "tekst": "Vi henger opp noe annet", "konsekvens": "Det blir et annet bilde, og en annen vegg.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Det heng eit bilete på veggen som ingen har sett på på lenge. Det er ikkje fint, og det er ikkje stygt, berre der.",
+    "provenans": "Vrien er en åpning i historien: bildet har hengt der hele vinteren.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-018",
+    "tittel": "Varslene fra nyhetene",
+    "tema": "media",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Telefonen varsler hele dagen. Skrur vi av varsler?",
+      "alternativer": [
+        { "id": "av", "tekst": "Vi skrur av", "konsekvens": "Det blir stille, og ingen savner det.", "retning": "husets" },
+        { "id": "staa", "tekst": "Det får stå på", "konsekvens": "Varslene fortsetter gjennom middagen.", "retning": "lat_som" },
+        { "id": "nokre", "tekst": "Vi beholder noen", "konsekvens": "Det blir færre, og de viktige blir borte.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Telefonen varslar om nyheiter heile dagen, og det er alltid noko som har skjedd. Ingen har skrudd av, og ingen har opna.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-019",
+    "tittel": "Intervjuet i avisen",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [7, 8],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Noen er intervjuet i avisa. Leser vi det høyt?",
+      "alternativer": [
+        { "id": "les", "tekst": "Vi leser det høyt", "konsekvens": "Det blir latter og en rettelse.", "retning": "snakk_om_det" },
+        { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Avisa blir liggende oppslått.", "retning": "trekk_seg" },
+        { "id": "aleine", "tekst": "Vi leser det alene", "konsekvens": "Det blir lest, men ikke snakket om.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Nokon i familien er intervjua i avisa, og det står meir enn det som vart sagt. Avisa ligg open på bordet.",
+    "provenans": "Intervjuet sto i avisa i dag.",
+    "neste": []
+  },
+  {
+    "id": "vri-media-020",
+    "tittel": "Telefonen til farmor",
+    "tema": "media",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "budsjett_endring_kr": -1000,
+      "sporsmal": "Farmors telefon virker ikke. Fikser vi den?",
+      "alternativer": [
+        { "id": "fiks", "tekst": "Vi prøver å fikse den", "konsekvens": "Det tar en kveld, og den virker igjen.", "retning": "husets" },
+        { "id": "ny", "tekst": "Vi kjøper en ny", "konsekvens": "Det koster penger, og hun får en annen.", "retning": "trekk_seg" },
+        { "id": "lan", "tekst": "Vi låner henne en", "konsekvens": "Det blir en midlertidig løsning.", "retning": "inviter" }
+      ]
+    },
+    "fortelling": "Telefonen til farmor har slutta å virke, og ho seier at det ikkje gjer noko. Ho sit likevel og ser på han med jamne mellomrom.",
+    "provenans": "Vrien er en åpning i historien: telefonen sluttet å virke i går.",
+    "neste": []
+  }
+]
