@@ -122,7 +122,7 @@ def utfor(lager, konf, dato: date, nokkel: str | None, kropp: dict) -> tuple[int
     elif handling == "opne":
         resultat = opne(lager, konf, dato, naa)
     else:
-        return 400, {"feil": "Ukjent handling."}
+        return 400, {"feil": "Vi kjenner ikke igjen den handlingen."}
 
     return (200 if resultat.get("ok") else 409), {
         "handling": handling,

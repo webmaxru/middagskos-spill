@@ -595,13 +595,20 @@
   }
 
   var pameldingTid = document.getElementById("pamelding-tid");
-  if (pameldingTid) {
+  var pameldingSkjema = document.getElementById("pamelding-skjema");
+  var pameldingStengt = document.getElementById("pamelding-stengt");
+  if (pameldingTid || pameldingSkjema) {
     fetch(API + "/dag").then(function (svar) { return svar.json(); }).then(function (data) {
-      if (data && data.paminnelse) pameldingTid.textContent = data.paminnelse;
+      var apen = data && data.pamelding;
+      if (!apen) return;
+      if (apen.klokke && pameldingTid) pameldingTid.textContent = apen.klokke;
+      if (apen.aapen) {
+        if (pameldingSkjema) pameldingSkjema.hidden = false;
+        if (pameldingStengt) pameldingStengt.hidden = true;
+      }
     }).catch(function () {});
   }
 
-  var pameldingSkjema = document.getElementById("pamelding-skjema");
   if (pameldingSkjema) { pameldingSkjema.addEventListener("submit", meldPa); }
 
   lastDagen();

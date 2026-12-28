@@ -158,7 +158,7 @@ def meld_pa(lager, konf, adresse: str, samtykke: bool, ip: str = "",
             naa: datetime | None = None) -> dict:
     """Melder på en adresse. Krever uttrykkelig samtykke, og sender én bekreftelse."""
     if not konf.kan_sende_epost:
-        return {"ok": False, "grunn": "Påmelding er ikke åpen."}
+        return {"ok": False, "grunn": "Påmeldingen er ikke åpen ennå."}
     naa = naa or konfig_modul.naa()
     adresse = normaliser(adresse)
     if not _ADRESSE.match(adresse):
@@ -217,7 +217,7 @@ def bekreft(lager, konf, token_verdi: str) -> dict:
     noekkel = rad.get("epost")
     gjeldende = lager.hent(TABELL, "epost", noekkel) or {}
     if gjeldende.get("status") == STATUS_AVMELDT:
-        return {"ok": False, "grunn": "Adressen er avmeldt."}
+        return {"ok": False, "grunn": "Adressen er meldt av. Du hører ikke mer fra oss."}
     lager.sett(TABELL, "epost", noekkel, {**gjeldende, "status": STATUS_BEKREFTET,
                                           "bekreftet": konfig_modul.naa().isoformat(timespec="seconds")})
     return {"ok": True}

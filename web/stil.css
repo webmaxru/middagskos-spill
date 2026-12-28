@@ -317,6 +317,7 @@ footer p { margin: 0 0 0.5rem; }
 
 .pamelding h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
 .pamelding p { margin: 0 0 1rem; color: var(--dempa); font-size: 0.95rem; }
+.pamelding [hidden] { display: none; }
 .pamelding form { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
 .pamelding label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; }
 .pamelding input[type="email"] {

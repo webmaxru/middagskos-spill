@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
         beslutning = next((b for b in dag.innhold.get("beslutninger") or []
                            if b["id"] == kropp.get("beslutning")), None)
         if not beslutning:
-            return self._json({"feil": "Ukjent beslutning"}, 404)
+            return self._json({"feil": "Vi kjenner ikke igjen det valget."}, 404)
         godkjente, _ = tjeneste.husregler.vurder(beslutning.get("alternativer") or [],
                                                  dag.innhold.get("husstand") or {})
         try:
