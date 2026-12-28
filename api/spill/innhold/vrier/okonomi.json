@@ -60,7 +60,7 @@
         { "id": "spor_han", "tekst": "Vi spør om han kan betale", "konsekvens": "Han betaler, og alle husker det.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Kortet blir avvist to gonger, og køa bak står stille. Ho legg det andre kortet på bandet utan å seie noko.",
+    "fortelling": "Kortet blir avvist to ganger, og køen bak står stille. Hun legger det andre kortet på båndet uten å si noe.",
     "provenans": "Kortet ble avvist i butikken, og kveldens budsjett er senket.",
     "neste": ["vri-okonomi-011"]
   },
@@ -83,7 +83,7 @@
         { "tjeneste": "prisindeks", "effekt": "prisen er høyest i timen middagen lages" }
       ]
     },
-    "fortelling": "Klokka er fem, og straumprisen står på telefonen. Ingen seier noko, men komfyren blir stående urørt.",
+    "fortelling": "Klokka er fem, og strømprisen står på telefonen. Ingen sier noe, men komfyren blir stående urørt.",
     "provenans": "Vrien kom fordi strømprisen er høy når middagen skal lages.",
     "neste": []
   },
@@ -103,7 +103,7 @@
         { "id": "egenandel", "tekst": "Vi øker egenandelen for å senke prisen", "konsekvens": "Det blir billigere nå, og dyrere hvis noe skjer.", "retning": "husets" }
       ]
     },
-    "fortelling": "Brevet fra forsikringa ligger på benken med beløpet øverst. Det er ingen som har åpnet det, men konvolutten er borte.",
+    "fortelling": "Brevet fra forsikringen ligger på benken med beløpet øverst. Det er ingen som har åpnet det, men konvolutten er borte.",
     "provenans": "Brevet kom i dag, og kveldens budsjett er senket.",
     "neste": []
   },
@@ -123,7 +123,7 @@
         { "id": "gi_bort", "tekst": "Vi gir noe til naboen", "konsekvens": "Det blir plass, og noen andre får middag.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Det er fem poser igjen i fryseren, og kvar av dei har ein dato. Ingen har lyst til å rekne på kva dei er verd.",
+    "fortelling": "Det er fem poser igjen i fryseren, og hver av dem har en dato. Ingen har lyst til å regne på hva de er verdt.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -143,7 +143,7 @@
         { "id": "ring", "tekst": "Vi ringer butikken i morgen", "konsekvens": "Det blir en telefonsamtale ingen gleder seg til.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "På kvitteringen står det ein pris som ikkje lignar den på hylla. Det er tretti kroner, og det er ikkje pengane som irriterer.",
+    "fortelling": "På kvitteringen står det en pris som ikke ligner den på hylla. Det er tretti kroner, og det er ikke pengene som irriterer.",
     "provenans": "Kvitteringen viste feil pris, og kveldens budsjett er justert.",
     "neste": []
   },
@@ -162,7 +162,7 @@
         { "id": "spor_familien", "tekst": "Vi spør om noen har sendt dem", "konsekvens": "Alle sier nei, og én sier det for fort.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det har kome inn pengar på kontoen frå nokon ingen kjenner. Ingen vil vere den første som seier at det kan vere feil.",
+    "fortelling": "Det har kommet inn penger på kontoen fra noen ingen kjenner. Ingen vil være den første som sier at det kan være feil.",
     "provenans": "Pengene kom inn i dag, og ingen vet hvorfor.",
     "neste": []
   },
@@ -182,7 +182,7 @@
         { "id": "la_han_bestemme", "tekst": "Vi lar han som kom avgjøre", "konsekvens": "Han sier noe alle hører.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Det har kome ein melding frå nokon som vil kjøpe stolen etter far. Stolen står på rommet, og ingen sit i han.",
+    "fortelling": "Det har kommet en melding fra noen som vil kjøpe stolen etter far. Stolen står på rommet, og ingen sitter i den.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": ["vri-okonomi-020"]
   },
@@ -202,7 +202,7 @@
         { "id": "gi_bort", "tekst": "Vi gir panten til noen andre", "konsekvens": "Sekken blir borte, og det er en lettelse.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det står ein sekk med tomflasker i gangen, samla gjennom vinteren. Ingen har levert han, og ingen vil kaste han.",
+    "fortelling": "Det står en sekk med tomflasker i gangen, samlet gjennom vinteren. Ingen har levert den, og ingen vil kaste den.",
     "provenans": "Vrien er en åpning i historien, ikke en tilfeldighet.",
     "neste": []
   },
@@ -222,7 +222,7 @@
         { "id": "neste_gang", "tekst": "Vi sier at han kan betale neste gang", "konsekvens": "Han nikker, og det blir en avtale.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Han har lagt eit par hundrelappar på benken, utan å seie kva dei er for. Dei ligg der når middagen blir sett på bordet.",
+    "fortelling": "Han har lagt et par hundrelapper på benken, uten å si hva de er for. De ligger der når middagen blir satt på bordet.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
     "neste": []
   },
@@ -261,7 +261,7 @@
         { "id": "vent", "tekst": "Ingen svarer i dag", "konsekvens": "Fristen kommer nærmere, og brevet blir liggende.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det ligg eit brev frå banken om kontoen etter far. Det har lege der i fleire dagar, og fristen står med lita skrift.",
+    "fortelling": "Det ligger et brev fra banken om kontoen etter far. Det har ligget der i flere dager, og fristen står med liten skrift.",
     "provenans": "Vrien er en åpning i historien: brevet har ligget der hele uka.",
     "neste": ["vri-okonomi-020"]
   },
@@ -280,7 +280,7 @@
         { "id": "skriv_opp", "tekst": "Vi skriver det opp på en lapp", "konsekvens": "Lappen blir hengende på kjøleskapet.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Vipps er nede, og han vil betale tilbake for handelen. Ingen har kontantar, og ingen vil skylde noko.",
+    "fortelling": "Vipps er nede, og han vil betale tilbake for handelen. Ingen har kontanter, og ingen vil skylde noe.",
     "provenans": "Vipps var nede, og oppgjøret ble en liten sak i kvelden.",
     "neste": []
   },
@@ -303,7 +303,7 @@
         { "tjeneste": "prisindeks", "effekt": "matprisene har steget siden listen ble skrevet" }
       ]
     },
-    "fortelling": "Tilbodsavisa heng på kjøleskapet ved sida av handlelista. Det er to prisar som ikkje liknar kvarandre.",
+    "fortelling": "Tilbudsavisa henger på kjøleskapet ved siden av handlelista. Det er to priser som ikke ligner hverandre.",
     "provenans": "Vrien kom fordi matprisene har steget siden listen ble skrevet.",
     "neste": []
   },
@@ -323,7 +323,7 @@
         { "id": "litt", "tekst": "Vi bruker litt av dem", "konsekvens": "Det holder til én kveld, og alle vet hvilken.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det ligg ein konvolutt i skuffen med «påske» skrive på. Han har lege der sidan januar, og ingen har opna han.",
+    "fortelling": "Det ligger en konvolutt i skuffen med «påske» skrevet på. Den har ligget der siden januar, og ingen har åpnet den.",
     "provenans": "Vrien er en åpning i historien: konvolutten har ligget der hele vinteren.",
     "neste": ["vri-okonomi-021"]
   },
@@ -343,7 +343,7 @@
         { "id": "vent", "tekst": "Vi venter til over påske", "konsekvens": "Den blir liggende, og alle vet det.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det har kome ein regning frå legevakten, frå den natta i januar. Ho har lege i ein haug med post.",
+    "fortelling": "Det har kommet en regning fra legevakten, fra den natta i januar. Den har ligget i en haug med post.",
     "provenans": "Regningen kom fram i dag, og kveldens budsjett er senket.",
     "neste": []
   },
@@ -362,7 +362,7 @@
         { "id": "se", "tekst": "Vi ser på dem sammen", "konsekvens": "Det blir en samtale om en vanlig uke i januar.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det ligg kvitteringar frå januar i jakkelomma, saman med handlelista frå den veka. Papiret er mjukt i kanten.",
+    "fortelling": "Det ligger kvitteringer fra januar i jakkelomma, sammen med handlelista fra den uka. Papiret er mykt i kanten.",
     "provenans": "Vrien er en åpning i historien: jakka har ikke vært brukt siden januar.",
     "neste": []
   },
@@ -385,7 +385,7 @@
         { "tjeneste": "prisindeks", "effekt": "porsjonene koster mer enn planlagt" }
       ]
     },
-    "fortelling": "Naboane har med seg to til, og gryta er berekna på sju. Det er ikkje nok, og alle ser det samtidig.",
+    "fortelling": "Naboene har med seg to til, og gryta er beregnet på sju. Det er ikke nok, og alle ser det samtidig.",
     "provenans": "Vrien kom fordi maten er dyrere enn da bordet ble planlagt.",
     "neste": []
   },
@@ -404,7 +404,7 @@
         { "id": "mor", "tekst": "Vi lar mor bestemme", "konsekvens": "Hun sier at hun skal se på det, og ingen spør når.", "retning": "husets" }
       ]
     },
-    "fortelling": "Det skal delast noko etter far, og ingen har lyst til å begynne. Papira ligg i ei mappe som ingen opnar.",
+    "fortelling": "Det skal deles noe etter far, og ingen har lyst til å begynne. Papirene ligger i en mappe som ingen åpner.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": []
   },
@@ -424,7 +424,7 @@
         { "id": "fyll_paa", "tekst": "Vi legger nye penger i den", "konsekvens": "Det ser ut som før, og det er bare én som vet.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Konvolutten som lå i skuffen er tom. Det er ingen som har sagt at dei har teke pengane, og ingen vil spørje.",
+    "fortelling": "Konvolutten som lå i skuffen er tom. Det er ingen som har sagt at de har tatt pengene, og ingen vil spørre.",
     "provenans": "Konvolutten ble funnet tom, og kveldens budsjett er senket.",
     "neste": []
   },
@@ -447,7 +447,7 @@
         { "tjeneste": "prisindeks", "effekt": "prisen på fisk har gått opp siden i går" }
       ]
     },
-    "fortelling": "Fisken ligg på isen med ny lapp. Det er same fisken som i går, og prisen er ein annan.",
+    "fortelling": "Fisken ligger på isen med ny lapp. Det er samme fisken som i går, og prisen er en annen.",
     "provenans": "Vrien kom fordi prisen på fisk har gått opp siden i går.",
     "neste": []
   }

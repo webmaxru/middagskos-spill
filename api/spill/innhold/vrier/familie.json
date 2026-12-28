@@ -33,7 +33,7 @@
         { "id": "vent", "tekst": "Hun får vente til fem", "konsekvens": "Hun sier ikke mer, og det er verre.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Farmor har ete klokka fire i seksti år, og ho seier det høgt kvar gong klokka blir fem. Bordet er ikkje dekt enno.",
+    "fortelling": "Farmor har spist klokka fire i seksti år, og hun sier det høyt hver gang klokka blir fem. Bordet er ikke dekket ennå.",
     "provenans": "Farmor holdt på rutinen sin, og kvelden måtte flyttes.",
     "neste": []
   },
@@ -52,7 +52,7 @@
         { "id": "spor", "tekst": "Vi spør hvorfor vi ikke fikk vite det", "konsekvens": "Det blir en samtale i gangen.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det står ein ekstra jakke i gangen, og den yngste har ikkje sagt noko. Vennen står i døra med skoa i handa.",
+    "fortelling": "Det står en ekstra jakke i gangen, og den yngste har ikke sagt noe. Vennen står i døra med skoene i hånda.",
     "provenans": "Vrien er en åpning i historien: jakka hang der før middagen ble planlagt.",
     "neste": []
   },
@@ -71,7 +71,7 @@
         { "id": "veit_ikkje", "tekst": "Vi sier at vi ikke vet ennå", "konsekvens": "Det er sant, og det høres ikke sånn ut.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Farmor peikar på plassen som har stått tom, og spør kven som skal sitje der i påska. Ingen svarer med ein gong.",
+    "fortelling": "Farmor peker på plassen som har stått tom, og spør hvem som skal sitte der i påsken. Ingen svarer med en gang.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": ["vri-familie-010"]
   },
@@ -90,13 +90,13 @@
         { "id": "mor", "tekst": "Mor får ta den", "konsekvens": "Hun går ut i gangen med telefonen.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Tante ringer kvar påske, og i år ringer ho tysdag. Ho spør ikkje rett ut, men ho spør mykje.",
+    "fortelling": "Tante ringer hver påske, og i år ringer hun tirsdag. Hun spør ikke rett ut, men hun spør mye.",
     "provenans": "Telefonen kom i dag, og spørsmålene kom med den.",
     "neste": []
   },
   {
     "id": "vri-familie-006",
-    "tittel": "Farmor fyller år i påska",
+    "tittel": "Farmor fyller år i påsken",
     "tema": "familie",
     "alvor": 1,
     "dager": [5, 6, 7],
@@ -109,7 +109,7 @@
         { "id": "ho", "tekst": "Farmor får bestemme selv", "konsekvens": "Hun sier at hun ikke vil ha noe, og ingen tror på det.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Farmor fyller år på laurdag, midt i påska. Ho har ikkje sagt noko, men ho har lagt fram eit kakefat.",
+    "fortelling": "Farmor fyller år på lørdag, midt i påsken. Hun har ikke sagt noe, men hun har lagt fram et kakefat.",
     "provenans": "Vrien er en åpning i historien: kakefatet sto framme om morgenen.",
     "neste": []
   },
@@ -128,7 +128,7 @@
         { "id": "seinare", "tekst": "Vi ser den senere", "konsekvens": "Den blir liggende, og alle vet det.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det ligg ein gammal film på telefonen frå ein bursdag for nokre år sidan. Nokon har alt trykt play.",
+    "fortelling": "Det ligger en gammel film på telefonen fra en bursdag for noen år siden. Noen har allerede trykket play.",
     "provenans": "Filmen dukket opp i dag, og kvelden fikk en annen retning.",
     "neste": []
   },
@@ -151,7 +151,7 @@
         { "tjeneste": "vaer", "effekt": "det er glatt ute, og farmor går ikke alene" }
       ]
     },
-    "fortelling": "Det er glatt ute, og farmor bur i andre etasje utan heis. Nokon må hente henne, og alle har noko anna i hendene.",
+    "fortelling": "Det er glatt ute, og farmor bor i andre etasje uten heis. Noen må hente henne, og alle har noe annet i hendene.",
     "provenans": "Vrien kom fordi det er glatt ute, og farmor ikke kan gå alene.",
     "neste": []
   },
@@ -170,7 +170,7 @@
         { "id": "spor", "tekst": "Vi spør om noen vil ha noe først", "konsekvens": "Det blir en gjennomgang av plagg ingen hadde tenkt på.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det står ein pose med klede etter far i gangen. Han har stått der sidan januar, og ingen har flytta han.",
+    "fortelling": "Det står en pose med klær etter far i gangen. Den har stått der siden januar, og ingen har flyttet den.",
     "provenans": "Posen ble funnet i gangen, og kvelden måtte forholde seg til den.",
     "neste": ["vri-familie-015"]
   },
@@ -189,7 +189,7 @@
         { "id": "mor", "tekst": "Vi sier at de må spørre mor", "konsekvens": "De går, og mor står alene igjen med spørsmålet.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Dei to yngste har stått i gangen og kviskra. No kjem dei inn og spør kven han som skal sove på gjesterommet eigentleg er.",
+    "fortelling": "De to yngste har stått i gangen og hvisket. Nå kommer de inn og spør hvem han som skal sove på gjesterommet egentlig er.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": ["vri-familie-017"]
   },
@@ -208,7 +208,7 @@
         { "id": "dei", "tekst": "De får velge selv", "konsekvens": "De velger hverandre, og ingen sier noe om det.", "retning": "husets" }
       ]
     },
-    "fortelling": "Farmor og han har funne tonen, og dei snakkar sitt eige mål ved enden av bordet. Resten høyrer berre lyden.",
+    "fortelling": "Farmor og han har funnet tonen, og de snakker sitt eget mål ved enden av bordet. Resten hører bare lyden.",
     "provenans": "De fant hverandre ved bordet, og kvelden ble annerledes.",
     "neste": []
   },
@@ -227,7 +227,7 @@
         { "id": "alle", "tekst": "Alle blir sittende i stua", "konsekvens": "Det blir ikke en samtale, men det er noen der.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Mor skal ringje nokon, og ho vil ikkje gjere det åleine. Ho seier det ikkje rett ut, men ho blir ståande i døra.",
+    "fortelling": "Mor skal ringe noen, og hun vil ikke gjøre det alene. Hun sier det ikke rett ut, men hun blir stående i døra.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -249,7 +249,7 @@
         { "tjeneste": "vaer", "effekt": "det er meldt regn og vind, og veien til kirken er åpen" }
       ]
     },
-    "fortelling": "Farmor vil i kyrkja på første påskedag. Det er meldt regn og vind, og ho har funne fram kåpa.",
+    "fortelling": "Farmor vil i kirken på første påskedag. Det er meldt regn og vind, og hun har funnet fram kåpa.",
     "provenans": "Vrien kom fordi været gjør kirkegangen til et spørsmål.",
     "neste": []
   },
@@ -268,7 +268,7 @@
         { "id": "etter", "tekst": "De får bytte etter påske", "konsekvens": "Det blir en avtale ingen husker.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det har vore krangel om rommet sidan sundag. No vil dei bytte, og dei vil at nokon skal bestemme det.",
+    "fortelling": "Det har vært krangel om rommet siden søndag. Nå vil de bytte, og de vil at noen skal bestemme det.",
     "provenans": "Krangelen kom opp igjen, og kvelden måtte ta stilling til den.",
     "neste": []
   },
@@ -287,7 +287,7 @@
         { "id": "aleine", "tekst": "Vi ser på det alene først", "konsekvens": "Det tar tid, og farmor venter.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Farmor vil sjå albumet etter far. Det står øvst i hylla, og ingen har opna det sidan januar.",
+    "fortelling": "Farmor vil se albumet etter far. Det står øverst i hylla, og ingen har åpnet det siden januar.",
     "provenans": "Vrien er en åpning i historien: albumet har stått i hylla hele vinteren.",
     "neste": []
   },
@@ -306,7 +306,7 @@
         { "id": "mor", "tekst": "Mor svarer", "konsekvens": "Hun går ut i gangen, som hun pleier.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Han ringer kvar kveld frå der han er no. Telefonen ligg på benken og lyser, og alle ser kven det er.",
+    "fortelling": "Han ringer hver kveld fra der han er nå. Telefonen ligger på benken og lyser, og alle ser hvem det er.",
     "provenans": "Telefonen ringte igjen, og kvelden måtte svare eller la være.",
     "neste": []
   },
@@ -325,7 +325,7 @@
         { "id": "ingen", "tekst": "Ingen svarer", "konsekvens": "Spørsmålet blir liggende ved bordet.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Dei yngste spør kva som eigentleg skjedde i januar. Det er første gong nokon seier det høgt ved bordet.",
+    "fortelling": "De yngste spør hva som egentlig skjedde i januar. Det er første gang noen sier det høyt ved bordet.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -344,7 +344,7 @@
         { "id": "etter", "tekst": "Vi leter etter middag", "konsekvens": "Farmor sitter uten briller gjennom hele måltidet.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Brillene til farmor er borte igjen. Ho sit i stolen og ventar, og ho vil ikkje at nokon skal leite for mykje.",
+    "fortelling": "Brillene til farmor er borte igjen. Hun sitter i stolen og venter, og hun vil ikke at noen skal lete for mye.",
     "provenans": "Brillene var borte da middagen skulle begynne.",
     "neste": []
   },
@@ -363,7 +363,7 @@
         { "id": "ut", "tekst": "Vi går ut", "konsekvens": "Det blir stille i stua, og de hører det.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Mor og han står på kjøkkenet og snakkar lågt. Døra er open, men ingen av dei to ser inn i stua.",
+    "fortelling": "Mor og han står på kjøkkenet og snakker lavt. Døra er åpen, men ingen av de to ser inn i stua.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -382,7 +382,7 @@
         { "id": "ho", "tekst": "Farmor bestemmer", "konsekvens": "Hun gir det bort, og det er hennes rett.", "retning": "husets" }
       ]
     },
-    "fortelling": "Farmor har teke fram noko som var fars, og ho vil gi det til han. Ho spør ikkje dei andre først.",
+    "fortelling": "Farmor har tatt fram noe som var fars, og hun vil gi det til ham. Hun spør ikke de andre først.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
     "neste": ["vri-familie-019"]
   },
@@ -401,7 +401,7 @@
         { "id": "mor", "tekst": "Mor ringer først", "konsekvens": "Hun snakker kort, og så gir hun telefonen videre.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Dei yngste vil ringje han, men dei vil ikkje spørje om lov. Dei sit med telefonen mellom seg og ser på skjermen.",
+    "fortelling": "De yngste vil ringe ham, men de vil ikke spørre om lov. De sitter med telefonen mellom seg og ser på skjermen.",
     "provenans": "Telefonen lå på bordet, og de to yngste hadde et spørsmål.",
     "neste": []
   }

@@ -14,7 +14,7 @@
         { "id": "bank", "tekst": "Vi banker på", "konsekvens": "Det blir en prat i døra, og musikken blir lavere.", "retning": "husets" }
       ]
     },
-    "fortelling": "Naboen har musikk på, og bassen går gjennom veggen. Det er ikkje seint enno, men det er høgt nok til at alle høyrer kven som spelar.",
+    "fortelling": "Naboen har musikk på, og bassen går gjennom veggen. Det er ikke sent ennå, men det er høyt nok til at alle hører hvem som spiller.",
     "provenans": "Musikken kom gjennom veggen, og kvelden fikk et spørsmål.",
     "neste": ["vri-nabolag-017"]
   },
@@ -33,7 +33,7 @@
         { "id": "hjelp", "tekst": "Vi hjelper ham å bære", "konsekvens": "Det blir en tur og en prat.", "retning": "husets" }
       ]
     },
-    "fortelling": "Naboen vil låne hagebordet til helga, og han spør roleg. Bordet står ute og har stått der sidan i fjor.",
+    "fortelling": "Naboen vil låne hagebordet til helga, og han spør rolig. Bordet står ute og har stått der siden i fjor.",
     "provenans": "Naboen spurte om hagebordet, og kvelden måtte svare.",
     "neste": []
   },
@@ -52,7 +52,7 @@
         { "id": "hjelp", "tekst": "Vi måker hans også", "konsekvens": "Det blir gjort, og han ser det.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Naboen har måka sin del av oppkjøyrselen, og det er ein kant mellom hans og vår. Kanten blir meir synleg for kvar time.",
+    "fortelling": "Naboen har måkt sin del av oppkjørselen, og det er en kant mellom hans og vår. Kanten blir mer synlig for hver time.",
     "provenans": "Vrien er en åpning i historien: naboen måkte først.",
     "neste": ["vri-nabolag-016"]
   },
@@ -71,7 +71,7 @@
         { "id": "gjerde", "tekst": "Vi setter opp et gjerde", "konsekvens": "Det koster penger, og det holder.", "retning": "husets" }
       ]
     },
-    "fortelling": "Naboens hund har vore i hagen igjen, og det står spor etter han i bedet. Han står i sin eigen hage og ser uskuldig ut.",
+    "fortelling": "Naboens hund har vært i hagen igjen, og det står spor etter den i bedet. Den står i sin egen hage og ser uskyldig ut.",
     "provenans": "Hunden hadde vært i hagen, og kvelden fikk en sak.",
     "neste": []
   },
@@ -90,7 +90,7 @@
         { "id": "ring", "tekst": "Vi ringer naboen", "konsekvens": "Han sier at vi kan ta den inn.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det står ein pakke til naboen på trappa, og det er meldt regn. Han er ikkje heime, og pakken har stått der sidan i formiddag.",
+    "fortelling": "Det står en pakke til naboen på trappa, og det er meldt regn. Han er ikke hjemme, og pakken har stått der siden i formiddag.",
     "provenans": "Pakken kom mens naboen var borte.",
     "neste": []
   },
@@ -109,7 +109,7 @@
         { "id": "hils", "tekst": "Vi hilser over gjerdet", "konsekvens": "Det blir et nikk og ikke mer.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det flyttar inn nye folk i huset ved sida av, og det står flyttekasser på trappa. Ingen har helsa på dei enno.",
+    "fortelling": "Det flytter inn nye folk i huset ved siden av, og det står flyttekasser på trappa. Ingen har hilst på dem ennå.",
     "provenans": "Vrien er en åpning i historien: de nye naboene kom i dag.",
     "neste": []
   },
@@ -129,7 +129,7 @@
         { "id": "staa", "tekst": "Det får stå", "konsekvens": "Det blir stående, og alle vet det.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Gjerdet mellom husa står eit stykke inn på naboens tomt, og det har stått sånn i mange år. Naboen har målt, og han har funne det ut.",
+    "fortelling": "Gjerdet mellom husene står et stykke inn på naboens tomt, og det har stått sånn i mange år. Naboen har målt, og han har funnet det ut.",
     "provenans": "Naboen målte tomta, og gjerdet står feil.",
     "neste": []
   },
@@ -148,7 +148,7 @@
         { "id": "del", "tekst": "Vi deler dunken", "konsekvens": "Det blir en avtale, og en ny dunk.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Naboen har fylt vår søppeldunk, og lokket står ikkje att. Det er ikkje mykje, men det er vår dunk.",
+    "fortelling": "Naboen har fylt vår søppeldunk, og lokket står ikke att. Det er ikke mye, men det er vår dunk.",
     "provenans": "Dunken var full av naboens søppel.",
     "neste": []
   },
@@ -167,7 +167,7 @@
         { "id": "post", "tekst": "Han får bare ta posten", "konsekvens": "Det blir en halv avtale.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Naboen vil ha nøkkel til huset, fordi han vatnar blomstrane når vi er borte. Han spør roleg, og han har gjort det før.",
+    "fortelling": "Naboen vil ha nøkkel til huset, fordi han vanner blomstene når vi er borte. Han spør rolig, og han har gjort det før.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -186,7 +186,7 @@
         { "id": "nabo", "tekst": "Vi spør om naboen har meldt det", "konsekvens": "Det viser seg at ingen har gjort det.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Gatelyset utanfor er øydelagt, og det er mørkt i heile bakken. Ingen har meldt det, og alle går litt forsiktig.",
+    "fortelling": "Gatelyset utenfor er ødelagt, og det er mørkt i hele bakken. Ingen har meldt det, og alle går litt forsiktig.",
     "provenans": "Vrien er en åpning i historien: lyset gikk i går.",
     "neste": []
   },
@@ -205,7 +205,7 @@
         { "id": "gaa", "tekst": "Vi går", "konsekvens": "Det blir en tur til fots, og bilen blir stående.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Naboens bil står i innkjøyrselen, og han står slik at vi ikkje kjem ut. Det er ikkje første gong, og han veit det kanskje ikkje.",
+    "fortelling": "Naboens bil står i innkjørselen, og han står slik at vi ikke kommer ut. Det er ikke første gang, og han vet det kanskje ikke.",
     "provenans": "Bilen sto i veien da vi skulle ut.",
     "neste": []
   },
@@ -224,7 +224,7 @@
         { "id": "hjelp", "tekst": "Vi hjelper til med bordene", "konsekvens": "Det blir bæring og en kaffe.", "retning": "husets" }
       ]
     },
-    "fortelling": "Det er planlagt gatefest i påska, og lappen heng i oppgangen. Nokon må vere med å ordne, og ingen har meldt seg.",
+    "fortelling": "Det er planlagt gatefest i påsken, og lappen henger i oppgangen. Noen må være med å ordne, og ingen har meldt seg.",
     "provenans": "Vrien er en åpning i historien: lappen kom opp i dag.",
     "neste": []
   },
@@ -243,7 +243,7 @@
         { "id": "ring", "tekst": "Vi ringer foreldrene", "konsekvens": "Det blir en kort samtale og en henting.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Naboens barn står i døra og vil inn, og foreldra er ikkje heime. Det er ikkje eit problem, men det er eit ansvar.",
+    "fortelling": "Naboens barn står i døra og vil inn, og foreldrene er ikke hjemme. Det er ikke et problem, men det er et ansvar.",
     "provenans": "Naboens barn sto i døra.",
     "neste": []
   },
@@ -265,7 +265,7 @@
         { "tjeneste": "prisindeks", "effekt": "strømprisen har gått opp" }
       ]
     },
-    "fortelling": "Naboen vil dele straumavtale, fordi prisen har gått opp og han meiner det blir billegare for begge. Han har rekna på det.",
+    "fortelling": "Naboen vil dele strømavtale, fordi prisen har gått opp og han mener det blir billigere for begge. Han har regnet på det.",
     "provenans": "Vrien kom fordi strømprisen har gått opp.",
     "neste": []
   },
@@ -284,7 +284,7 @@
         { "id": "ordnar", "tekst": "Vi sier at det sikkert ordner seg", "konsekvens": "Han nikker, og går.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Naboen har fått eit brev frå kommunen og er opprørt. Han står på trappa og held brevet i handa, og han vil snakke.",
+    "fortelling": "Naboen har fått et brev fra kommunen og er opprørt. Han står på trappa og holder brevet i hånda, og han vil snakke.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": []
   },
@@ -306,7 +306,7 @@
         { "tjeneste": "vaer", "effekt": "snøen fra taket blåste ned i innkjørselen" }
       ]
     },
-    "fortelling": "Snøen frå naboens tak har blåst ned i vår innkjøyrsel, og det er ein halv meter. Det er ikkje hans feil, men det er vår innkjøyrsel.",
+    "fortelling": "Snøen fra naboens tak har blåst ned i vår innkjørsel, og det er en halv meter. Det er ikke hans feil, men det er vår innkjørsel.",
     "provenans": "Vrien kom fordi snøen fra taket blåste ned i innkjørselen.",
     "neste": []
   },
@@ -325,7 +325,7 @@
         { "id": "over", "tekst": "Vi går over", "konsekvens": "Det blir en prat, og kanskje et glass.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Naboen har fest, og det er blitt seint. Musikken er ikkje høg, men det er mange stemmer, og dei er ute i hagen.",
+    "fortelling": "Naboen har fest, og det er blitt sent. Musikken er ikke høy, men det er mange stemmer, og de er ute i hagen.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -344,7 +344,7 @@
         { "id": "snakk", "tekst": "Vi snakker om hvordan det skal se ut", "konsekvens": "Det blir en samtale om mer enn gjerde.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Naboen vil dele hagen i to med eit gjerde, fordi han vil ha ein plass til barna. Han har alt målt opp.",
+    "fortelling": "Naboen vil dele hagen i to med et gjerde, fordi han vil ha en plass til barna. Han har allerede målt opp.",
     "provenans": "Vrien er en åpning i historien: naboen hadde målt hagen.",
     "neste": []
   },
@@ -363,7 +363,7 @@
         { "id": "hand", "tekst": "Vi gir den i hånda", "konsekvens": "Det blir en kort samtale i døra.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Naboen har fått post i vår postkasse, og det er eit brev frå sjukehuset. Det er ikkje vårt, og det er ikkje meint for oss.",
+    "fortelling": "Naboen har fått post i vår postkasse, og det er et brev fra sykehuset. Det er ikke vårt, og det er ikke ment for oss.",
     "provenans": "Posten havnet i feil kasse.",
     "neste": []
   },
@@ -382,7 +382,7 @@
         { "id": "annet", "tekst": "Vi spør om noe annet i stedet", "konsekvens": "Det blir en annen oppgave, og en annen prat.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Naboen vil hjelpe til med noko, og han spør kva han kan gjere. Han står i døra med hendene i lomma og ventar på eit svar.",
+    "fortelling": "Naboen vil hjelpe til med noe, og han spør hva han kan gjøre. Han står i døra med hendene i lomma og venter på et svar.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
     "neste": []
   }
