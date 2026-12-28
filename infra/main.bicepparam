@@ -27,3 +27,10 @@ param foundryDeployment = 'dep-decision-1'
 // 'azure' er satt 28.12.2026 og er det som gjelder i produksjon. Står det 'mock' her, ruller neste
 // utrulling appen tilbake til mock uten at noen ser det i what-if annet enn som en endring i app-innstillingene.
 param kiLeverandor = 'azure'
+
+// E-post: den delte ACS-tjenesten i samme ressursgruppe, ingen egen ressurs.
+param epostTjeneste = 'middagskos-prod-kommunikasjon'
+param epostAvsender = 'middager@epost.middagskos.no'
+// 17:00, ikke 18:30: stemmene telles 18:30, så påminnelsen må komme før.
+param epostPaminnelse = '17:00'
+param nettsted = 'https://middagskos.no'

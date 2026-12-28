@@ -25,6 +25,28 @@ from spill.lager import lag_lager
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 
 
+def _side(tittel: str, svar: dict) -> func.HttpResponse:
+    """En liten side til den som trykker på en lenke i en e-post."""
+    if svar.get("ok") and tittel == "Bekreftet":
+        tekst = "Adressen er bekreftet. Du får en påminnelse hver kveld i påskeuka."
+    elif svar.get("ok"):
+        tekst = "Adressen er meldt av. Du hører ikke mer fra oss."
+    else:
+        tekst = svar.get("grunn") or "Lenken virket ikke."
+    html = (
+        '<!doctype html><html lang="nb"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{tittel} · middagskos</title></head>"
+        '<body style="font-family:system-ui,sans-serif;max-width:34rem;margin:12vh auto;'
+        'padding:0 1.2rem;line-height:1.6;color:#202936;background:#fbf9f4">'
+        f'<h1 style="font-size:1.4rem">{tittel}</h1><p>{tekst}</p>'
+        '<p><a href="/">Til middagskos</a></p></body></html>'
+    )
+    return func.HttpResponse(html, status_code=200 if svar.get("ok") else 400,
+                             headers={"Content-Type": "text/html; charset=utf-8",
+                                      "Cache-Control": "no-store"})
+
+
 def _svar(data, status: int = 200, maks_alder: int = 0) -> func.HttpResponse:
     kropp = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     hoder = {
@@ -59,7 +81,9 @@ def dag(req: func.HttpRequest) -> func.HttpResponse:
     except ValueError:
         return _svar({"feil": "Datoen må være på formen 2027-03-21."}, 400)
     try:
-        return _svar(tjeneste.lag_dagen(dato), 200, maks_alder=60)
+        dagen = tjeneste.lag_dagen(dato)
+        dagen["paminnelse"] = konfig_modul.fra_miljo().epost_paminnelse
+        return _svar(dagen, 200, maks_alder=60)
     except Exception:
         logging.exception("Klarte ikke å bygge dagen")
         return _svar({"feil": "Bordet kunne ikke dekkes akkurat nå. Prøv igjen om litt."}, 500)
@@ -142,6 +166,48 @@ def bakrom(req: func.HttpRequest) -> func.HttpResponse:
 
     kode, kropp = admin_modul.svar(lager, konf, dato, nokkel)
     return _svar(kropp, kode)
+
+
+@app.route(route="paamelding", methods=["POST"])
+def paamelding(req: func.HttpRequest) -> func.HttpResponse:
+    """Melder på e-post med samtykke. Sender én bekreftelse, ingenting annet."""
+    konf = konfig_modul.fra_miljo()
+    if not konf.kan_sende_epost:
+        return _svar({"feil": "Påmelding er ikke åpen."}, 404)
+    try:
+        kropp = req.get_json()
+    except ValueError:
+        kropp = None
+    if not isinstance(kropp, dict):
+        return _svar({"feil": "Ugyldig JSON."}, 400)
+    ip = (req.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    svar = epost_modul.meld_pa(lag_lager(konf), konf, kropp.get("epost", ""),
+                               kropp.get("samtykke") is True, ip)
+    return _svar(svar, 200 if svar.get("ok") else 400)
+
+
+@app.route(route="bekreft", methods=["GET"])
+def bekreft(req: func.HttpRequest) -> func.HttpResponse:
+    konf = konfig_modul.fra_miljo()
+    svar = epost_modul.bekreft(lag_lager(konf), konf, req.params.get("t") or "")
+    return _side("Bekreftet" if svar.get("ok") else "Lenken virket ikke", svar)
+
+
+@app.route(route="avmeld", methods=["GET"])
+def avmeld(req: func.HttpRequest) -> func.HttpResponse:
+    konf = konfig_modul.fra_miljo()
+    svar = epost_modul.avmeld(lag_lager(konf), konf, req.params.get("t") or "")
+    return _side("Meldt av" if svar.get("ok") else "Lenken virket ikke", svar)
+
+
+@app.timer_trigger(schedule="0 0,15,30,45 10-20 * * *", arg_name="timer", run_on_startup=False)
+def send_paminnelse(timer: func.TimerRequest) -> None:
+    """Sender kveldens påminnelse når klokka er den som står i SPILL_EPOST_PAMINNELSE."""
+    konf = konfig_modul.fra_miljo()
+    naa = konfig_modul.naa()
+    if naa.strftime("%H:%M") != konf.epost_paminnelse:
+        return
+    epost_modul.paminnelse(lag_lager(konf), konf, naa.date(), naa)
 
 
 @app.timer_trigger(schedule="0 0,30 13-16 * * *", arg_name="timer", run_on_startup=False)

@@ -64,6 +64,22 @@
     <p>Middagen skrives klokka 19:00 fra det som vant. Varselet om kvelden åpner senere, og du
       trenger ingen konto for å lese den.</p>
   </section>
+  <section class="pamelding" id="pamelding" aria-labelledby="pamelding-tittel">
+    <h2 id="pamelding-tittel">Få en påminnelse hver kveld</h2>
+    <p>Ni kvelder, ett brev hver kveld klokka <span id="pamelding-tid">17:00</span>, med kveldens tre valg og en lenke. Du kan melde
+      deg av med én lenke, og vi sender ingenting etter påske.</p>
+    <form id="pamelding-skjema" novalidate>
+      <label>E-postadresse
+        <input id="pamelding-epost" type="email" name="epost" autocomplete="email" required>
+      </label>
+      <label class="samtykke">
+        <input id="pamelding-samtykke" type="checkbox" name="samtykke" required>
+        <span>Jeg vil ha påminnelsen, og jeg kan melde meg av når som helst.</span>
+      </label>
+      <button type="submit">Meld meg på</button>
+    </form>
+    <p class="status" id="pamelding-status" role="status" aria-live="polite"></p>
+  </section>
 </main>
 
 <footer>

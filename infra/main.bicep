@@ -38,6 +38,18 @@ param maksInstanser int = 10
 @description('Kontaktadresse som sendes i User-Agent mot MET, Entur og SSB.')
 param kontakt string = ''
 
+@description('Den delte ACS-tjenesten i samme ressursgruppe. Spillet oppretter ingen egen e-postressurs.')
+param epostTjeneste string = 'middagskos-prod-kommunikasjon'
+
+@description('Verifisert avsenderadresse på den delte tjenesten.')
+param epostAvsender string = 'middager@epost.middagskos.no'
+
+@description('Når påminnelsen går ut. 17:00 fordi stemmene telles 18:30, så folk har tid til å stemme.')
+param epostPaminnelse string = '17:00'
+
+@description('Adressen spilleren bruker i lenker i e-posten.')
+param nettsted string = 'https://middagskos.no'
+
 @description('Eget domene for nettsiden, f.eks. «middagskos.no». Begge domenene under lages når den er satt.')
 param egetDomene string = ''
 
@@ -78,6 +90,8 @@ var rolle = {
   blobDataOwner: 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
   tableDataContributor: '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3'
   cognitiveServicesUser: 'a97b65f3-24c7-4388-baec-2e87135dc908'
+  // Innebygd «Communication and Email Service Owner», avgrenset til den delte ACS-tjenesten.
+  epostEier: '09976791-48a7-449e-bb21-39d1a415f350'
 }
 
 // ---------------------------------------------------------------- identitet
@@ -187,6 +201,21 @@ resource rolleModell 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (
   }
 }
 
+// Den delte e-posttjenesten. Spillet oppretter ingenting, det får bare lov til å sende.
+resource kommunikasjon 'Microsoft.Communication/communicationServices@2023-03-31' existing = if (!empty(epostTjeneste)) {
+  name: epostTjeneste
+}
+
+resource rolleEpost 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!empty(epostTjeneste)) {
+  scope: kommunikasjon
+  name: guid(kommunikasjon.id, identitet.id, rolle.epostEier)
+  properties: {
+    principalId: identitet.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', rolle.epostEier)
+  }
+}
+
 // ---------------------------------------------------------------- Static Web App
 
 // Abonnementet har flere Static Web Apper paa Free-planen enn taket paa 10 per abonnement, saa en ny
@@ -241,6 +270,10 @@ var appInnstillinger = [
   { name: 'SPILL_STEMMER_AAPNER', value: '16:00' }
   { name: 'SPILL_STEMMER_TELLES', value: '18:30' }
   { name: 'SPILL_MAKS_MODELLKALL', value: '400' }
+  { name: 'SPILL_EPOST_ENDPOINT', value: empty(epostTjeneste) ? '' : 'https://${kommunikasjon!.properties.hostName}' }
+  { name: 'SPILL_EPOST_AVSENDER', value: epostAvsender }
+  { name: 'SPILL_EPOST_PAMINNELSE', value: epostPaminnelse }
+  { name: 'SPILL_NETTSTED', value: nettsted }
 ]
 
 resource funksjon 'Microsoft.Web/sites@2024-04-01' = {

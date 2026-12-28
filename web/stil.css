@@ -308,3 +308,35 @@ footer p { margin: 0 0 0.5rem; }
   border-radius: var(--radius);
   border: 1px solid var(--strek);
 }
+
+.pamelding {
+  border-top: 1px solid var(--strek);
+  margin: 2rem 0 0;
+  padding: 1.4rem 0 0;
+}
+
+.pamelding h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+.pamelding p { margin: 0 0 1rem; color: var(--dempa); font-size: 0.95rem; }
+.pamelding form { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+.pamelding label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; }
+.pamelding input[type="email"] {
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--strek);
+  border-radius: var(--radius);
+  font: inherit;
+  min-width: min(24rem, 100%);
+}
+.pamelding .samtykke { flex-direction: row; align-items: flex-start; gap: 0.55rem; font-weight: 400; }
+.pamelding .samtykke input { margin-top: 0.25rem; }
+.pamelding button {
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--aksent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
