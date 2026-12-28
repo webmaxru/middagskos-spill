@@ -8,7 +8,8 @@ Bruker minnelager og mock-modellen, så ingenting koster noe og ingenting lagres
 from __future__ import annotations
 
 import json
-from datetime import date
+import os
+from datetime import date, datetime, time as dtime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -19,6 +20,16 @@ from .lager import MinneLager
 WEB = Path(__file__).resolve().parent.parent.parent / "web"
 KONF = konfig_modul.fra_miljo()
 LAGER = MinneLager()
+def naa():
+    """Klokka serveren bruker. SPILL_KLOKKE=17:00 lar deg se og stemme utenfor vinduet
+    naar du jobber lokalt. Den finnes bare her, aldri i funksjonsappen i Azure."""
+    tekst = os.environ.get("SPILL_KLOKKE")
+    if tekst:
+        timer, minutter = (int(del_) for del_ in tekst.split(":"))
+        return datetime.combine(date.today(), dtime(timer, minutter), tzinfo=konfig_modul.TIDSSONE)
+    return konfig_modul.naa()
+
+
 TYPER = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png"}
 
@@ -41,10 +52,10 @@ class Handler(BaseHTTPRequestHandler):
         if del_.path == "/api/helse":
             return self._json({"status": "ok", "versjon": "lokal", "motor": {"leverandor": "mock"}})
         if del_.path == "/api/dag":
-            dato = (parse_qs(del_.query).get("dato") or [konfig_modul.naa().date().isoformat()])[0]
-            return self._json(tjeneste.lag_dagen(date.fromisoformat(dato), KONF, lager=LAGER))
+            dato = (parse_qs(del_.query).get("dato") or [naa().date().isoformat()])[0]
+            return self._json(tjeneste.lag_dagen(date.fromisoformat(dato), KONF, lager=LAGER, naa=naa()))
         if del_.path == "/api/telling":
-            return self._json({"status": "skjult" if not stemmer.er_talt(KONF, konfig_modul.naa().date()) else "talt"})
+            return self._json({"status": "skjult" if not stemmer.er_talt(KONF, naa().date(), naa()) else "talt"})
         sti = WEB / (del_.path.lstrip("/") or "index.html")
         if not sti.is_file():
             sti = WEB / "index.html"
@@ -55,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
         kropp = json.loads(self.rfile.read(lengde) or b"{}")
         if urlparse(self.path).path != "/api/stemme":
             return self._json({"feil": "Ukjent sti"}, 404)
-        dato = date.fromisoformat(kropp.get("dato") or konfig_modul.naa().date().isoformat())
+        dato = date.fromisoformat(kropp.get("dato") or naa().date().isoformat())
         dag = tjeneste.dager_modul.dagens(dato)
         beslutning = next((b for b in dag.innhold.get("beslutninger") or []
                            if b["id"] == kropp.get("beslutning")), None)
@@ -66,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             kvittering = stemmer.stem(LAGER, KONF, dato, beslutning["id"], kropp.get("alternativ", ""),
                                       kropp.get("klient", ""), kropp.get("nonce", ""),
-                                      [a["id"] for a in godkjente])
+                                      [a["id"] for a in godkjente], naa=naa())
         except stemmer.StemmeFeil as feil:
             return self._json({"feil": str(feil)}, feil.status)
         return self._json(kvittering, 201)

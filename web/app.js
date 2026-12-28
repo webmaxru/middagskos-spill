@@ -72,12 +72,9 @@
     return li;
   }
 
-  function provenansPanel(record) {
-    var panel = document.createElement("div");
-    panel.className = "provenans";
-    panel.hidden = true;
-    panel.id = "prov-" + record.decision_id + "-" + record.option_id;
-
+  function provenansInnhold(record, medKreditering) {
+    var boks = document.createElement("div");
+    boks.className = "provenans";
     var liste = document.createElement("ol");
     record.causes.forEach(function (aarsak) {
       if (aarsak.kind === "data") {
@@ -95,22 +92,30 @@
         liste.appendChild(linje("Folk", "folk", folk, ""));
       } else if (aarsak.kind === "house") {
         liste.appendChild(linje("Husvekt", "hus", "vekt " + tall(aarsak.weight), "· versjon " + aarsak.version));
+      } else if (aarsak.kind === "rule") {
+        liste.appendChild(linje("Regel", "hus", aarsak.rule + ": " + aarsak.text, ""));
       }
     });
-    panel.appendChild(liste);
-
+    boks.appendChild(liste);
     if (record.note) {
       var merknad = document.createElement("p");
       merknad.className = "merknad";
       merknad.textContent = record.note;
-      panel.appendChild(merknad);
+      boks.appendChild(merknad);
     }
-    if (record.credits && record.credits.length) {
+    if (medKreditering && record.credits && record.credits.length) {
       var kred = document.createElement("p");
       kred.className = "kreditering";
       kred.textContent = record.credits.join(" · ");
-      panel.appendChild(kred);
+      boks.appendChild(kred);
     }
+    return boks;
+  }
+
+  function provenansPanel(record) {
+    var panel = provenansInnhold(record, true);
+    panel.hidden = true;
+    panel.id = "prov-" + record.decision_id + "-" + record.option_id;
     return panel;
   }
 
@@ -253,7 +258,11 @@
       var ul = document.createElement("ul");
       beslutning.avvist.forEach(function (a) {
         var li = document.createElement("li");
-        li.textContent = a.tekst + ": " + a.grunn;
+        var tekst = document.createElement("p");
+        tekst.className = "avvistgrunn";
+        tekst.textContent = a.tekst + ": " + a.grunn;
+        li.appendChild(tekst);
+        if (a.provenans) li.appendChild(provenansInnhold(a.provenans, true));
         ul.appendChild(li);
       });
       detalj.appendChild(ul);
