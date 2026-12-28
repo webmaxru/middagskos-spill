@@ -1,0 +1,416 @@
+[
+  {
+    "id": "vri-transport-001",
+    "tittel": "Ferja går tidligere",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [4, 5, 9],
+    "utloser": { "type": "data", "tjeneste": "ferje" },
+    "virkning": {
+      "sporsmal": "Ferja går tidligere. Rekker vi den?",
+      "alternativer": [
+        { "id": "kjor", "tekst": "Vi kjører med en gang", "konsekvens": "Det blir en stresset avreise, men vi rekker den.", "retning": "husets" },
+        { "id": "neste", "tekst": "Vi tar neste avgang", "konsekvens": "Det blir en time å vente, og middagen blir sen.", "retning": "lat_som" },
+        { "id": "ring", "tekst": "Vi ringer og spør", "konsekvens": "Det viser seg at det bare gjelder i dag.", "retning": "snakk_om_det" }
+      ],
+      "datakobling": [
+        { "tjeneste": "ferje", "effekt": "ferja går tidligere enn rutetabellen" }
+      ]
+    },
+    "fortelling": "Ferja går tidlegare enn rutetabellen seier, og det står på oppslaget i hamna. Det er ikkje mange minutt, men det er nok.",
+    "provenans": "Vrien kom fordi ferja går tidligere enn rutetabellen.",
+    "neste": ["vri-transport-008"]
+  },
+  {
+    "id": "vri-transport-002",
+    "tittel": "Bilen vil ikke starte",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -800,
+      "sporsmal": "Bilen starter ikke. Hva gjør vi?",
+      "alternativer": [
+        { "id": "berging", "tekst": "Vi ringer berging", "konsekvens": "Det blir en regning og en ventetid.", "retning": "husets" },
+        { "id": "lane", "tekst": "Vi låner bil av naboen", "konsekvens": "Det blir en tjeneste og en nøkkel.", "retning": "inviter" },
+        { "id": "buss", "tekst": "Vi tar bussen", "konsekvens": "Det tar en time, og det går.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Bilen vil ikkje starte, og det er ikkje batteriet. Det er stille under panseret, og nøkkelen har vore vridd fleire gonger.",
+    "provenans": "Bilen stoppet, og kvelden måtte finne en vei ut.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-003",
+    "tittel": "Bussen er innstilt",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "budsjett_endring_kr": -200,
+      "sporsmal": "Bussen er innstilt. Hvordan kommer vi til butikken?",
+      "alternativer": [
+        { "id": "gaa", "tekst": "Vi går", "konsekvens": "Det tar en time, og det blir handling likevel.", "retning": "husets" },
+        { "id": "taxi", "tekst": "Vi tar taxi", "konsekvens": "Det koster penger, og det går fort.", "retning": "trekk_seg" },
+        { "id": "nabo", "tekst": "Vi spør naboen om skyss", "konsekvens": "Det blir en tur og en takk.", "retning": "inviter" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "snøen har stengt veien for bussen" }
+      ]
+    },
+    "fortelling": "Bussen er innstilt fordi det har snødd over veien. Det står på appen, og det står at neste buss kanskje går.",
+    "provenans": "Vrien kom fordi været stoppet bussen.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-004",
+    "tittel": "Elbilen står uten strøm",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [1, 2],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Elbilen er ikke ladet. Hva gjør vi?",
+      "alternativer": [
+        { "id": "lad", "tekst": "Vi venter på laderen", "konsekvens": "Det tar en time, og middagen blir sen.", "retning": "husets" },
+        { "id": "lane", "tekst": "Vi låner en annen bil", "konsekvens": "Det blir en nøkkel og en avtale.", "retning": "inviter" },
+        { "id": "dropp", "tekst": "Vi dropper turen", "konsekvens": "Det blir en middag av det vi har.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Elbilen står med tomt batteri, og laderen er oppteken av naboens bil. Det er ikkje langt til butikken, men det er langt nok.",
+    "provenans": "Elbilen var ikke ladet, og kvelden fikk et praktisk spørsmål.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-005",
+    "tittel": "Det er meldt snø",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "budsjett_endring_kr": -600,
+      "sporsmal": "Det er meldt snø. Bytter vi dekk?",
+      "alternativer": [
+        { "id": "bytt", "tekst": "Vi får byttet dekk", "konsekvens": "Det koster penger, og bilen blir trygg.", "retning": "husets" },
+        { "id": "forsiktig", "tekst": "Vi kjører forsiktig", "konsekvens": "Det går bra, men det er ubehagelig.", "retning": "trekk_seg" },
+        { "id": "staa", "tekst": "Bilen får stå", "konsekvens": "Det blir gange og buss i noen dager.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er meldt snø, og bilen står på sommerdekk" }
+      ]
+    },
+    "fortelling": "Det er meldt snø, og bilen står på sommerdekk. Verkstedet har time, men ikkje før over påske.",
+    "provenans": "Vrien kom fordi det er meldt snø, og bilen står på sommerdekk.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-006",
+    "tittel": "Bompengene har gått opp",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -80,
+      "sporsmal": "Bompengene har gått opp. Kjører vi en annen vei?",
+      "alternativer": [
+        { "id": "omveg", "tekst": "Vi kjører omveien", "konsekvens": "Det tar tjue minutter mer, og det er gratis.", "retning": "husets" },
+        { "id": "betal", "tekst": "Vi betaler og kjører som før", "konsekvens": "Det går fort, og det koster.", "retning": "lat_som" },
+        { "id": "buss", "tekst": "Vi tar buss", "konsekvens": "Det tar tid, og det koster mindre.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Bompengane har gått opp, og det merkest på kontoen. Det er ein omveg som er gratis, men han tar lenger tid.",
+    "provenans": "Bompengene gikk opp, og kvelden fikk et regnestykke.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-007",
+    "tittel": "Toget er forsinket",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Toget er forsinket. Venter vi?",
+      "alternativer": [
+        { "id": "vent", "tekst": "Vi venter", "konsekvens": "Det blir en time på en kald perrong.", "retning": "husets" },
+        { "id": "buss", "tekst": "Vi finner en buss", "konsekvens": "Det blir en annen rute og en annen tid.", "retning": "trekk_seg" },
+        { "id": "heim", "tekst": "Vi drar hjem igjen", "konsekvens": "Det blir ingen reise i dag.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Toget er forsinka med ein time, og det står på tavla utan forklaring. Den som skal reise, står på perrongen med bagen.",
+    "provenans": "Vrien er en åpning i historien: toget var forsinket da det skulle gå.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-008",
+    "tittel": "Han må rekke ferja",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [5, 6, 9],
+    "utloser": { "type": "data", "tjeneste": "ferje" },
+    "virkning": {
+      "sporsmal": "Han må rekke ferja. Kjører vi ham?",
+      "alternativer": [
+        { "id": "kjor", "tekst": "Vi kjører ham", "konsekvens": "Det blir en rask tur, og et farvel i bilen.", "retning": "inviter" },
+        { "id": "buss", "tekst": "Han tar bussen", "konsekvens": "Det blir en buss som kanskje rekker det.", "retning": "trekk_seg" },
+        { "id": "gaa", "tekst": "Han går", "konsekvens": "Det blir en tur med bag, og det går ikke.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "ferje", "effekt": "ferja går om tjue minutter" }
+      ]
+    },
+    "fortelling": "Han må rekke ferja, og det er tjue minutt til ho går. Bagen står i gangen, og ingen har teke nøklane.",
+    "provenans": "Vrien kom fordi ferja går om tjue minutter.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-009",
+    "tittel": "Parkeringsboten",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -500,
+      "sporsmal": "Det ligger en parkeringsbot på ruta. Betaler vi?",
+      "alternativer": [
+        { "id": "betal", "tekst": "Vi betaler", "konsekvens": "Det blir gjort, og det svir litt.", "retning": "husets" },
+        { "id": "klag", "tekst": "Vi klager", "konsekvens": "Det blir en sak som tar tid.", "retning": "snakk_om_det" },
+        { "id": "ignorer", "tekst": "Vi lar den ligge", "konsekvens": "Det blir en purring, og et større beløp.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Det ligg ei parkeringsbot under viskaren, og ho er skriven i dag. Ingen hugsar å ha stått feil, men lappen ligg der.",
+    "provenans": "Boten lå på ruta, og kvelden måtte forholde seg til den.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-010",
+    "tittel": "Sykkelen er punktert",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Sykkelen er punktert. Reparerer vi den?",
+      "alternativer": [
+        { "id": "reparer", "tekst": "Vi lapper og pumper", "konsekvens": "Det tar en halvtime, og sykkelen går igjen.", "retning": "husets" },
+        { "id": "gaa", "tekst": "Vi går i stedet", "konsekvens": "Det tar en time, og det blir en tur.", "retning": "trekk_seg" },
+        { "id": "slange", "tekst": "Vi kjøper ny slange", "konsekvens": "Det koster lite, og det tar en dag.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Sykkelen er punktert, og det er den einaste som er rask nok til butikken. Pumpa ligg i boden, og lappen ligg i dekkjet.",
+    "provenans": "Vrien er en åpning i historien: dekket var flatt da sykkelen ble hentet.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-011",
+    "tittel": "Tunnelen er stengt",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Tunnelen er stengt. Kjører vi om fjellet?",
+      "alternativer": [
+        { "id": "fjell", "tekst": "Vi kjører om fjellet", "konsekvens": "Det blir en lang og ubehagelig tur.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter til den åpner", "konsekvens": "Det blir timer i bilen.", "retning": "lat_som" },
+        { "id": "snu", "tekst": "Vi snur", "konsekvens": "Det blir ingen tur i dag.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er meldt dårlig vær over fjellet" }
+      ]
+    },
+    "fortelling": "Tunnelen er stengt etter eit ras, og det står på skilta at ein må køyre om fjellet. Det er meldt dårleg vêr over fjellet.",
+    "provenans": "Vrien kom fordi været stengte tunnelen.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-012",
+    "tittel": "Noen skal fly fra Årø",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "budsjett_endring_kr": -300,
+      "sporsmal": "Noen skal fly tidlig. Kjører vi dem?",
+      "alternativer": [
+        { "id": "kjor", "tekst": "Vi kjører", "konsekvens": "Det blir en tidlig morgen, og en kaffe på veien.", "retning": "inviter" },
+        { "id": "taxi", "tekst": "De tar taxi", "konsekvens": "Det koster penger, og det går.", "retning": "trekk_seg" },
+        { "id": "buss", "tekst": "De tar buss", "konsekvens": "Det blir en lang reise med bytte.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Nokon skal fly frå Årø tidleg i morgon, og det er ingen buss som går så tidleg. Bilen står i garasjen.",
+    "provenans": "Flyet gikk tidlig, og noen måtte kjøre.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-013",
+    "tittel": "Båten ligger klar",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [7, 8],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Båten ligger klar. Tar vi en tur?",
+      "alternativer": [
+        { "id": "tur", "tekst": "Vi tar en tur", "konsekvens": "Det blir en time på fjorden, og salt i håret.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi lar den ligge", "konsekvens": "Det blir en dag på land.", "retning": "trekk_seg" },
+        { "id": "vent", "tekst": "Vi venter og ser på været", "konsekvens": "Det blir ingen tur, og båten blir liggende.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er stille vær på fjorden" }
+      ]
+    },
+    "fortelling": "Båten ligg klar ved brygga, og det er stille på fjorden. Det er lenge sidan nokon har teke han ut.",
+    "provenans": "Vrien kom fordi det er stille vær på fjorden.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-014",
+    "tittel": "Drivstoffet er dyrere",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "data", "tjeneste": "prisindeks" },
+    "virkning": {
+      "budsjett_endring_kr": -200,
+      "sporsmal": "Drivstoffet er dyrere. Fyller vi nå?",
+      "alternativer": [
+        { "id": "fyll", "tekst": "Vi fyller full tank", "konsekvens": "Det koster, og vi slipper å tenke på det.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi fyller bare litt", "konsekvens": "Det blir nok til turen, og ikke mer.", "retning": "lat_som" },
+        { "id": "mindre", "tekst": "Vi kjører mindre", "konsekvens": "Det blir flere turer til fots.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "prisindeks", "effekt": "drivstoffprisen har steget siden i går" }
+      ]
+    },
+    "fortelling": "Drivstoffet er dyrare i dag enn i går, og det står på pumpeprisen. Bilen er nesten tom, og turen er planlagt.",
+    "provenans": "Vrien kom fordi drivstoffprisen har steget.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-015",
+    "tittel": "Naboen vil sitte på",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "stemme", "retning": "inviter" },
+    "virkning": {
+      "sporsmal": "Naboen vil sitte på. Tar vi ham med?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi tar ham med", "konsekvens": "Det blir en tur med prat og en avtale.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier at det ikke passer", "konsekvens": "Han nikker og går inn igjen.", "retning": "trekk_seg" },
+        { "id": "seinare", "tekst": "Vi tar ham med senere", "konsekvens": "Det blir en tur senere, og en forklaring.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Naboen står ved bilen når nokon skal køyre, og han skal same vei. Han spør ikkje, men han står der med jakka på.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-016",
+    "tittel": "Kø til ferja",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [5],
+    "utloser": { "type": "data", "tjeneste": "ferje" },
+    "virkning": {
+      "sporsmal": "Det er kø til ferja. Står vi i den?",
+      "alternativer": [
+        { "id": "staa", "tekst": "Vi står i køen", "konsekvens": "Det blir en time i bilen, og vi rekker den.", "retning": "husets" },
+        { "id": "rundt", "tekst": "Vi kjører en annen vei", "konsekvens": "Det blir en omvei, og kanskje samme kø.", "retning": "trekk_seg" },
+        { "id": "snu", "tekst": "Vi snur", "konsekvens": "Det blir ingen tur i dag.", "retning": "lat_som" }
+      ],
+      "datakobling": [
+        { "tjeneste": "ferje", "effekt": "det er kø til ferja i påsken" }
+      ]
+    },
+    "fortelling": "Det er kø til ferja, og det står bilar heilt opp i bakken. Det er påske, og alle skal same vei.",
+    "provenans": "Vrien kom fordi det er kø til ferja.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-017",
+    "tittel": "Busskortet har gått ut",
+    "tema": "transport",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Busskortet har gått ut. Fornyer vi det?",
+      "alternativer": [
+        { "id": "forny", "tekst": "Vi fornyer det med en gang", "konsekvens": "Det tar et minutt, og bussen går.", "retning": "husets" },
+        { "id": "gaa", "tekst": "Vi går av og går", "konsekvens": "Det blir en tur til fots.", "retning": "trekk_seg" },
+        { "id": "lan", "tekst": "Vi låner et kort", "konsekvens": "Det blir en løsning som varer i dag.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Busskortet har gått ut, og det står på skjermen når kortet blir dradd. Sjåføren ser på det og ventar.",
+    "provenans": "Vrien er en åpning i historien: kortet gikk ut i går.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-018",
+    "tittel": "Veien er stengt av ras",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [6, 7],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Veien er stengt av ras. Hva gjør vi?",
+      "alternativer": [
+        { "id": "omveg", "tekst": "Vi kjører omveien", "konsekvens": "Det tar en time, og det går.", "retning": "husets" },
+        { "id": "vent", "tekst": "Vi venter på at det åpner", "konsekvens": "Det blir en sen kveld.", "retning": "lat_som" },
+        { "id": "snu", "tekst": "Vi sier at de må snu", "konsekvens": "Det blir ingen besøk i dag.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "et ras har stengt veien" }
+      ]
+    },
+    "fortelling": "Veien er stengt av eit ras, og det står på vegvesenets sider at det kan ta fleire timar. Naboane skal komme om ein time.",
+    "provenans": "Vrien kom fordi et ras stengte veien.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-019",
+    "tittel": "Taxien kommer ikke",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [7, 8, 9],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Taxien kommer ikke. Hvem henter?",
+      "alternativer": [
+        { "id": "kjor", "tekst": "Noen kjører selv", "konsekvens": "Det blir en tur i mørket.", "retning": "husets" },
+        { "id": "gaa", "tekst": "De går", "konsekvens": "Det tar en time, og det blir sent.", "retning": "trekk_seg" },
+        { "id": "ring", "tekst": "Vi ringer igjen", "konsekvens": "Det viser seg at de har glemt turen.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Taxien er bestilt, men han kjem ikkje. Det er ti minutt over tida, og telefonen ligg på bordet utan svar.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-transport-020",
+    "tittel": "Han vil låne bilen",
+    "tema": "transport",
+    "alvor": 2,
+    "dager": [4, 5],
+    "utloser": { "type": "stemme", "retning": "inviter" },
+    "virkning": {
+      "sporsmal": "Han vil låne bilen. Låner vi den bort?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi låner den bort", "konsekvens": "Det blir en nøkkel og en avtale.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier nei", "konsekvens": "Det blir et nei som henger i lufta.", "retning": "trekk_seg" },
+        { "id": "kjor", "tekst": "Vi kjører ham selv", "konsekvens": "Det blir en tur og en samtale.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Han vil låne bilen eit par timar, og han spør roleg. Bilen står i garasjen, og nøklane heng i gangen.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
+    "neste": []
+  }
+]
