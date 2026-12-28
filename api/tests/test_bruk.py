@@ -51,16 +51,26 @@ def test_skrivefeil_stopper_ikke_kallet():
     bruk.registrer(BraketeLager(), DATO, "modell", inn_tokens=1)
 
 
-def test_tabellen_sikres_foer_foerste_skriving():
-    class TellendeLager(MinneLager):
-        sikret: list[str] = []
+def test_tabellen_lages_av_skrivingen_og_ikke_av_en_egen_sikring():
+    """Regnskapet kaller ikke sikre selv: skrivingen lager tabellen hvis den mangler.
 
-        def sikre(self, tabell):
-            self.sikret.append(tabell)
+    Lå sikringen som et eget kall før skrivingen, ville hver regnskapsrad spurt tjenesten om lov
+    til å opprette en tabell som alt finnes — det var det som tok ned prøvedagen 29. desember.
+    """
+    class TellendeLager(MinneLager):
+        skrevet: list[tuple[str, str]] = []
+
+        def sikre(self, tabell):  # skal ikke kalles fra bruk.registrer
+            raise AssertionError("bruk.registrer skal ikke sikre tabellen selv")
+
+        def sett(self, tabell, pk, rk, data):
+            self.skrevet.append((tabell, pk))
+            super().sett(tabell, pk, rk, data)
 
     lager = TellendeLager()
     bruk.registrer(lager, DATO, "modell")
-    assert lager.sikret == [bruk.TABELL]
+    assert lager.skrevet == [(bruk.TABELL, DATO.isoformat())]
+    assert len(lager.skann(bruk.TABELL, DATO.isoformat())) == 1
 
 
 def test_oppsummering_per_type():

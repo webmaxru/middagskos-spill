@@ -35,7 +35,7 @@ def registrer(lager, dato: date | None, type_: str, *, ok: bool = True, varighet
            "feil": feil, "beslutning": beslutning,
            "kl": time.strftime("%H:%M:%S", time.localtime(naa))}
     try:
-        lager.sikre(TABELL)
+        # Skrivingen lager tabellen selv om den mangler, så regnskapet trenger ingen egen sikring.
         lager.sett(TABELL, pk, rk, rad)
     except Exception:  # regnskap skal aldri stoppe en middag
         logger.warning("Kunne ikke skrive bruksrad for %s", pk, exc_info=True)

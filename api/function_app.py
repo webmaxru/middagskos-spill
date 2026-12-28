@@ -87,7 +87,9 @@ def dag(req: func.HttpRequest) -> func.HttpResponse:
                               "klokke": konf.epost_paminnelse}
         return _svar(dagen, 200, maks_alder=60)
     except Exception:
-        logging.exception("Klarte ikke å bygge dagen")
+        # Datoen står i loggen: den er skillet mellom en kald dag og en dag som alt er scoret, og
+        # uten den går ikke en 500 fra en gjest å knytte til noe i loggen. Årsaken blir i loggen.
+        logging.exception("Klarte ikke å bygge dagen for %s", dato.isoformat())
         return _svar({"feil": "Vi fikk ikke dekket bordet nå. Prøv igjen om litt."}, 500)
 
 
