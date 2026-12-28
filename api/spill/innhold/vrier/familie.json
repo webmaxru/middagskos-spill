@@ -9,28 +9,400 @@
     "virkning": {
       "sporsmal": "Telefonen ringer midt i middagen. Hvem tar den?",
       "alternativer": [
-        {
-          "id": "ta_den",
-          "tekst": "Noen tar telefonen med en gang",
-          "konsekvens": "Middagen blir avbrutt, og det er kanskje riktig.",
-          "retning": "snakk_om_det"
-        },
-        {
-          "id": "la_den_ringe",
-          "tekst": "Den får ringe til den slutter",
-          "konsekvens": "Alle hører den, og ingen sier noe.",
-          "retning": "lat_som"
-        },
-        {
-          "id": "gaa_ut",
-          "tekst": "Den som ringer går ut i gangen og tar den",
-          "konsekvens": "Resten av bordet sitter igjen og venter på ansiktet som kommer tilbake.",
-          "retning": "trekk_seg"
-        }
+        { "id": "ta_den", "tekst": "Noen tar telefonen med en gang", "konsekvens": "Middagen blir avbrutt, og det er kanskje riktig.", "retning": "snakk_om_det" },
+        { "id": "la_den_ringe", "tekst": "Den får ringe til den slutter", "konsekvens": "Alle hører den, og ingen sier noe.", "retning": "lat_som" },
+        { "id": "gaa_ut", "tekst": "Den som ringer går ut i gangen og tar den", "konsekvens": "Resten av bordet sitter igjen og venter på ansiktet som kommer tilbake.", "retning": "trekk_seg" }
       ]
     },
     "fortelling": "Telefonen ligger på benken og lyser. Det er et nummer ingen har lagret, og alle kjenner det igjen.",
     "provenans": "Vrien er en åpning i historien, ikke en tilfeldighet.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-002",
+    "tittel": "Farmor vil spise klokka fire",
+    "tema": "familie",
+    "alvor": 1,
+    "dager": [1, 2, 6],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.25 },
+    "virkning": {
+      "sporsmal": "Farmor vil spise klokka fire. Flytter vi middagen?",
+      "alternativer": [
+        { "id": "flytt", "tekst": "Vi flytter middagen til fire", "konsekvens": "Alle spiser tidlig, og kvelden blir lang.", "retning": "husets" },
+        { "id": "egen_mat", "tekst": "Hun får egen mat klokka fire", "konsekvens": "Hun spiser alene, og vi andre spiser senere.", "retning": "inviter" },
+        { "id": "vent", "tekst": "Hun får vente til fem", "konsekvens": "Hun sier ikke mer, og det er verre.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Farmor har ete klokka fire i seksti år, og ho seier det høgt kvar gong klokka blir fem. Bordet er ikkje dekt enno.",
+    "provenans": "Farmor holdt på rutinen sin, og kvelden måtte flyttes.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-003",
+    "tittel": "Den yngste har invitert en venn",
+    "tema": "familie",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Det er kommet en gjest ingen har invitert. Dekker vi på?",
+      "alternativer": [
+        { "id": "dekk_paa", "tekst": "Vi dekker på til en til", "konsekvens": "Det blir trangt, og vennen blir.", "retning": "inviter" },
+        { "id": "send_hjem", "tekst": "Vi sier at det ikke passer i dag", "konsekvens": "Vennen går, og den yngste går på rommet.", "retning": "trekk_seg" },
+        { "id": "spor", "tekst": "Vi spør hvorfor vi ikke fikk vite det", "konsekvens": "Det blir en samtale i gangen.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det står ein ekstra jakke i gangen, og den yngste har ikkje sagt noko. Vennen står i døra med skoa i handa.",
+    "provenans": "Vrien er en åpning i historien: jakka hang der før middagen ble planlagt.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-004",
+    "tittel": "Farmor spør hvem som skal sitte der",
+    "tema": "familie",
+    "alvor": 2,
+    "dager": [1, 2, 3],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Farmor vil vite hvem som skal sitte på plassen hans. Hva svarer vi?",
+      "alternativer": [
+        { "id": "gjesten", "tekst": "Vi sier at gjesten skal sitte der", "konsekvens": "Farmor nikker, og noen andre ser bort.", "retning": "inviter" },
+        { "id": "ingen", "tekst": "Vi sier at ingen skal sitte der", "konsekvens": "Plassen blir stående tom hele kvelden.", "retning": "trekk_seg" },
+        { "id": "veit_ikkje", "tekst": "Vi sier at vi ikke vet ennå", "konsekvens": "Det er sant, og det høres ikke sånn ut.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Farmor peikar på plassen som har stått tom, og spør kven som skal sitje der i påska. Ingen svarer med ein gong.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": ["vri-familie-010"]
+  },
+  {
+    "id": "vri-familie-005",
+    "tittel": "Tante ringer for å høre hvordan det går",
+    "tema": "familie",
+    "alvor": 2,
+    "dager": [2, 3, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Tante vil vite hvordan det går. Hva sier vi?",
+      "alternativer": [
+        { "id": "sanninga", "tekst": "Vi sier det som det er", "konsekvens": "Tante blir stille, og samtalen blir lang.", "retning": "snakk_om_det" },
+        { "id": "fint", "tekst": "Vi sier at det går fint", "konsekvens": "Det tar ti sekunder, og alle hører det.", "retning": "lat_som" },
+        { "id": "mor", "tekst": "Mor får ta den", "konsekvens": "Hun går ut i gangen med telefonen.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Tante ringer kvar påske, og i år ringer ho tysdag. Ho spør ikkje rett ut, men ho spør mykje.",
+    "provenans": "Telefonen kom i dag, og spørsmålene kom med den.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-006",
+    "tittel": "Farmor fyller år i påska",
+    "tema": "familie",
+    "alvor": 1,
+    "dager": [5, 6, 7],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Farmor fyller år på lørdag. Feirer vi det?",
+      "alternativer": [
+        { "id": "feir", "tekst": "Vi lager kake og dekker bordet", "konsekvens": "Det blir en kveld med sang og litt for mye kaffe.", "retning": "inviter" },
+        { "id": "etterpaa", "tekst": "Vi tar kaffen og kaken etter middag", "konsekvens": "Det blir en liten feiring, og det holder.", "retning": "husets" },
+        { "id": "ho", "tekst": "Farmor får bestemme selv", "konsekvens": "Hun sier at hun ikke vil ha noe, og ingen tror på det.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Farmor fyller år på laurdag, midt i påska. Ho har ikkje sagt noko, men ho har lagt fram eit kakefat.",
+    "provenans": "Vrien er en åpning i historien: kakefatet sto framme om morgenen.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-007",
+    "tittel": "En gammel film fra en bursdag",
+    "tema": "familie",
+    "alvor": 2,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Vi har funnet en gammel film fra en bursdag. Ser vi den?",
+      "alternativer": [
+        { "id": "se", "tekst": "Vi ser den sammen", "konsekvens": "Alle ler, og så blir det stille.", "retning": "snakk_om_det" },
+        { "id": "bort", "tekst": "Vi legger telefonen bort", "konsekvens": "Det blir ingen film, og ingen spør igjen.", "retning": "trekk_seg" },
+        { "id": "seinare", "tekst": "Vi ser den senere", "konsekvens": "Den blir liggende, og alle vet det.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det ligg ein gammal film på telefonen frå ein bursdag for nokre år sidan. Nokon har alt trykt play.",
+    "provenans": "Filmen dukket opp i dag, og kvelden fikk en annen retning.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-008",
+    "tittel": "Hvem henter farmor",
+    "tema": "familie",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "budsjett_endring_kr": -80,
+      "sporsmal": "Noen må hente farmor. Hvem går?",
+      "alternativer": [
+        { "id": "ein_gaar", "tekst": "En av dem går", "konsekvens": "Det tar en halvtime, og middagen venter.", "retning": "husets" },
+        { "id": "alle", "tekst": "Alle går sammen", "konsekvens": "Det blir en liten følge nedover veien.", "retning": "inviter" },
+        { "id": "taxi", "tekst": "Hun tar taxi", "konsekvens": "Det koster penger, og hun sier at det går fint.", "retning": "trekk_seg" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er glatt ute, og farmor går ikke alene" }
+      ]
+    },
+    "fortelling": "Det er glatt ute, og farmor bur i andre etasje utan heis. Nokon må hente henne, og alle har noko anna i hendene.",
+    "provenans": "Vrien kom fordi det er glatt ute, og farmor ikke kan gå alene.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-009",
+    "tittel": "Posen med klær etter far",
+    "tema": "familie",
+    "alvor": 3,
+    "dager": [3, 4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.1 },
+    "virkning": {
+      "sporsmal": "Klærne etter far står i en pose. Gir vi dem bort?",
+      "alternativer": [
+        { "id": "gi", "tekst": "Vi gir dem til innsamlingen", "konsekvens": "Posen blir borte, og skapet blir tomt.", "retning": "trekk_seg" },
+        { "id": "behold", "tekst": "Vi beholder dem", "konsekvens": "Posen blir stående i gangen.", "retning": "lat_som" },
+        { "id": "spor", "tekst": "Vi spør om noen vil ha noe først", "konsekvens": "Det blir en gjennomgang av plagg ingen hadde tenkt på.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Det står ein pose med klede etter far i gangen. Han har stått der sidan januar, og ingen har flytta han.",
+    "provenans": "Posen ble funnet i gangen, og kvelden måtte forholde seg til den.",
+    "neste": ["vri-familie-015"]
+  },
+  {
+    "id": "vri-familie-010",
+    "tittel": "De yngste spør hvem han er",
+    "tema": "familie",
+    "alvor": 3,
+    "dager": [2, 3],
+    "utloser": { "type": "stemme", "retning": "snakk_om_det" },
+    "virkning": {
+      "sporsmal": "De to yngste vil vite hvem han er. Hva svarer vi?",
+      "alternativer": [
+        { "id": "sanninga", "tekst": "Vi svarer det vi vet", "konsekvens": "Svaret blir stående i rommet, og ingen spør mer i kveld.", "retning": "snakk_om_det" },
+        { "id": "ven", "tekst": "Vi sier at han er en gammel venn", "konsekvens": "De tror på det, eller de later som.", "retning": "lat_som" },
+        { "id": "mor", "tekst": "Vi sier at de må spørre mor", "konsekvens": "De går, og mor står alene igjen med spørsmålet.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Dei to yngste har stått i gangen og kviskra. No kjem dei inn og spør kven han som skal sove på gjesterommet eigentleg er.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
+    "neste": ["vri-familie-017"]
+  },
+  {
+    "id": "vri-familie-011",
+    "tittel": "Farmor og han snakker samme mål",
+    "tema": "familie",
+    "alvor": 1,
+    "dager": [2, 3],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Farmor og han snakker sammen. Setter vi dem ved siden av hverandre?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Vi setter dem sammen", "konsekvens": "De snakker hele kvelden, og resten blir sittende å høre på.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi fordeler dem på hver sin side", "konsekvens": "Det blir mindre prat, og flere blikk.", "retning": "trekk_seg" },
+        { "id": "dei", "tekst": "De får velge selv", "konsekvens": "De velger hverandre, og ingen sier noe om det.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Farmor og han har funne tonen, og dei snakkar sitt eige mål ved enden av bordet. Resten høyrer berre lyden.",
+    "provenans": "De fant hverandre ved bordet, og kvelden ble annerledes.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-012",
+    "tittel": "Mor vil ha noen hos seg",
+    "tema": "familie",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "stemme", "retning": "trekk_seg" },
+    "virkning": {
+      "sporsmal": "Mor vil ikke ringe alene. Hvem sitter hos henne?",
+      "alternativer": [
+        { "id": "ein", "tekst": "En av dem blir sittende", "konsekvens": "Det blir en samtale bak en lukket dør.", "retning": "inviter" },
+        { "id": "aleine", "tekst": "Hun ringer alene", "konsekvens": "Hun går inn på rommet, og døra blir lukket.", "retning": "trekk_seg" },
+        { "id": "alle", "tekst": "Alle blir sittende i stua", "konsekvens": "Det blir ikke en samtale, men det er noen der.", "retning": "snakk_om_det" }
+      ]
+    },
+    "fortelling": "Mor skal ringje nokon, og ho vil ikkje gjere det åleine. Ho seier det ikkje rett ut, men ho blir ståande i døra.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-013",
+    "tittel": "Farmor vil i kirken",
+    "tema": "familie",
+    "alvor": 1,
+    "dager": [7, 8],
+    "utloser": { "type": "data", "tjeneste": "vaer" },
+    "virkning": {
+      "sporsmal": "Farmor vil i kirken. Går noen med henne?",
+      "alternativer": [
+        { "id": "ein", "tekst": "En går med henne", "konsekvens": "De går i regnet, og middagen blir sen.", "retning": "inviter" },
+        { "id": "aleine", "tekst": "Hun går alene", "konsekvens": "Hun kommer tilbake våt og fornøyd.", "retning": "trekk_seg" },
+        { "id": "alle", "tekst": "Alle går", "konsekvens": "Det blir en annen søndag enn planlagt.", "retning": "husets" }
+      ],
+      "datakobling": [
+        { "tjeneste": "vaer", "effekt": "det er meldt regn og vind, og veien til kirken er åpen" }
+      ]
+    },
+    "fortelling": "Farmor vil i kyrkja på første påskedag. Det er meldt regn og vind, og ho har funne fram kåpa.",
+    "provenans": "Vrien kom fordi været gjør kirkegangen til et spørsmål.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-014",
+    "tittel": "De yngste vil bytte rom",
+    "tema": "familie",
+    "alvor": 1,
+    "dager": [3, 4],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "De to yngste vil bytte rom. Sier vi ja?",
+      "alternativer": [
+        { "id": "ja", "tekst": "De får bytte", "konsekvens": "Det blir flytting midt i påsken.", "retning": "husets" },
+        { "id": "nei", "tekst": "De blir boende der de bor", "konsekvens": "Krangelen fortsetter, men lavere.", "retning": "trekk_seg" },
+        { "id": "etter", "tekst": "De får bytte etter påske", "konsekvens": "Det blir en avtale ingen husker.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Det har vore krangel om rommet sidan sundag. No vil dei bytte, og dei vil at nokon skal bestemme det.",
+    "provenans": "Krangelen kom opp igjen, og kvelden måtte ta stilling til den.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-015",
+    "tittel": "Fotoalbumet etter far",
+    "tema": "familie",
+    "alvor": 2,
+    "dager": [6, 7],
+    "utloser": { "type": "apning" },
+    "virkning": {
+      "sporsmal": "Farmor vil se albumet. Åpner vi det?",
+      "alternativer": [
+        { "id": "opne", "tekst": "Vi åpner det sammen", "konsekvens": "Det blir en kveld med navn og årstall.", "retning": "snakk_om_det" },
+        { "id": "utsett", "tekst": "Vi sier at det er sent", "konsekvens": "Farmor legger albumet tilbake.", "retning": "lat_som" },
+        { "id": "aleine", "tekst": "Vi ser på det alene først", "konsekvens": "Det tar tid, og farmor venter.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Farmor vil sjå albumet etter far. Det står øvst i hylla, og ingen har opna det sidan januar.",
+    "provenans": "Vrien er en åpning i historien: albumet har stått i hylla hele vinteren.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-016",
+    "tittel": "Han ringer hver kveld",
+    "tema": "familie",
+    "alvor": 2,
+    "dager": [5, 6],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "Han ringer hver kveld. Svarer vi?",
+      "alternativer": [
+        { "id": "svar", "tekst": "Vi svarer", "konsekvens": "Det blir en kort samtale, og alle hører på.", "retning": "inviter" },
+        { "id": "la_ringe", "tekst": "Vi lar den ringe", "konsekvens": "Den ringer til den slutter, og ingen sier noe.", "retning": "trekk_seg" },
+        { "id": "mor", "tekst": "Mor svarer", "konsekvens": "Hun går ut i gangen, som hun pleier.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Han ringer kvar kveld frå der han er no. Telefonen ligg på benken og lyser, og alle ser kven det er.",
+    "provenans": "Telefonen ringte igjen, og kvelden måtte svare eller la være.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-017",
+    "tittel": "Hva skjedde i januar",
+    "tema": "familie",
+    "alvor": 3,
+    "dager": [7, 8],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "De to yngste spør hva som skjedde i januar. Hvem svarer?",
+      "alternativer": [
+        { "id": "mor", "tekst": "Mor svarer", "konsekvens": "Hun snakker lenge, og ingen avbryter.", "retning": "husets" },
+        { "id": "ein_av_dei", "tekst": "En av de andre svarer", "konsekvens": "Det blir en annen historie enn mors.", "retning": "snakk_om_det" },
+        { "id": "ingen", "tekst": "Ingen svarer", "konsekvens": "Spørsmålet blir liggende ved bordet.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Dei yngste spør kva som eigentleg skjedde i januar. Det er første gong nokon seier det høgt ved bordet.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-018",
+    "tittel": "Brillene til farmor er borte",
+    "tema": "familie",
+    "alvor": 1,
+    "dager": [4, 5],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
+    "virkning": {
+      "sporsmal": "Farmors briller er borte. Leter vi nå?",
+      "alternativer": [
+        { "id": "leite", "tekst": "Alle leter", "konsekvens": "De finner dem i kjøleskapet, og alle ler.", "retning": "husets" },
+        { "id": "lan", "tekst": "Hun låner et annet par", "konsekvens": "Det går greit, og brillene blir borte til i morgen.", "retning": "lat_som" },
+        { "id": "etter", "tekst": "Vi leter etter middag", "konsekvens": "Farmor sitter uten briller gjennom hele måltidet.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Brillene til farmor er borte igjen. Ho sit i stolen og ventar, og ho vil ikkje at nokon skal leite for mykje.",
+    "provenans": "Brillene var borte da middagen skulle begynne.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-019",
+    "tittel": "Mor og han på kjøkkenet",
+    "tema": "familie",
+    "alvor": 2,
+    "dager": [8, 9],
+    "utloser": { "type": "stemme", "retning": "lat_som" },
+    "virkning": {
+      "sporsmal": "Mor og han snakker lavt på kjøkkenet. Går vi inn?",
+      "alternativer": [
+        { "id": "inn", "tekst": "Noen går inn", "konsekvens": "Samtalen stopper, og det blir spurt om kaffe.", "retning": "snakk_om_det" },
+        { "id": "vent", "tekst": "Vi blir sittende", "konsekvens": "De kommer ut igjen, og ingen sier noe.", "retning": "lat_som" },
+        { "id": "ut", "tekst": "Vi går ut", "konsekvens": "Det blir stille i stua, og de hører det.", "retning": "trekk_seg" }
+      ]
+    },
+    "fortelling": "Mor og han står på kjøkkenet og snakkar lågt. Døra er open, men ingen av dei to ser inn i stua.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
+    "neste": []
+  },
+  {
+    "id": "vri-familie-020",
+    "tittel": "Farmor vil gi ham noe",
+    "tema": "familie",
+    "alvor": 3,
+    "dager": [7, 8],
+    "utloser": { "type": "stemme", "retning": "inviter" },
+    "virkning": {
+      "sporsmal": "Farmor vil gi ham noe som var fars. Sier vi ja?",
+      "alternativer": [
+        { "id": "ja", "tekst": "Han får det", "konsekvens": "Han tar imot, og ingen sier et ord.", "retning": "inviter" },
+        { "id": "nei", "tekst": "Vi sier at det må vente", "konsekvens": "Farmor legger det tilbake, og det blir en tung kveld.", "retning": "trekk_seg" },
+        { "id": "ho", "tekst": "Farmor bestemmer", "konsekvens": "Hun gir det bort, og det er hennes rett.", "retning": "husets" }
+      ]
+    },
+    "fortelling": "Farmor har teke fram noko som var fars, og ho vil gi det til han. Ho spør ikkje dei andre først.",
+    "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
+    "neste": ["vri-familie-019"]
+  },
+  {
+    "id": "vri-familie-021",
+    "tittel": "De yngste vil ringe ham",
+    "tema": "familie",
+    "alvor": 1,
+    "dager": [5, 6],
+    "utloser": { "type": "tilfeldig", "sannsynlighet": 0.2 },
+    "virkning": {
+      "sporsmal": "De to yngste vil ringe ham. Får de lov?",
+      "alternativer": [
+        { "id": "ja", "tekst": "De får ringe", "konsekvens": "De snakker i fem minutter, og det er nok.", "retning": "inviter" },
+        { "id": "nei", "tekst": "De får ikke ringe", "konsekvens": "Telefonen blir lagt bort, og det blir stille.", "retning": "trekk_seg" },
+        { "id": "mor", "tekst": "Mor ringer først", "konsekvens": "Hun snakker kort, og så gir hun telefonen videre.", "retning": "lat_som" }
+      ]
+    },
+    "fortelling": "Dei yngste vil ringje han, men dei vil ikkje spørje om lov. Dei sit med telefonen mellom seg og ser på skjermen.",
+    "provenans": "Telefonen lå på bordet, og de to yngste hadde et spørsmål.",
     "neste": []
   }
 ]
