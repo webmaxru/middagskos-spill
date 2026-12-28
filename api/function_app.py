@@ -18,7 +18,7 @@ from datetime import date, datetime
 
 import azure.functions as func
 
-from spill import VERSJON, konfig as konfig_modul, stemmer, tjeneste
+from spill import VERSJON, admin as admin_modul, konfig as konfig_modul, stemmer, tjeneste
 from spill.lager import lag_lager
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
@@ -107,12 +107,25 @@ def telling(req: func.HttpRequest) -> func.HttpResponse:
     dag = tjeneste.dager_modul.dagens(dato)
     ut = {}
     for beslutning in dag.innhold.get("beslutninger") or []:
-        resultat = stemmer.telling(lager, dato, beslutning["id"], beslutning.get("alternativer") or [])
-        ut[beslutning["id"]] = resultat
+        resultat = stemmer.telling(lager, dato, beslutning["id"], beslutning.get("alternativer") or [], konf)
+        ut[beslutning["id"]] = stemmer.offentlig(resultat)
         if resultat.get("vinner_retning"):
             lager.sett(stemmer.DAGSSTATUS, dato.isoformat(), "vinner",
                        {"retning": resultat["vinner_retning"], "antall": resultat["antall"]})
     return _svar({"status": "talt", "dato": dato.isoformat(), "beslutninger": ut}, 200, maks_alder=30)
+
+
+@app.route(route="admin", methods=["GET"])
+def admin(req: func.HttpRequest) -> func.HttpResponse:
+    """Tallene bak spillet. Krever nøkkelen i SPILL_ADMIN_NOKKEL, ellers 401."""
+    konf = konfig_modul.fra_miljo()
+    try:
+        dato = _dato(req)
+    except ValueError:
+        return _svar({"feil": "Ugyldig dato."}, 400)
+    lager = lag_lager(konf)
+    kode, kropp = admin_modul.svar(lager, konf, dato, req.headers.get("x-admin-nokkel"))
+    return _svar(kropp, kode)
 
 
 @app.timer_trigger(schedule="0 0,30 13-16 * * *", arg_name="timer", run_on_startup=False)

@@ -11,8 +11,10 @@ import json
 import time
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
+
+from . import bruk
 
 BUFFER_SEKUNDER = 3600
 SNAPSHOT = Path(__file__).parent / "data" / "matvaretabellen-utdrag.json"
@@ -41,15 +43,25 @@ def _naa_iso() -> str:
 
 
 def _hent_json(url: str, kontakt: str, tidsavbrudd: float, data: bytes | None = None,
-               hoder: dict | None = None) -> dict:
+               hoder: dict | None = None, maal=None) -> dict:
+    """Ett nett-kall. `maal` faar vite at kallet skjedde, hvor lenge det tok og om det feilet."""
     alle_hoder = {"User-Agent": f"middagskos-spill/0.1 {kontakt}", "Accept": "application/json"}
     if data is not None:
         alle_hoder["Content-Type"] = "application/json"
     alle_hoder.update(hoder or {})
     foresporsel = urllib.request.Request(url, data=data, headers=alle_hoder,
                                          method="POST" if data is not None else "GET")
-    with urllib.request.urlopen(foresporsel, timeout=tidsavbrudd) as svar:
-        return json.loads(svar.read().decode("utf-8"))
+    start = time.monotonic()
+    try:
+        with urllib.request.urlopen(foresporsel, timeout=tidsavbrudd) as svar:
+            innhold = json.loads(svar.read().decode("utf-8"))
+    except Exception as feil:
+        if maal is not None:
+            maal(False, int((time.monotonic() - start) * 1000), type(feil).__name__)
+        raise
+    if maal is not None:
+        maal(True, int((time.monotonic() - start) * 1000))
+    return innhold
 
 
 def _bufret(noekkel: str, bygg) -> Forhold:
@@ -62,7 +74,7 @@ def _bufret(noekkel: str, bygg) -> Forhold:
     return forhold
 
 
-def vaer(sted: dict, konfig) -> Forhold:
+def vaer(sted: dict, konfig, maal=None) -> Forhold:
     """MET Locationforecast, kompakt. Vind, temperatur og nedbør neste time."""
 
     def bygg() -> Forhold:
@@ -70,7 +82,7 @@ def vaer(sted: dict, konfig) -> Forhold:
         lon = round(float(sted["lon"]), 4)
         url = f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={lat}&lon={lon}"
         try:
-            data = _hent_json(url, konfig.kontakt, konfig.tidsavbrudd_s)
+            data = _hent_json(url, konfig.kontakt, konfig.tidsavbrudd_s, maal=maal)
             serie = (data.get("properties") or {}).get("timeseries") or []
             foerste = serie[0]
             detaljer = foerste["data"]["instant"]["details"]
@@ -92,7 +104,7 @@ def vaer(sted: dict, konfig) -> Forhold:
     return _bufret("vaer:" + json.dumps(sted, sort_keys=True), bygg)
 
 
-def prisindeks(konfig) -> Forhold:
+def prisindeks(konfig, maal=None) -> Forhold:
     """SSB, tabell 03013: tolvmånedersendring for matvarer og alkoholfrie drikkevarer."""
 
     def bygg() -> Forhold:
@@ -106,7 +118,7 @@ def prisindeks(konfig) -> Forhold:
             "response": {"format": "json-stat2"},
         }
         try:
-            data = _hent_json(url, konfig.kontakt, konfig.tidsavbrudd_s,
+            data = _hent_json(url, konfig.kontakt, konfig.tidsavbrudd_s, maal=maal,
                               data=json.dumps(spoersmaal).encode("utf-8"))
             verdier = data.get("value") or []
             if not verdier or verdier[0] is None:
@@ -122,7 +134,7 @@ def prisindeks(konfig) -> Forhold:
     return _bufret("prisindeks", bygg)
 
 
-def ferje(reise: dict, konfig) -> Forhold:
+def ferje(reise: dict, konfig, maal=None) -> Forhold:
     """Entur Journey Planner: kommer gjesten fram, og når.
 
     Entur har ikke noe «cancelled»-felt på Leg i v3. En avgang som er innstilt kommer tilbake
@@ -145,7 +157,7 @@ def ferje(reise: dict, konfig) -> Forhold:
                      "naar": reise.get("naar")}
         kropp = json.dumps({"query": spoersmaal, "variables": variabler}).encode("utf-8")
         try:
-            data = _hent_json(url, konfig.kontakt, konfig.tidsavbrudd_s, data=kropp,
+            data = _hent_json(url, konfig.kontakt, konfig.tidsavbrudd_s, data=kropp, maal=maal,
                               hoder={"ET-Client-Name": "webmaxru-middagskos-spill"})
             if data.get("errors"):
                 return Forhold("ferje", "entur")
@@ -187,13 +199,17 @@ def allergen_kilde(allergen: str) -> Forhold:
                    snap.get("hentet", ""), True, {"kreditering": snap.get("kreditering", "")})
 
 
-def hent_forhold(dag: dict, konfig) -> dict[str, Forhold]:
+def hent_forhold(dag: dict, konfig, lager=None, dato: date | None = None) -> dict[str, Forhold]:
+    """Henter de tre tjenestene, og noterer hvert nett-kall som faktisk ble gjort.
+
+    Bufrede svar noteres ikke: de er ingen kall til MET, SSB eller Entur, og skal ikke telles som en.
+    """
     ut: dict[str, Forhold] = {}
     data = dag.get("data") or {}
     if data.get("sted"):
-        ut["vaer"] = vaer(data["sted"], konfig)
+        ut["vaer"] = vaer(data["sted"], konfig, maal=bruk.maaler(lager, dato, "vaer"))
     if data.get("prisindeks"):
-        ut["prisindeks"] = prisindeks(konfig)
+        ut["prisindeks"] = prisindeks(konfig, maal=bruk.maaler(lager, dato, "prisindeks"))
     if data.get("reise"):
-        ut["ferje"] = ferje(data["reise"], konfig)
+        ut["ferje"] = ferje(data["reise"], konfig, maal=bruk.maaler(lager, dato, "ferje"))
     return ut

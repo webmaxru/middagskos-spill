@@ -24,12 +24,24 @@ class Konfig:
     kontakt: str = "salnikov@gmail.com"
     stemmer_aapner: str = "16:00"
     stemmer_telles: str = "18:30"
+    simulerte_stemmer: str = "skjul"     # skjul | tell
     tidsavbrudd_s: float = 8.0
     maks_modellkall_per_dogn: int = 400
+    pris_inn_per_1000: float = 0.0       # 0 = ikke satt; admin sier det i stedet for å gjette
+    pris_ut_per_1000: float = 0.0
+    pris_valuta: str = "USD"
+    admin_nokkel: str = ""               # tom = panelet er av
 
     @property
     def bruker_modell(self) -> bool:
         return self.ki_leverandor == "azure" and bool(self.foundry_endepunkt)
+
+
+def _desimal(verdi: str | None, standard: float) -> float:
+    try:
+        return float(verdi) if verdi not in (None, "") else standard
+    except (TypeError, ValueError):
+        return standard
 
 
 def _tall(verdi: str, standard: int) -> int:
@@ -49,8 +61,13 @@ def fra_miljo() -> Konfig:
         kontakt=(os.environ.get("SPILL_KONTAKT") or "salnikov@gmail.com").strip(),
         stemmer_aapner=os.environ.get("SPILL_STEMMER_AAPNER") or "16:00",
         stemmer_telles=os.environ.get("SPILL_STEMMER_TELLES") or "18:30",
+        simulerte_stemmer=(os.environ.get("SPILL_SIMULERTE_STEMMER") or "skjul").strip().lower(),
         tidsavbrudd_s=float(_tall(os.environ.get("SPILL_TIDSAVBRUDD", "8"), 8)),
         maks_modellkall_per_dogn=_tall(os.environ.get("SPILL_MAKS_MODELLKALL", "400"), 400),
+        pris_inn_per_1000=_desimal(os.environ.get("SPILL_PRIS_INN_PER_1000"), 0.0),
+        pris_ut_per_1000=_desimal(os.environ.get("SPILL_PRIS_UT_PER_1000"), 0.0),
+        pris_valuta=(os.environ.get("SPILL_PRIS_VALUTA") or "USD").strip().upper(),
+        admin_nokkel=os.environ.get("SPILL_ADMIN_NOKKEL") or "",
     )
 
 

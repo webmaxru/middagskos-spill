@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>middagskos admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="stil.css">
+<script src="config.js"></script>
+<style>
+  .admin { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1.1rem 4rem; }
+  .admin h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+  .admin form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin: 0 0 1.4rem; }
+  .admin label { display: flex; flex-direction: column; gap: .3rem; font-size: .875rem; font-weight: 600; }
+  .admin input { min-height: 44px; padding: .5rem .6rem; border: 1px solid #8793a3; border-radius: 4px; font: inherit; }
+  .admin button { min-height: 44px; padding: .6rem 1.1rem; border: 0; border-radius: 4px; background: #244fc4; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .admin .status { min-height: 1.4em; margin: 0 0 1.2rem; color: #536172; }
+  .admin section { margin: 0 0 1.8rem; }
+  .admin h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .admin table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .admin th, .admin td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #d6dce4; font-size: .9rem; }
+  .admin th { font-weight: 600; color: #536172; }
+  .admin td.tall { text-align: right; }
+  .admin .merknad { color: #536172; font-size: .875rem; margin: .4rem 0 0; }
+  .admin ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+  .admin .skjult { display: none; }
+  .admin #dag-tekst { margin: 0 0 1.4rem; }
+  .admin .tabellramme { overflow-x: auto; }
+  .admin table { min-width: 32rem; }
+</style>
+</head>
+<body>
+<main class="admin">
+  <h1>middagskos admin</h1>
+
+  <form id="skjema">
+    <label>Nøkkel
+      <input id="nokkel" type="password" autocomplete="current-password" required>
+    </label>
+    <label>Dato
+      <input id="dato" type="date">
+    </label>
+    <button type="submit">Hent</button>
+  </form>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <div id="innhold" class="skjult">
+    <p class="merknad" id="dag-tekst"></p>
+
+    <section aria-labelledby="motor">
+      <h2 id="motor">Motor</h2>
+      <p class="merknad" id="motor-tekst"></p>
+    </section>
+
+    <section aria-labelledby="bruk">
+      <h2 id="bruk">Bruk i dag</h2>
+      <div class="tabellramme">
+      <table>
+        <thead>
+          <tr><th>Tjeneste</th><th>Kall</th><th>Feil</th><th>Tokens inn</th><th>Tokens ut</th><th>Snitt ms</th><th>Maks ms</th></tr>
+        </thead>
+        <tbody id="bruk-rader"></tbody>
+      </table>
+      </div>
+      <p class="merknad" id="kostnad"></p>
+    </section>
+
+    <section aria-labelledby="stemmer">
+      <h2 id="stemmer">Stemmer</h2>
+      <div id="stemmer-innhold"></div>
+    </section>
+
+    <section aria-labelledby="vrier">
+      <h2 id="vrier">Vrier</h2>
+      <div id="vrier-innhold"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var api = (window.SPILL_API || "/api").replace(/\/$/, "");
+  var skjema = document.getElementById("skjema");
+  var nokkelFelt = document.getElementById("nokkel");
+  var datoFelt = document.getElementById("dato");
+  var statusFelt = document.getElementById("status");
+  var innhold = document.getElementById("innhold");
+
+  function iDag() {
+    var naa = new Date();
+    var lokal = new Date(naa.getTime() - naa.getTimezoneOffset() * 60000);
+    return lokal.toISOString().slice(0, 10);
+  }
+
+  function tall(verdi) {
+    return new Intl.NumberFormat("nb-NO").format(verdi || 0);
+  }
+
+  function tekst(node, verdi) {
+    node.textContent = verdi;
+    return node;
+  }
+
+  function rad(celler) {
+    var tr = document.createElement("tr");
+    celler.forEach(function (verdi, indeks) {
+      var td = document.createElement("td");
+      td.textContent = verdi;
+      if (indeks > 0) { td.className = "tall"; }
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  function tegn(data) {
+    tekst(document.getElementById("dag-tekst"),
+      "Dag " + data.dag.nr + " · " + data.dag.navn + " · " + data.dag.tittel);
+    tekst(document.getElementById("motor-tekst"),
+      data.motor.leverandor + " · " + data.motor.deployment + " · " + data.motor.modell);
+
+    var kropp = document.getElementById("bruk-rader");
+    kropp.innerHTML = "";
+    var typer = data.bruk.per_type;
+    Object.keys(typer).forEach(function (navn) {
+      var t = typer[navn];
+      kropp.appendChild(rad([navn, tall(t.kall), tall(t.feil), tall(t.inn_tokens),
+        tall(t.ut_tokens), tall(t.varighet_ms_snitt), tall(t.varighet_ms_maks)]));
+    });
+
+    var kostnad = data.bruk.kostnad;
+    tekst(document.getElementById("kostnad"), kostnad.satt
+      ? "Kostnad i dag: " + kostnad.belop + " " + kostnad.valuta
+      : kostnad.merknad);
+
+    var stemmer = document.getElementById("stemmer-innhold");
+    stemmer.innerHTML = "";
+    Object.keys(data.stemmer).forEach(function (navn) {
+      var s = data.stemmer[navn];
+      var p = document.createElement("p");
+      tekst(p, (s.tittel || navn) + ": " + tall(s.antall) + " ekte stemmer" +
+        (s.simulerte_skjult ? ", " + tall(s.simulerte_skjult) + " simulerte holdt utenfor" : "") +
+        (s.simulert_antall ? ", " + tall(s.simulert_antall) + " simulerte talt med" : "") +
+        (s.talt ? " · talt" : " · ikke talt ennå"));
+      stemmer.appendChild(p);
+      var liste = document.createElement("ul");
+      (s.fordeling || []).forEach(function (alternativ) {
+        var li = document.createElement("li");
+        tekst(li, alternativ.tekst + ": " + Math.round((alternativ.andel || 0) * 100) + " % (" +
+          tall(alternativ.antall) + ")");
+        liste.appendChild(li);
+      });
+      if (liste.children.length) { stemmer.appendChild(liste); }
+    });
+
+    var vrier = document.getElementById("vrier-innhold");
+    vrier.innerHTML = "";
+    var valgt = data.vrier.valgt;
+    var p = document.createElement("p");
+    tekst(p, valgt && valgt.id ? "Valgt i dag: " + valgt.id + " (" + (valgt.tittel || "") + ")"
+      : "Ingen vri valgt for denne dagen.");
+    vrier.appendChild(p);
+    var q = document.createElement("p");
+    q.className = "merknad";
+    tekst(q, "Brukt i sesongen: " + tall((data.vrier.brukt || []).length) + " vrier.");
+    vrier.appendChild(q);
+  }
+
+  function hent() {
+    var nokkel = nokkelFelt.value.trim();
+    if (!nokkel) { tekst(statusFelt, "Skriv inn nøkkelen."); return; }
+    sessionStorage.setItem("middagskos-admin", nokkel);
+    var dato = datoFelt.value || iDag();
+    tekst(statusFelt, "Henter …");
+    fetch(api + "/admin?dato=" + encodeURIComponent(dato), { headers: { "x-admin-nokkel": nokkel } })
+      .then(function (svar) {
+        if (svar.status === 401) { throw new Error("Feil eller manglende nøkkel."); }
+        if (!svar.ok) { throw new Error("API-et svarte " + svar.status + "."); }
+        return svar.json();
+      })
+      .then(function (data) {
+        tegn(data);
+        innhold.classList.remove("skjult");
+        tekst(statusFelt, "Oppdatert for " + data.dato + ".");
+      })
+      .catch(function (feil) {
+        innhold.classList.add("skjult");
+        tekst(statusFelt, feil.message);
+      });
+  }
+
+  skjema.addEventListener("submit", function (hendelse) {
+    hendelse.preventDefault();
+    hent();
+  });
+
+  var lagret = sessionStorage.getItem("middagskos-admin");
+  if (lagret) { nokkelFelt.value = lagret; }
+  datoFelt.value = iDag();
+  if (lagret) { hent(); }
+})();
+</script>
+</body>
+</html>
