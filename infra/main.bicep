@@ -38,8 +38,11 @@ param maksInstanser int = 10
 @description('Kontaktadresse som sendes i User-Agent mot MET, Entur og SSB.')
 param kontakt string = ''
 
-@description('Eget domene for nettsiden, f.eks. «middagskos.no». Tomt til domenet er flyttet fra verktøyet.')
+@description('Eget domene for nettsiden, f.eks. «middagskos.no». Begge domenene under lages når den er satt.')
 param egetDomene string = ''
+
+@description('Koble også www.<egetDomene> til nettsiden. Slå av når egetDomene er et underdomene uten www.')
+param egetDomeneMedWww bool = true
 
 @description('Eksisterende Static Web App som nettsiden publiseres til. Malen oppretter ingen ny.')
 param nettsideNavn string = 'pozitiv-swa'
@@ -195,7 +198,10 @@ resource frontend 'Microsoft.Web/staticSites@2024-04-01' existing = {
 }
 
 // Eget domene settes først når verktøyet har flyttet til velg.middagskos.no (docs/DRIFT.md).
-resource domeneWww 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!empty(egetDomene)) {
+// Begge domenene nettsiden faktisk svarer på deklareres her, ikke bare det ene. En inkrementell utrulling
+// fjerner det den ikke kjenner, så et domene som bare er lagt inn for hånd ville forsvunnet ved neste kjøring.
+// www valideres med CNAME, rotdomenet med TXT-posten _dnsauth.
+resource domeneWww 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!empty(egetDomene) && egetDomeneMedWww) {
   parent: frontend
   name: 'www.${egetDomene}'
   properties: { validationMethod: 'cname-delegation' }
@@ -205,10 +211,11 @@ resource domeneApex 'Microsoft.Web/staticSites/customDomains@2024-04-01' = if (!
   parent: frontend
   name: egetDomene
   properties: { validationMethod: 'dns-txt-token' }
-  dependsOn: [ domeneWww ]
+  dependsOn: egetDomeneMedWww ? [ domeneWww ] : [] // SWA tar ett domene om gangen
 }
 
-var domeneOpphav = empty(egetDomene) ? [] : [ 'https://${egetDomene}', 'https://www.${egetDomene}' ]
+// CORS-opphavene utledes av samme verdi, så de ikke må legges inn for hånd på funksjonsappen.
+var domeneOpphav = empty(egetDomene) ? [] : (egetDomeneMedWww ? [ 'https://${egetDomene}', 'https://www.${egetDomene}' ] : [ 'https://${egetDomene}' ])
 
 // ---------------------------------------------------------------- Functions Flex Consumption
 

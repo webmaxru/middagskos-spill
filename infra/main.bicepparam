@@ -10,8 +10,10 @@ param maksInstanser = 10
 // Kontaktadresse i User-Agent mot MET, Entur og SSB.
 param kontakt = 'salnikov@gmail.com'
 
-// Tomt til verktøyet har flyttet til velg.middagskos.no og DNS er klart (docs/DRIFT.md).
-param egetDomene = ''
+// Spillet svarer på begge: middagskos.no og www.middagskos.no. Malen eier begge domenene og
+// CORS-opphavene, så de ikke legges inn for hånd på funksjonsappen.
+param egetDomene = 'middagskos.no'
+param egetDomeneMedWww = true
 
 // Static Web Appen som nettsiden publiseres til. Malen oppretter ingen ny: abonnementet er over
 // Free-taket paa 10 apper per abonnement. Se docs/DRIFT.md.
@@ -22,5 +24,6 @@ param nettsideNavn = 'pozitiv-swa'
 param foundryKontoNavn = 'proj-middagskos-resource'
 param foundryDeployment = 'dep-decision-1'
 
-// Sett til 'azure' når rolletildelingen på Foundry er på plass. 'mock' svarer uten nett.
-param kiLeverandor = 'mock'
+// 'azure' er satt 28.12.2026 og er det som gjelder i produksjon. Står det 'mock' her, ruller neste
+// utrulling appen tilbake til mock uten at noen ser det i what-if annet enn som en endring i app-innstillingene.
+param kiLeverandor = 'azure'

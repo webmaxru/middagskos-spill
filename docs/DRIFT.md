@@ -30,16 +30,16 @@ Ingen av stegene krever en hemmelighet i repoet, og ingen av dem oppretter e-pos
 
 ## Domenet middagskos.no
 
-Spillet skal bo på `middagskos.no`, men domenet er i dag verktøyets. Rekkefølgen som ikke slukker noen av sidene:
+Spillet svarer på `middagskos.no` og `www.middagskos.no`, og begge er i dag lagt inn på `pozitiv-swa`.
+`egetDomene = 'middagskos.no'` og `egetDomeneMedWww = true` i `infra/main.bicepparam` gjør at malen eier dem:
+den lager begge domenene og legger begge opphavene inn i CORS på funksjonsappen. Det som ble lagt inn for hånd
+28.12.2026 skal dermed ikke gjentas, og en inkrementell utrulling fjerner ikke det ene domenet fordi det andre
+står i malen.
 
-1. Verktøyet flyttes til `velg.middagskos.no`: nytt custom domain på verktøyets Static Web App, DNS-post i
-   Cloudflare, og først når det svarer, oppdateres verktøyets egne lenker og e-postmaler.
-2. Deretter fjernes apex og `www` fra verktøyets Static Web App, og `pozitiv-swa` tar dem.
-3. Til slutt settes `egetDomene = 'middagskos.no'` i `infra/main.bicepparam` og infrastrukturen rulles ut på nytt.
-
-Rekkefølgen betyr noe: legges apex på spillet før verktøyet har fått subdomenet, mister verktøyet adressen
-sin, og e-postlenkene i mandagsbrevet peker på feil sted. Domenearbeidet gjøres i den andre oppgaven
-(`velg.middagskos.no`), ikke her.
+Rekkefølgen som ble brukt, og som må brukes igjen om domenet skal flyttes: verktøyet først til
+`velg.middagskos.no` med DNS-post og egne lenker, og først når det svarer, apex og `www` over til spillet.
+Legges apex på spillet før verktøyet har fått subdomenet, mister verktøyet adressen sin, og e-postlenkene i
+mandagsbrevet peker på feil sted.
 
 ## Nettsiden: pozitiv-swa
 
@@ -49,6 +49,10 @@ utrullingen stopper på `InvalidSkuName`. Malen oppretter derfor ingen Static We
 stedet til `pozitiv-swa`, som er flyttet til `rg-middagskos`. Appen beholder navnet og standardadressen
 sin; `az staticwebapp show -n pozitiv-swa -g rg-middagskos --query defaultHostname -o tsv` gir den.
 Egne domener settes på samme app som før, gjennom `egetDomene` i `infra/main.bicepparam`.
+
+Selve appen er det eneste malen ikke kan lage: abonnementet er over Free-taket, så `pozitiv-swa` må finnes
+og være flyttet til `rg-middagskos` før utrullingen. Malen refererer den som `existing` og rører ikke navnet,
+standardadressen eller koblingen til et repo.
 
 Publiseringen skjer med deployment-tokenet, ikke ved å koble appen til repoet, fordi det er token-veien
 som er pålitelig. Tokenet hentes med `az staticwebapp secrets list -n pozitiv-swa -g rg-middagskos
