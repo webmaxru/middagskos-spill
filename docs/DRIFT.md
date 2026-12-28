@@ -16,14 +16,15 @@
    -g rg-middagskos --query properties.apiKey -o tsv`. Steg 2-skriptet gjør det selv.
 3. **Actions, General, Workflow permissions:** allow GitHub Actions to create and approve pull requests.
    apply-patch-arbeidsflyten trenger det for å åpne PR-en.
-4. **Infrastruktur først, med what-if.** Kjør `Infrastruktur` med `modus=what-if`, se at ingenting i
-   `rg-middagskos` slettes eller endres, og kjør så `create`. Det oppretter spillets lagring, plan,
-   funksjonsapp og identitet, og rolletildelingen på Foundry, ikke noe annet. Det oppretter ingen
-   Static Web App; nettsiden publiseres til den som finnes (se under). Deretter fyller du inn
-   `SPILL_FUNKSJONSAPP`, `SPILL_API_URL` og `SPILL_NETTSIDE_URL` fra utdataene, og SWA-tokenet fra
-   `pozitiv-swa`.
+4. **Infrastruktur først.** Kjør `Infrastruktur` med `modus=create`. Vil du se endringene først, kjør
+   `what-if` i stedet: den går grønn uten å lage noe, og det står i oppsummeringen hva den gjorde. Det
+   oppretter spillets lagring, plan, funksjonsapp og identitet, og rolletildelingen på Foundry, ikke noe
+   annet. Det oppretter ingen Static Web App; nettsiden publiseres til den som finnes (se under). Deretter
+   fyller du inn `SPILL_FUNKSJONSAPP`, `SPILL_API_URL` og `SPILL_NETTSIDE_URL` fra utdataene, og
+   SWA-tokenet fra `pozitiv-swa`.
 5. **Første pipeline:** `CI/CD` på main. Den kjører tester, deployer API, deployer nettsiden og sjekker
-   `/api/helse` og at nettsiden viser riktig commit.
+   `/api/helse` og at nettsiden viser riktig commit. Har den kjørt før infrastrukturen og variablene
+   fantes, kjør den på nytt etter steg 4; den stopper på første steg som mangler noe.
 
 Ingen av stegene krever en hemmelighet i repoet, og ingen av dem oppretter e-postressurser.
 
