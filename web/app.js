@@ -564,5 +564,45 @@
       });
   }
 
+  function meldPa(hendelse) {
+    hendelse.preventDefault();
+    var epost = document.getElementById("pamelding-epost");
+    var samtykke = document.getElementById("pamelding-samtykke");
+    var status = document.getElementById("pamelding-status");
+    if (!epost || !samtykke || !status) return;
+    if (!epost.value || !samtykke.checked) {
+      status.textContent = "Fyll inn adressen og kryss av for at du vil ha påminnelsen.";
+      return;
+    }
+    status.textContent = "Sender …";
+    fetch(API + "/paamelding", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ epost: epost.value, samtykke: true })
+    }).then(function (svar) {
+      return svar.json().then(function (data) { return { ok: svar.ok, data: data }; });
+    }).then(function (ut) {
+      if (!ut.ok || !ut.data.ok) {
+        tekst(status, ut.data.grunn || "Det gikk ikke. Prøv igjen om litt.");
+        return;
+      }
+      status.textContent = "Sjekk innboksen: vi har sendt deg en lenke du må trykke på for å bekrefte.";
+      epost.value = "";
+      samtykke.checked = false;
+    }).catch(function () {
+      status.textContent = "Det gikk ikke. Prøv igjen om litt.";
+    });
+  }
+
+  var pameldingTid = document.getElementById("pamelding-tid");
+  if (pameldingTid) {
+    fetch(API + "/dag").then(function (svar) { return svar.json(); }).then(function (data) {
+      if (data && data.paminnelse) pameldingTid.textContent = data.paminnelse;
+    }).catch(function () {});
+  }
+
+  var pameldingSkjema = document.getElementById("pamelding-skjema");
+  if (pameldingSkjema) { pameldingSkjema.addEventListener("submit", meldPa); }
+
   lastDagen();
 })();

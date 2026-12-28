@@ -18,7 +18,7 @@ from datetime import date
 logger = logging.getLogger(__name__)
 
 TABELL = "bruk"
-TYPER = ("modell", "vaer", "prisindeks", "ferje")
+TYPER = ("modell", "vaer", "prisindeks", "ferje", "epost")
 
 
 def registrer(lager, dato: date | None, type_: str, *, ok: bool = True, varighet_ms: int = 0,

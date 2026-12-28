@@ -103,3 +103,15 @@ def test_vrien_vises_naar_den_finnes():
     assert "data.vri" in js
     assert "vri.bevis" in js, "verdien som utloeste vrien skal vises"
     assert 'seksjon.hidden = true' in js, "dager uten vri skal se ut som foer"
+
+
+def test_pameldingen_spoer_om_samtykke():
+    """Samtykket skal krysses av, ikke antas, og skjemaet skal sende det med."""
+    html = _les("index.html")
+    assert 'id="pamelding-skjema"' in html
+    assert 'type="checkbox"' in html
+    assert 'type="email"' in html
+    js = _les("app.js")
+    assert "/paamelding" in js
+    assert "samtykke: true" in js
+    assert 'id="pamelding-tid"' in html
