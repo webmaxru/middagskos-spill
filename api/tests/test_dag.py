@@ -112,3 +112,32 @@ def test_ingen_personopplysninger_i_svaret(dag):
     tekst = str(dag)
     assert "klient-" not in tekst
     assert "@" not in tekst
+
+
+def test_bytte_av_leverandor_scorer_pa_nytt():
+    """Svarene fra mocken skal ikke gjenbrukes når leverandøren byttes.
+
+    Feilen som ble funnet i produksjon: cachenøkkelen så bare på dag og alternativ, så etter at
+    SPILL_KI_LEVERANDOR ble satt til azure ble mockens tall servert videre, og provenansen sa mock-1
+    mens helsesjekken sa azure.
+    """
+    from spill.klient import Svar
+
+    class Teller(MockKlient):
+        def __init__(self):
+            self.kall = 0
+
+        def vurder(self, tilstand, sporsmal):
+            self.kall += 1
+            return Svar({navn: 0.5 for navn in sporsmal}, "foundry-1")
+
+    lager = MinneLager()
+    tjeneste.lag_dagen(DATO, konfig_modul.Konfig(ki_leverandor="mock", lagringskonto=""),
+                       klient=MockKlient(), lager=lager)
+    ekte = Teller()
+    dag = tjeneste.lag_dagen(DATO, konfig_modul.Konfig(ki_leverandor="azure", lagringskonto=""),
+                             klient=ekte, lager=lager)
+    assert ekte.kall > 0, "mockens svar ble gjenbrukt etter at leverandøren ble byttet"
+    modell = [c for b in dag["beslutninger"] for a in b["alternativer"]
+              for c in a["provenans"]["causes"] if c["kind"] == "model"]
+    assert modell and all(c["deployment"] == "foundry-1" for c in modell)
