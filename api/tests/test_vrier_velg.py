@@ -83,8 +83,11 @@ def test_tilfeldig_vri_er_avgjort_av_datoen():
     assert not vrier.aktuell(vri, DATO, 6)
 
 
-def test_ingen_kandidat_gir_none():
-    assert vrier.velg(DATO, 1) is None, "ingen vri er skrevet for dag 1"
+def test_ingen_kandidat_gir_none(monkeypatch, tmp_path):
+    """Med tom vrimappe finnes det ingen kandidater, uansett hvor mange vrier innholdet har."""
+    monkeypatch.setattr(vrier, "MAPPE", tmp_path)
+    assert vrier.alle() == []
+    assert vrier.velg(DATO, 6, lager=MinneLager()) is None
 
 
 def test_som_json_har_det_siden_trenger():
@@ -99,8 +102,9 @@ def test_lag_dagen_har_vrien_med(konf, uten_nett):
     dag = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager)
     assert "vri" in dag
     vri = dag["vri"]
-    assert vri is not None, "dag 6 har en åpning som treffer"
+    assert vri is not None, "dag 6 har vrier som treffer"
     assert vri["id"].startswith("vri-")
+    assert vri["id"] in {v.get("id") for v in vrier.alle()}, "vrien skal komme fra innholdet"
     assert isinstance(vri["bevis"], list)
 
 
@@ -111,6 +115,8 @@ def test_lag_dagen_gir_samme_vri_to_ganger(konf, uten_nett):
     assert en["vri"]["id"] == to["vri"]["id"]
 
 
-def test_dag_uten_vri_har_null(konf, uten_nett):
+def test_dag_uten_vri_har_null(konf, uten_nett, monkeypatch, tmp_path):
+    """Uten vrier i det hele tatt skal dagen ha null, ikke en tom vri."""
+    monkeypatch.setattr(vrier, "MAPPE", tmp_path)
     dag = tjeneste.lag_dagen(date(2027, 3, 21), konf, klient=MockKlient(), lager=MinneLager())
     assert dag["vri"] is None
