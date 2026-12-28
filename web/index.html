@@ -16,7 +16,7 @@
   <p class="dato" id="dato">Palmesøndag 21. mars 2027</p>
 </header>
 
-<main>
+<main class="ramme">
   <section class="forklaring" aria-labelledby="forklaring-tittel">
     <h2 id="forklaring-tittel">Ni kvelder, tre valg hver kveld</h2>
     <p>I påskeuka 2027 dekker en familie i Molde bordet hver kveld, og du bestemmer tre ting: hva som
@@ -25,32 +25,38 @@
       middagen skrives klokka 19:00 fra det som vant.</p>
   </section>
 
-  <figure class="hero" id="hero-ramme">
-    <img src="bilder/hero.webp" width="900" height="600"
-         alt="Et dekket spisebord i en stue i Molde en regnvåt marskveld. Fem tallerkener, én lampe over bordet, og fjorden med lys i bakgrunnen."
-         fetchpriority="high">
-    <figcaption>Molde, en kveld i påskeuka. Fem tallerkener, fire som skal spise.</figcaption>
-  </figure>
+  <div class="kveld">
+    <section class="scene" aria-labelledby="aapning">
+      <h1 id="aapning">Bordet er dekket. Noen har satt fram en tallerken for mye.</h1>
+      <p class="replikk" id="replikk">«Skal ikke far settes på plass?» sier noen, og ingen svarer.</p>
+      <p class="fortelling" id="fortelling">Det er palmesøndag, og det regner på vinduene i Molde.</p>
+      <ul class="forhold" id="forhold" aria-label="Dagens virkelige forhold"></ul>
+    </section>
 
-  <section class="scene" aria-labelledby="aapning">
-    <h1 id="aapning">Bordet er dekket. Noen har satt fram en tallerken for mye.</h1>
-    <p class="replikk" id="replikk">«Skal ikke far settes på plass?» sier noen, og ingen svarer.</p>
-    <p class="fortelling" id="fortelling">Det er palmesøndag, og det regner på vinduene i Molde.</p>
-    <ul class="forhold" id="forhold" aria-label="Dagens virkelige forhold"></ul>
-  </section>
+    <figure class="bilde" id="hero-ramme">
+      <img src="bilder/hero.webp" width="900" height="600"
+           alt="Et dekket spisebord i en stue i Molde en regnvåt marskveld. Fem tallerkener, én lampe over bordet, og fjorden med lys i bakgrunnen."
+           fetchpriority="high">
+      <figcaption>Molde, en kveld i påskeuka. Fem tallerkener, fire som skal spise.</figcaption>
+    </figure>
 
-  <figure class="kveldsbilde" id="kveldsbilde-ramme" hidden>
-    <img id="kveldsbilde" src="" alt="" width="1200" height="800" decoding="async">
-  </figure>
+    <figure class="bilde" id="kveldsbilde-ramme" hidden>
+      <img id="kveldsbilde" src="" alt="" width="1200" height="800" decoding="async">
+    </figure>
+  </div>
 
   <section class="vri" id="vri" aria-labelledby="vri-tittel" hidden>
-    <p class="vri-merke">Kveldens vri</p>
-    <h2 id="vri-tittel"></h2>
-    <p class="vri-fortelling" id="vri-fortelling"></p>
-    <p class="vri-provenans" id="vri-provenans"></p>
-    <ul class="vri-bevis" id="vri-bevis" aria-label="Verdien som utløste vrien"></ul>
-    <p class="vri-sporsmal" id="vri-sporsmal"></p>
-    <ul class="vri-alternativer" id="vri-alternativer"></ul>
+    <div class="vri-tekst">
+      <p class="vri-merke">Kveldens vri</p>
+      <h2 id="vri-tittel"></h2>
+      <p class="vri-fortelling" id="vri-fortelling"></p>
+      <p class="vri-provenans" id="vri-provenans"></p>
+    </div>
+    <div class="vri-valg">
+      <ul class="vri-bevis" id="vri-bevis" aria-label="Verdien som utløste vrien"></ul>
+      <p class="vri-sporsmal" id="vri-sporsmal"></p>
+      <ul class="vri-alternativer" id="vri-alternativer"></ul>
+    </div>
   </section>
 
   <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -63,22 +69,27 @@
     <h2>Du har stemt i alle tre.</h2>
     <p>Middagen skrives klokka 19:00 fra det som vant. Du trenger ingen konto for å lese den.</p>
   </section>
+
   <section class="pamelding" id="pamelding" aria-labelledby="pamelding-tittel">
-    <h2 id="pamelding-tittel">Få en påminnelse hver kveld</h2>
-    <p>Ni kvelder, ett brev hver kveld klokka <span id="pamelding-tid">17:00</span>, med kveldens tre valg og en lenke. Du kan melde
-      deg av med én lenke, og vi sender ingenting etter påske.</p>
-    <p class="stengt" id="pamelding-stengt">Påminnelsen er ikke åpen ennå. Den åpner før påske, og da kan du melde deg på her.</p>
-    <form id="pamelding-skjema" novalidate hidden>
-      <label>E-postadresse
-        <input id="pamelding-epost" type="email" name="epost" autocomplete="email" required>
-      </label>
-      <label class="samtykke">
-        <input id="pamelding-samtykke" type="checkbox" name="samtykke" required>
-        <span>Jeg vil ha påminnelsen, og jeg kan melde meg av når som helst.</span>
-      </label>
-      <button type="submit">Meld meg på</button>
-    </form>
-    <p class="status" id="pamelding-status" role="status" aria-live="polite"></p>
+    <div class="pamelding-tekst">
+      <h2 id="pamelding-tittel">Få en påminnelse hver kveld</h2>
+      <p>Ni kvelder, ett brev hver kveld klokka <span id="pamelding-tid">17:00</span>, med kveldens tre valg og en lenke. Du kan melde
+        deg av med én lenke, og vi sender ingenting etter påske.</p>
+      <p class="stengt" id="pamelding-stengt">Påminnelsen er ikke åpen ennå. Den åpner før påske, og da kan du melde deg på her.</p>
+    </div>
+    <div class="pamelding-skjema">
+      <form id="pamelding-skjema" novalidate hidden>
+        <label>E-postadresse
+          <input id="pamelding-epost" type="email" name="epost" autocomplete="email" required>
+        </label>
+        <label class="samtykke">
+          <input id="pamelding-samtykke" type="checkbox" name="samtykke" required>
+          <span>Jeg vil ha påminnelsen, og jeg kan melde meg av når som helst.</span>
+        </label>
+        <button type="submit">Meld meg på</button>
+      </form>
+      <p class="status" id="pamelding-status" role="status" aria-live="polite"></p>
+    </div>
   </section>
 </main>
 
