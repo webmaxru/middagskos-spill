@@ -19,7 +19,7 @@ from datetime import date, datetime
 import azure.functions as func
 
 from spill import VERSJON, admin as admin_modul, konfig as konfig_modul, kontroll as kontroll_modul
-from spill import stemmer, tjeneste
+from spill import epost as epost_modul, stemmer, tjeneste
 from spill.lager import lag_lager
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
