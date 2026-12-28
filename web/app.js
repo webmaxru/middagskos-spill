@@ -5,11 +5,38 @@
   "use strict";
 
   var API = (window.SPILL_API || "").replace(/\/$/, "");
+  var TIDSGRENSE_MS = 12000;
   var KLIENT_NOKKEL = "middagskos.klient";
   var STEMME_NOKKEL = "middagskos.stemmer";
   var dag = null;
 
   function tekst(el, verdi) { el.textContent = verdi == null ? "" : String(verdi); }
+
+  // Uten en tidsgrense blir «Dekker bordet …» stående for alltid når API-et henger, og en stemmeknapp
+  // blir disabled for alltid når kallet henger. Alt går gjennom denne.
+  function hent(url, valg) {
+    valg = valg || {};
+    var kontroll = typeof AbortController === "function" ? new AbortController() : null;
+    if (kontroll) valg.signal = kontroll.signal;
+    var stopp = kontroll ? setTimeout(function () { kontroll.abort(); }, valg.tidsgrense || TIDSGRENSE_MS) : null;
+    function rydd() { if (stopp) clearTimeout(stopp); }
+    return fetch(url, valg).then(function (svar) { rydd(); return svar; },
+      function (feil) { rydd(); throw feil; });
+  }
+
+  // Nettleseren sier «Failed to fetch» på nettfeil og på CORS-avvisning. Ingen leser engelsk her.
+  function forklar(feil) {
+    if (!feil) return "Noe gikk galt.";
+    if (feil.name === "AbortError") return "Kjøkkenet brukte for lang tid på å svare.";
+    if (feil.name === "TypeError") return "Fikk ikke kontakt med kjøkkenet. Sjekk nettet og prøv igjen.";
+    return feil.message || "Noe gikk galt.";
+  }
+
+  // Skjermleser skal få høre at stemmen er registrert, ikke bare se fargen skifte.
+  function meld(nyTekst) {
+    var status = document.getElementById("status");
+    if (status) status.textContent = nyTekst || "";
+  }
 
   function tall(x) { return String(x).replace(".", ","); }
 
@@ -285,7 +312,9 @@
   function stem(beslutningId, alternativId, kort, knapp) {
     if (!dag) return;
     knapp.disabled = true;
-    fetch(API + "/stemme", {
+    meld("Sender stemmen …");
+    hent(API + "/stemme", {
+      tidsgrense: 15000,
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -312,41 +341,59 @@
           if (b) b.disabled = true;
         }
       });
+      meld("Stemmen din er registrert.");
       kanskjeAlleTre();
     }).catch(function (feil) {
       knapp.disabled = false;
-      visFeil(feil.message);
+      meld("");
+      visFeil(forklar(feil), function () { stem(beslutningId, alternativId, kort, knapp); });
     });
   }
 
   function kanskjeAlleTre() {
     if (!dag) return;
+    var alle = Array.isArray(dag.beslutninger) ? dag.beslutninger : [];
+    if (!alle.length) return;
     var mine = mineStemmer(dag.partisjon);
-    var antall = dag.beslutninger.filter(function (b) { return mine[b.id]; }).length;
-    if (antall >= dag.beslutninger.length) {
+    var antall = alle.filter(function (b) { return mine[b.id]; }).length;
+    if (antall >= alle.length) {
       var sete = document.getElementById("sete");
-      if (sete) sete.hidden = false;
+      if (sete) {
+        sete.hidden = false;
+        meld("Du har stemt i alle tre. Middagen skrives klokka 19:00.");
+      }
     }
   }
 
-  function visFeil(melding) {
+  function visFeil(melding, proevIgjen) {
     var gammel = document.querySelector(".feil");
     if (gammel) gammel.remove();
     var p = document.createElement("p");
     p.className = "feil";
     p.setAttribute("role", "alert");
     p.textContent = melding;
+    if (proevIgjen) {
+      var knapp = document.createElement("button");
+      knapp.type = "button";
+      knapp.className = "proev";
+      knapp.textContent = "Prøv igjen";
+      knapp.addEventListener("click", function () { p.remove(); proevIgjen(); });
+      p.appendChild(knapp);
+    }
     var hoved = document.getElementById("beslutninger");
     hoved.parentElement.insertBefore(p, hoved);
   }
 
   function tegn(data) {
     dag = data;
-    tekst(document.getElementById("dato"), data.dag.navn + " " + new Date(data.dato + "T12:00:00").getDate() +
+    var scene = data.scene || {};
+    var liste = Array.isArray(data.beslutninger) ? data.beslutninger : [];
+    var navn = data.dag && data.dag.navn ? data.dag.navn : "Middag";
+    tekst(document.getElementById("dato"), navn + " " + new Date(data.dato + "T12:00:00").getDate() +
       ". mars 2027");
-    if (data.scene.aapning) tekst(document.getElementById("aapning"), data.scene.aapning);
-    if (data.scene.replikk) tekst(document.getElementById("replikk"), data.scene.replikk);
-    if (data.scene.fortelling) tekst(document.getElementById("fortelling"), data.scene.fortelling);
+    if (scene.aapning) tekst(document.getElementById("aapning"), scene.aapning);
+    if (scene.replikk) tekst(document.getElementById("replikk"), scene.replikk);
+    if (scene.fortelling) tekst(document.getElementById("fortelling"), scene.fortelling);
 
     var forhold = document.getElementById("forhold");
     forhold.innerHTML = "";
@@ -364,21 +411,22 @@
 
     var beholder = document.getElementById("beslutninger");
     beholder.innerHTML = "";
-    if (!data.beslutninger.length) {
+    if (!liste.length) {
       var tom = document.createElement("p");
       tom.className = "laster";
       tom.textContent = "Denne kvelden er ikke skrevet ennå.";
       beholder.appendChild(tom);
     }
-    data.beslutninger.forEach(function (b) { beholder.appendChild(beslutningsKort(b)); });
+    liste.forEach(function (b) { beholder.appendChild(beslutningsKort(b)); });
 
     var motor = document.getElementById("motor");
-    var merknad = data.motor && data.motor.merknad ? " " + data.motor.merknad : "";
-    tekst(motor, "Motoren er Microsoft-Decision-1.1 i Foundry, deployment " + (data.motor.deployment || "") +
-      " (" + data.motor.modus + "). Hvert kort viser dataverdien, modellens spørsmål og stemmetallet." + merknad);
+    var motorData = data.motor || {};
+    var merknad = motorData.merknad ? " " + motorData.merknad : "";
+    tekst(motor, "Motoren er Microsoft-Decision-1.1 i Foundry, deployment " + (motorData.deployment || "") +
+      " (" + (motorData.modus || "ukjent") + "). Hvert kort viser dataverdien, modellens spørsmål og stemmetallet." + merknad);
 
     var krediteringer = [];
-    data.beslutninger.forEach(function (b) {
+    liste.forEach(function (b) {
       b.alternativer.forEach(function (a) {
         (a.provenans.credits || []).forEach(function (k) {
           if (krediteringer.indexOf(k) === -1) krediteringer.push(k);
@@ -396,19 +444,21 @@
     kanskjeAlleTre();
   }
 
-  fetch(API + "/dag")
-    .then(function (svar) {
-      if (!svar.ok) throw new Error("Bordet kunne ikke dekkes akkurat nå.");
-      return svar.json();
-    })
-    .then(tegn)
-    .catch(function (feil) {
-      var beholder = document.getElementById("beslutninger");
-      beholder.innerHTML = "";
-      var p = document.createElement("p");
-      p.className = "feil";
-      p.setAttribute("role", "alert");
-      p.textContent = feil.message + " Prøv igjen om litt.";
-      beholder.appendChild(p);
-    });
+  function lastDagen() {
+    var beholder = document.getElementById("beslutninger");
+    beholder.innerHTML = '<p class="laster" id="laster">Dekker bordet …</p>';
+    meld("");
+    hent(API + "/dag")
+      .then(function (svar) {
+        if (!svar.ok) throw new Error("Bordet kunne ikke dekkes akkurat nå.");
+        return svar.json();
+      })
+      .then(tegn)
+      .catch(function (feil) {
+        beholder.innerHTML = "";
+        visFeil(forklar(feil) + " Prøv igjen om litt.", lastDagen);
+      });
+  }
+
+  lastDagen();
 })();
