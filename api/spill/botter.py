@@ -37,12 +37,31 @@ def nonce(bot: str, dato: date, beslutning: str) -> str:
     return hashlib.sha256(f"nonce|{bot}|{dato.isoformat()}|{beslutning}".encode("utf-8")).hexdigest()[:32]
 
 
+KONTROLL = "kontroll"
+
+
+def stoppet(lager: Lager) -> bool:
+    """Har admin trykket stopp? Da skal en botterunde som kjoerer avslutte pent."""
+    try:
+        rad = lager.hent(KONTROLL, "botter", "stopp")
+    except Exception:
+        return False
+    return bool(rad and rad.get("stopp"))
+
+
 def driv(lager: Lager, konf, dato: date, antall: int = 10, naa=None) -> dict:
-    """Lar `antall` botter stemme i alle beslutningene for dagen."""
+    """Lar `antall` botter stemme i alle beslutningene for dagen.
+
+    Stopper hvis admin har trykket stopp, og skriver aldri noe som ikke er merket som simulert.
+    """
     dag = dager_modul.dagens(dato)
     beslutninger = dag.innhold.get("beslutninger") or []
     oppsummering = {"dato": dato.isoformat(), "botter": antall, "stemmer": 0, "gjentatt": 0, "avvist": 0}
+    oppsummering["stoppet"] = False
     for nummer in range(1, antall + 1):
+        if stoppet(lager):
+            oppsummering["stoppet"] = True
+            break
         bot = f"{nummer:04d}"
         for beslutning in beslutninger:
             valg = velg(bot, dato, beslutning)

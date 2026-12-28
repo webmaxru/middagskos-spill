@@ -105,7 +105,10 @@ def test_avklaringstid_er_halv_sju(dag):
 
 def test_motor_er_modell_med_mock(dag):
     assert dag["motor"]["modus"] == "modell"
-    assert dag["motor"]["deployment"]
+    # Leverandør og deployment er ikke offentlige: de ligger bare i admin-svaret.
+    assert "deployment" not in dag["motor"]
+    assert "navn" not in dag["motor"]
+    assert "Microsoft-Decision" not in str(dag)
 
 
 def test_ingen_personopplysninger_i_svaret(dag):
@@ -140,4 +143,7 @@ def test_bytte_av_leverandor_scorer_pa_nytt():
     assert ekte.kall > 0, "mockens svar ble gjenbrukt etter at leverandøren ble byttet"
     modell = [c for b in dag["beslutninger"] for a in b["alternativer"]
               for c in a["provenans"]["causes"] if c["kind"] == "model"]
-    assert modell and all(c["deployment"] == "foundry-1" for c in modell)
+    assert modell, "kortene skal ha modellarsaker"
+    # Hvilken motor som svarte er ikke i det offentlige svaret, saa det sjekkes i lagringen.
+    noekler = [rad.get("deployment") for rad in lager.skann("provenans", DATO.isoformat())]
+    assert "foundry-1" in noekler, "det nye svaret skal vaere bufret under den nye leverandoeren"

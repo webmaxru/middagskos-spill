@@ -12,7 +12,7 @@ from datetime import date, timedelta
 
 from . import data as data_modul
 from . import dager as dager_modul
-from . import bruk, husregler, konfig as konfig_modul, provenans, stemmer, vrier
+from . import bruk, husregler, konfig as konfig_modul, kontroll, provenans, stemmer, vrier
 from .klient import Beslutningsklient, ModellFeil, lag_klient
 from .lager import Lager, lag_lager
 
@@ -171,8 +171,9 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
     forhold = data_modul.hent_forhold(innhold, konf, lager=lager, dato=dato)
     vri = _velg_vri(dato, dag, forhold, lager)
 
-    motor = {"navn": "Microsoft-Decision-1.1", "deployment": konf.foundry_deployment,
-             "modus": "husregler", "merknad": ""}
+    # Leverandør og deployment står ikke her: dette er det besøkende kan hente. De samme
+    # opplysningene ligger i admin-svaret, der de er beviset på hvilken motor som svarte.
+    motor = {"modus": "husregler", "merknad": ""}
     brukt_modell = False
     brukt_husvekt = False
 
@@ -221,7 +222,8 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
             "avvist": _avviste_provenans(avviste, beslutning.get("alternativer") or [], husstand,
                                           beslutning["id"], dag.dato.isoformat()),
             "stemmer": {
-                "status": "talt" if talt else ("aapen" if stemmer.er_aapen(konf, dato, naa) else "skjult"),
+                "status": ("stengt" if kontroll.stengt(lager, dato)
+                           else ("talt" if talt else ("aapen" if stemmer.er_aapen(konf, dato, naa) else "skjult"))),
                 "aapner_kl": konf.stemmer_aapner,
                 "talt_kl": konf.stemmer_telles,
                 "antall": telling["antall"] if telling else None,

@@ -24,6 +24,10 @@
   .admin .merknad { color: #536172; font-size: .875rem; margin: .4rem 0 0; }
   .admin ul { margin: .3rem 0 0; padding-left: 1.1rem; }
   .admin .skjult { display: none; }
+  .admin .kontrollrad { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin: 0 0 .8rem; }
+  .admin .kontrollrad button { background: #2f3b4d; }
+  .admin .avkrysning { flex-direction: row; align-items: center; gap: .45rem; font-weight: 400; }
+  .admin .avkrysning input { min-height: 0; }
   .admin #dag-tekst { margin: 0 0 1.4rem; }
   .admin .tabellramme { overflow-x: auto; }
   .admin table { min-width: 32rem; }
@@ -74,6 +78,26 @@
     <section aria-labelledby="vrier">
       <h2 id="vrier">Vrier</h2>
       <div id="vrier-innhold"></div>
+    </section>
+
+    <section aria-labelledby="kontroller">
+      <h2 id="kontroller">Kontroller</h2>
+      <p class="merknad">Alt her krever nøkkelen, og alt tåler å kjøres om igjen. Botter skriver
+        bare simulerte stemmer, og de telles ikke med i det besøkende ser.</p>
+      <div class="kontrollrad">
+        <label>Antall botter
+          <input id="antall" type="number" min="1" max="50" value="10">
+        </label>
+        <button type="button" data-handling="start_botter">Start botter</button>
+        <button type="button" data-handling="stopp_botter">Stopp botter</button>
+      </div>
+      <div class="kontrollrad">
+        <button type="button" data-handling="steng">Steng stemmingen</button>
+        <button type="button" data-handling="opne">Åpne igjen</button>
+        <label class="avkrysning"><input id="tving" type="checkbox"> Tving nullstilling av en talt dag</label>
+        <button type="button" data-handling="nullstill">Nullstill dagen</button>
+      </div>
+      <p class="status" id="kontrollstatus" role="status" aria-live="polite"></p>
     </section>
   </div>
 </main>
@@ -174,7 +198,7 @@
     sessionStorage.setItem("middagskos-admin", nokkel);
     var dato = datoFelt.value || iDag();
     tekst(statusFelt, "Henter …");
-    fetch(api + "/admin?dato=" + encodeURIComponent(dato), { headers: { "x-admin-nokkel": nokkel } })
+    fetch(api + "/bakrom?dato=" + encodeURIComponent(dato), { headers: { "x-admin-nokkel": nokkel } })
       .then(function (svar) {
         if (svar.status === 401) { throw new Error("Feil eller manglende nøkkel."); }
         if (!svar.ok) { throw new Error("API-et svarte " + svar.status + "."); }
@@ -190,6 +214,45 @@
         tekst(statusFelt, feil.message);
       });
   }
+
+  function utfor(handling) {
+    var nokkel = nokkelFelt.value.trim();
+    if (!nokkel) { tekst(document.getElementById("kontrollstatus"), "Skriv inn nøkkelen først."); return; }
+    var kropp = { handling: handling };
+    if (handling === "start_botter") {
+      kropp.antall = Number(document.getElementById("antall").value || 10);
+    }
+    if (handling === "nullstill") {
+      kropp.tving = document.getElementById("tving").checked;
+    }
+    var felt = document.getElementById("kontrollstatus");
+    tekst(felt, "Kjører " + handling + " …");
+    fetch(api + "/bakrom?dato=" + encodeURIComponent(datoFelt.value || iDag()), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-nokkel": nokkel },
+      body: JSON.stringify(kropp)
+    }).then(function (svar) {
+      if (svar.status === 401) { throw new Error("Feil eller manglende nøkkel."); }
+      return svar.json().then(function (data) { return { ok: svar.ok, data: data }; });
+    }).then(function (ut) {
+      var d = ut.data;
+      var melding = d.ok ? "Utført: " + d.handling : "Nektet: " + (d.grunn || d.feil || "ukjent grunn");
+      if (d.slettet) {
+        melding += " (slettet " + Object.keys(d.slettet).map(function (k) {
+          return k + ": " + d.slettet[k];
+        }).join(", ") + ")";
+      }
+      if (d.stemmer !== undefined) { melding += " (" + d.stemmer + " stemmer, " + d.avvist + " avvist)"; }
+      tekst(felt, melding);
+      hent();
+    }).catch(function (feil) {
+      tekst(felt, feil.message);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("button[data-handling]"), function (knapp) {
+    knapp.addEventListener("click", function () { utfor(knapp.getAttribute("data-handling")); });
+  });
 
   skjema.addEventListener("submit", function (hendelse) {
     hendelse.preventDefault();

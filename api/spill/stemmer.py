@@ -47,6 +47,10 @@ def stem(lager: Lager, konf, dato: date, beslutning: str, alternativ: str,
     """Legger en stemme. `simulert` merker raden, så en bot aldri kan forveksles med et menneske."""
     if not er_aapen(konf, dato, naa):
         raise StemmeFeil("Stemmingen åpner klokka " + konf.stemmer_aapner, 409)
+    from . import kontroll  # importert her, siden kontroll selv bruker stemmer
+
+    if kontroll.stengt(lager, dato):
+        raise StemmeFeil("Stemmingen er stengt for i kveld", 409)
     if er_talt(konf, dato, naa):
         raise StemmeFeil("Stemmingen er talt", 409)
     if alternativ not in gyldige:
