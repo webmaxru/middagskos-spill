@@ -10,7 +10,7 @@ Det deler modellen, ikke infrastrukturen.
 | Lagringskonto | `spillprod<suffiks>` | Blob for innhold og pakke, tabeller for stemmer og provenans |
 | Administrert identitet | `spill-prod-id` | Brukes av funksjonsappen, ingen nøkler |
 | Funksjonsapp | `spill-prod-api-<suffiks>` | Flex Consumption, Python 3.12, 512 MB, maks 10 instanser |
-| Static Web App | `spill-prod-web` | Free |
+| Static Web App | `pozitiv-swa` (fra før) | Publiseres med deployment-token; malen oppretter ingen app |
 | Tabeller | `stemmer`, `provenans`, `idempotens`, `dagsstatus` | Egne tabeller, ikke verktøyets |
 
 ## Dette deles, og dette skal ikke dupliseres
