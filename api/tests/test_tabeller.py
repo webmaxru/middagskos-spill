@@ -200,6 +200,27 @@ def test_en_tabell_som_ikke_kunne_opprettes_proeves_igjen(falsk, monkeypatch):
     assert len(kall) == 2
 
 
+def test_en_lesing_oppretter_ikke_tabellen(falsk):
+    """En lesing oppretter ingenting. 29. desember tok nettopp det ned prøvedagen."""
+    lager = TabellLager("testkonto")
+    assert lager.skann("stemmer", "2026-12-28") == []
+    assert "stemmer" not in falsk.tabeller
+
+
+def test_nekta_oppretting_stopper_ikke_en_tabell_som_finnes(falsk, monkeypatch):
+    """Tabellen finnes, men identiteten får ikke opprette tabeller: lesing og skriving skal virke."""
+    falsk.opprett("provenans")
+
+    def nekta(navn: str) -> None:
+        raise PermissionError("nekter")
+
+    monkeypatch.setattr(falsk, "opprett", nekta)
+    lager = TabellLager("testkonto")
+    lager.sett("provenans", "2026-12-29", "score:azure:middag:laksegryte", {"svar": 1})
+    assert lager.hent("provenans", "2026-12-29", "score:azure:middag:laksegryte") == {"svar": 1}
+    assert lager.skann("provenans", "2026-12-29")[0]["svar"] == 1
+
+
 # ---------------------------------------------------------------- påmeldingen, ende til ende
 
 
@@ -291,3 +312,69 @@ def test_tabellisten_i_denne_testen_er_oppdatert():
     """Listen over tabeller skal følge koden, ellers mister testen over noe av synet."""
     assert _tabeller_i_koden() == set(TABELLER), (
         "En tabell er lagt til eller fjernet i koden: oppdater TABELLER her og infra/main.bicep.")
+
+
+# ---------------------------------------------------------------- prøvedagen utenfor sesongen
+
+
+@pytest.fixture()
+def provedag(falsk, monkeypatch):
+    """Funksjonsappen mot en tabelltjeneste der alle tabellene finnes fra før, som etter en
+    Infra-kjøring. Klokka står stille 29. desember 2026, altså utenfor sesongen."""
+    import function_app
+    from spill import tjeneste
+
+    for tabell in TABELLER:
+        falsk.opprett(tabell)
+
+    for navn in ("SPILL_KI_LEVERANDOR", "SPILL_EPOST_ENDPOINT", "SPILL_EPOST_AVSENDER",
+                 "SPILL_EPOST_HEMMELIGHET"):
+        monkeypatch.delenv(navn, raising=False)
+    monkeypatch.setenv("SPILL_LAGRING_KONTO", "testkonto")
+
+    lager = TabellLager("testkonto")
+    monkeypatch.setattr(function_app, "lag_lager", lambda konf: lager)
+    monkeypatch.setattr(tjeneste, "lag_lager", lambda konf: lager)
+    # Ingen kall til MET, SSB eller Entur: prøvedagen skal bygges uten nett.
+    monkeypatch.setattr(tjeneste.data_modul, "hent_forhold",
+                        lambda dag, konf, lager=None, dato=None: {})
+    monkeypatch.setattr(konfig_modul, "naa",
+                        lambda: datetime(2026, 12, 29, 12, 0, tzinfo=konfig_modul.TIDSSONE))
+    return {"lager": lager, "falsk": falsk, "funksjoner": function_app}
+
+
+def test_provedagen_svarer_for_og_etter_sesongen(provedag):
+    """Utenfor sesongen er svaret dag 1 bygget mot den datoen som ble spurt om, ikke en 500."""
+    for dato in ("2026-12-29", "2027-04-02"):
+        svar = provedag["funksjoner"].dag(_get({"dato": dato}))
+        assert svar.status_code == 200, _tekst(svar)
+        kropp = json.loads(_tekst(svar))
+        assert kropp["prove"] is True
+        assert kropp["dato"] == "2027-03-21"
+        assert kropp["partisjon"] == dato
+        assert [b["id"] for b in kropp["beslutninger"]] == ["middag", "plass", "replikk"]
+        assert kropp["motor"]["modus"] == "modell"
+
+
+def test_provedagen_leser_ikke_med_oppretting(provedag, monkeypatch):
+    """Feilen 29. desember: identiteten fikk ikke opprette tabeller, og da døde hver lesing.
+
+    Tabellene finnes fra før. Da skal verken en kald dag (som må skrive provenans) eller en talt
+    dag (som må lese stemmene) be tjenesten om å opprette noe.
+    """
+    def nekta(navn: str) -> None:
+        raise PermissionError("denne identiteten får ikke opprette tabeller")
+
+    monkeypatch.setattr(provedag["falsk"], "opprett", nekta)
+
+    dag = provedag["funksjoner"].dag(_get({"dato": "2026-12-29"}))
+    assert dag.status_code == 200, _tekst(dag)
+
+    talt = provedag["funksjoner"].telling(_get({"dato": "2026-12-28"}))
+    assert talt.status_code == 200, _tekst(talt)
+    assert json.loads(_tekst(talt))["status"] == "talt"
+
+    # Sesongen selv går samme vei: 21. mars er en kald dag, og den skal virke uten oppretting.
+    sesong = provedag["funksjoner"].dag(_get({"dato": "2027-03-21"}))
+    assert sesong.status_code == 200, _tekst(sesong)
+    assert json.loads(_tekst(sesong))["prove"] is False
