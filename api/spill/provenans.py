@@ -51,9 +51,10 @@ def datakilde(tjeneste: str, verdi, enhet: str, sett: str, effekt: str, regel: s
 def modellarsak(sporsmal: str, type_: str, sannsynlighet: float, deployment: str,
                 kriterier: list[str] | None = None) -> dict:
     skala = len(kriterier) if kriterier else 1
+    # «deployment» står bevisst ikke her: dette er offentlig JSON, og hvilken motor som svarte
+    # er bare admin sitt bevis. Spørsmålet, svaret og båndet er det besøkende skal kunne se.
     aarsak = {
         "kind": "model",
-        "deployment": deployment,
         "question": sporsmal,
         "type": type_,
         "probability": round(float(sannsynlighet), 3),

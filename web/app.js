@@ -417,6 +417,29 @@
       .catch(function () { if (dag) foelgTellingen(dag); });
   }
 
+  function visKveldsbilde(data) {
+    var ramme = document.getElementById("kveldsbilde-ramme");
+    var bilde = document.getElementById("kveldsbilde");
+    var nummer = data.dag && data.dag.nr ? Number(data.dag.nr) : 0;
+    var hero = document.getElementById("hero-ramme");
+    if (!ramme || !bilde || !(nummer >= 1 && nummer <= 9)) {
+      // Uten et bilde for kvelden staar det faste bildet over forklaringen.
+      if (ramme) { ramme.hidden = true; }
+      if (hero) { hero.hidden = false; }
+      return;
+    }
+    if (hero) { hero.hidden = true; }
+    var sted = (data.scene && data.scene.sted) || "Molde";
+    bilde.onerror = function () {
+      // Mangler bildet for kvelden, staar det faste bildet i stedet for et brukket ikon.
+      ramme.hidden = true;
+      if (hero) { hero.hidden = false; }
+    };
+    bilde.src = "bilder/kveld-" + nummer + ".webp";
+    bilde.alt = "Kvelden " + nummer + " i påskeuka, fra huset i " + sted + ".";
+    ramme.hidden = false;
+  }
+
   function visVri(data) {
     var seksjon = document.getElementById("vri");
     var vri = data.vri;
@@ -486,6 +509,7 @@
       forhold.appendChild(li);
     });
 
+    visKveldsbilde(data);
     visVri(data);
 
     var beholder = document.getElementById("beslutninger");

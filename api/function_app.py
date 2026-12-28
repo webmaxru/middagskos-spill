@@ -18,7 +18,8 @@ from datetime import date, datetime
 
 import azure.functions as func
 
-from spill import VERSJON, admin as admin_modul, konfig as konfig_modul, stemmer, tjeneste
+from spill import VERSJON, admin as admin_modul, konfig as konfig_modul, kontroll as kontroll_modul
+from spill import stemmer, tjeneste
 from spill.lager import lag_lager
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
@@ -43,11 +44,10 @@ def _dato(req: func.HttpRequest) -> date:
 @app.route(route="helse", methods=["GET"])
 def helse(req: func.HttpRequest) -> func.HttpResponse:
     konf = konfig_modul.fra_miljo()
+    # Bare det som trengs for aa se at appen lever. Leverandoer og deployment er ikke offentlig.
     return _svar({
         "status": "ok",
         "versjon": VERSJON,
-        "motor": {"leverandor": konf.ki_leverandor, "deployment": konf.foundry_deployment,
-                  "modell": "Microsoft-Decision-1.1"},
         "lagring": "tabell" if konf.lagringskonto else "minne",
     })
 
@@ -115,16 +115,32 @@ def telling(req: func.HttpRequest) -> func.HttpResponse:
     return _svar({"status": "talt", "dato": dato.isoformat(), "beslutninger": ut}, 200, maks_alder=30)
 
 
-@app.route(route="admin", methods=["GET"])
-def admin(req: func.HttpRequest) -> func.HttpResponse:
-    """Tallene bak spillet. Krever nøkkelen i SPILL_ADMIN_NOKKEL, ellers 401."""
+@app.route(route="bakrom", methods=["GET", "POST"])
+def bakrom(req: func.HttpRequest) -> func.HttpResponse:
+    """Tallene og kontrollene bak spillet. Krever nøkkelen i SPILL_ADMIN_NOKKEL, ellers 401.
+
+    Stien heter «bakrom» fordi Azure Functions bruker /admin selv, og en funksjon på den ruten
+    blir skygget av vertens egen administrasjon.
+    """
     konf = konfig_modul.fra_miljo()
     try:
         dato = _dato(req)
     except ValueError:
         return _svar({"feil": "Ugyldig dato."}, 400)
     lager = lag_lager(konf)
-    kode, kropp = admin_modul.svar(lager, konf, dato, req.headers.get("x-admin-nokkel"))
+    nokkel = req.headers.get("x-admin-nokkel")
+
+    if req.method == "POST":
+        try:
+            kropp = req.get_json()
+        except ValueError:
+            kropp = None
+        if not isinstance(kropp, dict):
+            return _svar({"feil": "Ugyldig JSON."}, 400)
+        kode, svar = kontroll_modul.utfor(lager, konf, dato, nokkel, kropp)
+        return _svar(svar, kode)
+
+    kode, kropp = admin_modul.svar(lager, konf, dato, nokkel)
     return _svar(kropp, kode)
 
 

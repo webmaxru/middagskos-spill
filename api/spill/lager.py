@@ -39,7 +39,10 @@ class Lager:
     def sett(self, tabell: str, pk: str, rk: str, data: dict) -> None:
         raise NotImplementedError
 
-    def skann(self, tabell: str, pk: str) -> list[dict]:
+    def skann(self, tabell: str, pk: str, med_nokler: bool = False) -> list[dict]:
+        raise NotImplementedError
+
+    def slett(self, tabell: str, pk: str, rk: str) -> None:
         raise NotImplementedError
 
 
@@ -57,9 +60,20 @@ class MinneLager(Lager):
         with self._laas:
             self._data[(tabell, pk, rk)] = dict(data)
 
-    def skann(self, tabell: str, pk: str) -> list[dict]:
+    def skann(self, tabell: str, pk: str, med_nokler: bool = False) -> list[dict]:
         with self._laas:
-            return [dict(v) for (t, p, _rk), v in self._data.items() if t == tabell and p == pk]
+            rader = []
+            for (t, p, rk), v in self._data.items():
+                if t == tabell and p == pk:
+                    rad = dict(v)
+                    if med_nokler:
+                        rad["_rk"] = rk
+                    rader.append(rad)
+            return rader
+
+    def slett(self, tabell: str, pk: str, rk: str) -> None:
+        with self._laas:
+            self._data.pop((tabell, pk, rk), None)
 
 
 class TabellLager(Lager):
@@ -108,13 +122,25 @@ class TabellLager(Lager):
         entitet["RowKey"] = rk
         self._klient(tabell).upsert_entity(entitet)
 
-    def skann(self, tabell: str, pk: str) -> list[dict]:
+    def skann(self, tabell: str, pk: str, med_nokler: bool = False) -> list[dict]:
         spoersmaal = f"PartitionKey eq '{pk}'"
         rader = []
         for entitet in self._klient(tabell).query_entities(spoersmaal):
-            rader.append({k: fra_tabell(v) for k, v in entitet.items()
-                          if k not in ("PartitionKey", "RowKey", "Timestamp", "etag")})
+            rad = {k: fra_tabell(v) for k, v in entitet.items()
+                   if k not in ("PartitionKey", "RowKey", "Timestamp", "etag")}
+            if med_nokler:
+                rad["_rk"] = entitet.get("RowKey")
+            rader.append(rad)
         return rader
+
+    def slett(self, tabell: str, pk: str, rk: str) -> None:
+        """Sletter en rad. En rad som ikke finnes er ikke en feil, saa sletting kan kjoeres om igjen."""
+        from azure.core.exceptions import ResourceNotFoundError
+
+        try:
+            self._klient(tabell).delete_entity(partition_key=pk, row_key=rk)
+        except ResourceNotFoundError:
+            return
 
 
 _lager: Lager | None = None
