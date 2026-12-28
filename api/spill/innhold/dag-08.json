@@ -3,7 +3,7 @@
   "dato": "2027-03-28",
   "scene": {
     "aapning": "Nå er det bare vi igjen, og det er én ting ingen har sagt.",
-    "replikk": "«Kvifor sa du ikkje at han skulle kome?»",
+    "replikk": "«Hvorfor sa du ikke at han skulle komme?»",
     "fortelling": "Første påskedag, og naboene er gått. Han blir til i morgen. Det som har ligget under hele uka, ligger nå på bordet mellom fem tallerkener: at det var mor som ba ham komme, og at ingen andre fikk vite det. Det er ikke et mysterium lenger, bare et spørsmål om noen sier det.",
     "tid": "19:00",
     "sted": "Molde"
@@ -122,11 +122,11 @@
       "id": "replikk",
       "type": "replikk",
       "tittel": "Blir sannheten sagt?",
-      "sporsmal": "«Kvifor sa du ikkje at han skulle kome?» Spørsmålet er stilt, og alle venter.",
+      "sporsmal": "«Hvorfor sa du ikke at han skulle komme?» Spørsmålet er stilt, og alle venter.",
       "alternativer": [
         {
           "id": "mor_svarer",
-          "tekst": "Mor svarer: «Fordi eg ikkje visste om eg turde.»",
+          "tekst": "Mor svarer: «Fordi jeg ikke visste om jeg turde.»",
           "konsekvens": "Det er første gang noen sier noe som ikke er pent, og det holder.",
           "retning": "snakk_om_det",
           "datakobling": [
@@ -144,7 +144,7 @@
         },
         {
           "id": "han_svarer",
-          "tekst": "Han svarer selv: «Eg ba om å få kome.»",
+          "tekst": "Han svarer selv: «Jeg ba om å få komme.»",
           "konsekvens": "Da er det ikke mors hemmelighet lenger, men hans.",
           "retning": "inviter"
         }

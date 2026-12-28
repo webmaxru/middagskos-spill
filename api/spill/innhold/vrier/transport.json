@@ -17,7 +17,7 @@
         { "tjeneste": "ferje", "effekt": "ferja går tidligere enn rutetabellen" }
       ]
     },
-    "fortelling": "Ferja går tidlegare enn rutetabellen seier, og det står på oppslaget i hamna. Det er ikkje mange minutt, men det er nok.",
+    "fortelling": "Ferja går tidligere enn rutetabellen sier, og det står på oppslaget i havna. Det er ikke mange minutter, men det er nok.",
     "provenans": "Vrien kom fordi ferja går tidligere enn rutetabellen.",
     "neste": ["vri-transport-008"]
   },
@@ -37,7 +37,7 @@
         { "id": "buss", "tekst": "Vi tar bussen", "konsekvens": "Det tar en time, og det går.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Bilen vil ikkje starte, og det er ikkje batteriet. Det er stille under panseret, og nøkkelen har vore vridd fleire gonger.",
+    "fortelling": "Bilen vil ikke starte, og det er ikke batteriet. Det er stille under panseret, og nøkkelen har vært vridd flere ganger.",
     "provenans": "Bilen stoppet, og kvelden måtte finne en vei ut.",
     "neste": []
   },
@@ -79,7 +79,7 @@
         { "id": "dropp", "tekst": "Vi dropper turen", "konsekvens": "Det blir en middag av det vi har.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Elbilen står med tomt batteri, og laderen er oppteken av naboens bil. Det er ikkje langt til butikken, men det er langt nok.",
+    "fortelling": "Elbilen står med tomt batteri, og laderen er opptatt av naboens bil. Det er ikke langt til butikken, men det er langt nok.",
     "provenans": "Elbilen var ikke ladet, og kvelden fikk et praktisk spørsmål.",
     "neste": []
   },
@@ -102,7 +102,7 @@
         { "tjeneste": "vaer", "effekt": "det er meldt snø, og bilen står på sommerdekk" }
       ]
     },
-    "fortelling": "Det er meldt snø, og bilen står på sommerdekk. Verkstedet har time, men ikkje før over påske.",
+    "fortelling": "Det er meldt snø, og bilen står på sommerdekk. Verkstedet har time, men ikke før over påske.",
     "provenans": "Vrien kom fordi det er meldt snø, og bilen står på sommerdekk.",
     "neste": []
   },
@@ -122,7 +122,7 @@
         { "id": "buss", "tekst": "Vi tar buss", "konsekvens": "Det tar tid, og det koster mindre.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Bompengane har gått opp, og det merkest på kontoen. Det er ein omveg som er gratis, men han tar lenger tid.",
+    "fortelling": "Bompengene har gått opp, og det merkes på kontoen. Det er en omvei som er gratis, men den tar lenger tid.",
     "provenans": "Bompengene gikk opp, og kvelden fikk et regnestykke.",
     "neste": []
   },
@@ -141,7 +141,7 @@
         { "id": "heim", "tekst": "Vi drar hjem igjen", "konsekvens": "Det blir ingen reise i dag.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Toget er forsinka med ein time, og det står på tavla utan forklaring. Den som skal reise, står på perrongen med bagen.",
+    "fortelling": "Toget er forsinket med en time, og det står på tavla uten forklaring. Den som skal reise, står på perrongen med bagen.",
     "provenans": "Vrien er en åpning i historien: toget var forsinket da det skulle gå.",
     "neste": []
   },
@@ -163,7 +163,7 @@
         { "tjeneste": "ferje", "effekt": "ferja går om tjue minutter" }
       ]
     },
-    "fortelling": "Han må rekke ferja, og det er tjue minutt til ho går. Bagen står i gangen, og ingen har teke nøklane.",
+    "fortelling": "Han må rekke ferja, og det er tjue minutter til den går. Bagen står i gangen, og ingen har tatt nøklene.",
     "provenans": "Vrien kom fordi ferja går om tjue minutter.",
     "neste": []
   },
@@ -183,7 +183,7 @@
         { "id": "ignorer", "tekst": "Vi lar den ligge", "konsekvens": "Det blir en purring, og et større beløp.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det ligg ei parkeringsbot under viskaren, og ho er skriven i dag. Ingen hugsar å ha stått feil, men lappen ligg der.",
+    "fortelling": "Det ligger en parkeringsbot under viskeren, og den er skrevet i dag. Ingen husker å ha stått feil, men lappen ligger der.",
     "provenans": "Boten lå på ruta, og kvelden måtte forholde seg til den.",
     "neste": []
   },
@@ -202,7 +202,7 @@
         { "id": "slange", "tekst": "Vi kjøper ny slange", "konsekvens": "Det koster lite, og det tar en dag.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Sykkelen er punktert, og det er den einaste som er rask nok til butikken. Pumpa ligg i boden, og lappen ligg i dekkjet.",
+    "fortelling": "Sykkelen er punktert, og det er den eneste som er rask nok til butikken. Pumpa ligger i boden, og lappen ligger i dekket.",
     "provenans": "Vrien er en åpning i historien: dekket var flatt da sykkelen ble hentet.",
     "neste": []
   },
@@ -224,7 +224,7 @@
         { "tjeneste": "vaer", "effekt": "det er meldt dårlig vær over fjellet" }
       ]
     },
-    "fortelling": "Tunnelen er stengt etter eit ras, og det står på skilta at ein må køyre om fjellet. Det er meldt dårleg vêr over fjellet.",
+    "fortelling": "Tunnelen er stengt etter et ras, og det står på skiltene at en må kjøre om fjellet. Det er meldt dårlig vær over fjellet.",
     "provenans": "Vrien kom fordi været stengte tunnelen.",
     "neste": []
   },
@@ -244,7 +244,7 @@
         { "id": "buss", "tekst": "De tar buss", "konsekvens": "Det blir en lang reise med bytte.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Nokon skal fly frå Årø tidleg i morgon, og det er ingen buss som går så tidleg. Bilen står i garasjen.",
+    "fortelling": "Noen skal fly fra Årø tidlig i morgen, og det er ingen buss som går så tidlig. Bilen står i garasjen.",
     "provenans": "Flyet gikk tidlig, og noen måtte kjøre.",
     "neste": []
   },
@@ -266,7 +266,7 @@
         { "tjeneste": "vaer", "effekt": "det er stille vær på fjorden" }
       ]
     },
-    "fortelling": "Båten ligg klar ved brygga, og det er stille på fjorden. Det er lenge sidan nokon har teke han ut.",
+    "fortelling": "Båten ligger klar ved brygga, og det er stille på fjorden. Det er lenge siden noen har tatt den ut.",
     "provenans": "Vrien kom fordi det er stille vær på fjorden.",
     "neste": []
   },
@@ -289,7 +289,7 @@
         { "tjeneste": "prisindeks", "effekt": "drivstoffprisen har steget siden i går" }
       ]
     },
-    "fortelling": "Drivstoffet er dyrare i dag enn i går, og det står på pumpeprisen. Bilen er nesten tom, og turen er planlagt.",
+    "fortelling": "Drivstoffet er dyrere i dag enn i går, og det står på pumpeprisen. Bilen er nesten tom, og turen er planlagt.",
     "provenans": "Vrien kom fordi drivstoffprisen har steget.",
     "neste": []
   },
@@ -308,7 +308,7 @@
         { "id": "seinare", "tekst": "Vi tar ham med senere", "konsekvens": "Det blir en tur senere, og en forklaring.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Naboen står ved bilen når nokon skal køyre, og han skal same vei. Han spør ikkje, men han står der med jakka på.",
+    "fortelling": "Naboen står ved bilen når noen skal kjøre, og han skal samme vei. Han spør ikke, men han står der med jakka på.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
     "neste": []
   },
@@ -330,7 +330,7 @@
         { "tjeneste": "ferje", "effekt": "det er kø til ferja i påsken" }
       ]
     },
-    "fortelling": "Det er kø til ferja, og det står bilar heilt opp i bakken. Det er påske, og alle skal same vei.",
+    "fortelling": "Det er kø til ferja, og det står biler helt opp i bakken. Det er påske, og alle skal samme vei.",
     "provenans": "Vrien kom fordi det er kø til ferja.",
     "neste": []
   },
@@ -349,7 +349,7 @@
         { "id": "lan", "tekst": "Vi låner et kort", "konsekvens": "Det blir en løsning som varer i dag.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Busskortet har gått ut, og det står på skjermen når kortet blir dradd. Sjåføren ser på det og ventar.",
+    "fortelling": "Busskortet har gått ut, og det står på skjermen når kortet blir dradd. Sjåføren ser på det og venter.",
     "provenans": "Vrien er en åpning i historien: kortet gikk ut i går.",
     "neste": []
   },
@@ -371,7 +371,7 @@
         { "tjeneste": "vaer", "effekt": "et ras har stengt veien" }
       ]
     },
-    "fortelling": "Veien er stengt av eit ras, og det står på vegvesenets sider at det kan ta fleire timar. Naboane skal komme om ein time.",
+    "fortelling": "Veien er stengt av et ras, og det står på vegvesenets sider at det kan ta flere timer. Naboene skal komme om en time.",
     "provenans": "Vrien kom fordi et ras stengte veien.",
     "neste": []
   },
@@ -390,7 +390,7 @@
         { "id": "ring", "tekst": "Vi ringer igjen", "konsekvens": "Det viser seg at de har glemt turen.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Taxien er bestilt, men han kjem ikkje. Det er ti minutt over tida, og telefonen ligg på bordet utan svar.",
+    "fortelling": "Taxien er bestilt, men den kommer ikke. Det er ti minutter over tida, og telefonen ligger på bordet uten svar.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -409,7 +409,7 @@
         { "id": "kjor", "tekst": "Vi kjører ham selv", "konsekvens": "Det blir en tur og en samtale.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Han vil låne bilen eit par timar, og han spør roleg. Bilen står i garasjen, og nøklane heng i gangen.",
+    "fortelling": "Han vil låne bilen et par timer, og han spør rolig. Bilen står i garasjen, og nøklene henger i gangen.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
     "neste": []
   }

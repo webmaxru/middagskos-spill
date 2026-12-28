@@ -14,7 +14,7 @@
         { "id": "ring", "tekst": "Vi ringer legen først", "konsekvens": "Det blir en telefon før noen åpner noe.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Prøvesvara frå fastlegen har kome i posten, og konvolutten ligg på benken med namnet ut. Ingen har opna han.",
+    "fortelling": "Prøvesvarene fra fastlegen har kommet i posten, og konvolutten ligger på benken med navnet ut. Ingen har åpnet den.",
     "provenans": "Vrien er en åpning i historien: svarene kom i dag.",
     "neste": []
   },
@@ -33,7 +33,7 @@
         { "id": "ring", "tekst": "Vi ringer legevakten", "konsekvens": "Det blir en telefon og en lang ventetid.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Farmor har vondt i ryggen og sit skeivt i stolen. Ho seier at det går over, men ho reiser seg ikkje.",
+    "fortelling": "Farmor har vondt i ryggen og sitter skjevt i stolen. Hun sier at det går over, men hun reiser seg ikke.",
     "provenans": "Ryggen til farmor ble verre i dag, og stolen måtte flyttes.",
     "neste": []
   },
@@ -45,15 +45,15 @@
     "dager": [2, 3],
     "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
     "virkning": {
-      "sporsmal": "Resepten har gått ut. Ringer vi legen i påska?",
+      "sporsmal": "Resepten har gått ut. Ringer vi legen i påsken?",
       "alternativer": [
         { "id": "ring", "tekst": "Vi ringer legen", "konsekvens": "Det ordner seg, men det tar tid.", "retning": "husets" },
         { "id": "nok", "tekst": "Vi sjekker om det er nok til over påske", "konsekvens": "Det er nesten nok, og alle teller.", "retning": "lat_som" },
         { "id": "apotek", "tekst": "Vi spør på apoteket", "konsekvens": "De sier at det må en resept til.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Resepten har gått ut, og det er berre nokre tablettar igjen i eska. Det er påske, og legekontoret har stengt.",
-    "provenans": "Resepten gikk ut i påska, og det ble en sak for kvelden.",
+    "fortelling": "Resepten har gått ut, og det er bare noen tabletter igjen i eska. Det er påske, og legekontoret har stengt.",
+    "provenans": "Resepten gikk ut i påsken, og det ble en sak for kvelden.",
     "neste": []
   },
   {
@@ -71,7 +71,7 @@
         { "id": "gi", "tekst": "Vi sier at noen andre kan få den", "konsekvens": "Timen går til noen som trenger den mer.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Tannlegen ringer og har ein ledig time i dag, fordi nokon har avbestilt. Det passar dårleg, og det passar aldri.",
+    "fortelling": "Tannlegen ringer og har en ledig time i dag, fordi noen har avbestilt. Det passer dårlig, og det passer aldri.",
     "provenans": "Tannlegen ringte med en ledig time, og kvelden måtte velge.",
     "neste": []
   },
@@ -91,7 +91,7 @@
         { "id": "bestill", "tekst": "Vi bestiller noe", "konsekvens": "Det koster penger, og alle slipper å lage noe.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Forkjølinga har gått gjennom huset, og det er hoste ved bordet. Ingen orkar å lage noko stort.",
+    "fortelling": "Forkjølelsen har gått gjennom huset, og det er hoste ved bordet. Ingen orker å lage noe stort.",
     "provenans": "Flere er forkjølet, og kvelden måtte tilpasses.",
     "neste": []
   },
@@ -110,7 +110,7 @@
         { "id": "tidleg", "tekst": "De som er trøtte får gå", "konsekvens": "Det blir stille ved bordet, men det er greit.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Ingen har sove godt på fleire netter, og det synest ved bordet. Nokon gjeng og legg seg før kaffen.",
+    "fortelling": "Ingen har sovet godt på flere netter, og det synes ved bordet. Noen går og legger seg før kaffen.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -129,7 +129,7 @@
         { "id": "tidlegare", "tekst": "Vi spør om en tidligere time", "konsekvens": "Det blir en telefon, og kanskje en dato.", "retning": "husets" }
       ]
     },
-    "fortelling": "Psykologtimen er flytta til etter påske, og det står i kalenderen utan at nokon har sagt det høgt.",
+    "fortelling": "Psykologtimen er flyttet til etter påske, og det står i kalenderen uten at noen har sagt det høyt.",
     "provenans": "Vrien er en åpning i historien: timen ble flyttet før påske.",
     "neste": []
   },
@@ -148,7 +148,7 @@
         { "id": "spor", "tekst": "Vi spør om hun kan hjelpe med mer", "konsekvens": "Det blir en samtale om hva hun egentlig kan gjøre.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Heimehjelpa kjem i dag, og det ligg ting i gangen som ikkje har ein plass. Ingen har rydda, og alle veit det.",
+    "fortelling": "Hjemmehjelpen kommer i dag, og det ligger ting i gangen som ikke har en plass. Ingen har ryddet, og alle vet det.",
     "provenans": "Vrien er en åpning i historien: hjemmehjelpen kommer hver uke.",
     "neste": []
   },
@@ -167,7 +167,7 @@
         { "id": "bort", "tekst": "Vi legger apparatet bort", "konsekvens": "Det blir ikke målt mer i kveld.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Blodtrykksmåleren viser høgt, og det er målt to gonger. Apparatet ligg på bordet med mansjetten framleis på.",
+    "fortelling": "Blodtrykksmåleren viser høyt, og det er målt to ganger. Apparatet ligger på bordet med mansjetten fortsatt på.",
     "provenans": "Målingen ble gjort i kveld, og den viste for høyt.",
     "neste": []
   },
@@ -189,7 +189,7 @@
         { "tjeneste": "vaer", "effekt": "det er glatt ute, og farmor falt i går" }
       ]
     },
-    "fortelling": "Farmor fall i går, og det var glatt ute. Ho seier at det gjekk fint, men ho held seg i bordet når ho går.",
+    "fortelling": "Farmor falt i går, og det var glatt ute. Hun sier at det gikk fint, men hun holder seg i bordet når hun går.",
     "provenans": "Vrien kom fordi det er glatt ute, og farmor falt i går.",
     "neste": ["vri-helse-015"]
   },
@@ -208,7 +208,7 @@
         { "id": "kommune", "tekst": "Vi spør kommunen hva som skjer", "konsekvens": "Det blir et svar og en lang kø.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Fastlegen har slutta, og det står i ein e-post at pasientane blir flytta til ein annan lege. Det er ingen som har lese heile brevet.",
+    "fortelling": "Fastlegen har sluttet, og det står i en e-post at pasientene blir flyttet til en annen lege. Det er ingen som har lest hele brevet.",
     "provenans": "Meldingen fra legekontoret kom i dag.",
     "neste": []
   },
@@ -230,7 +230,7 @@
         { "tjeneste": "vaer", "effekt": "pollenet kommer tidlig i år" }
       ]
     },
-    "fortelling": "Pollenet kjem tidleg i år, og det merkest på auga til den yngste. Vindauget står opent fordi det er fint vêr.",
+    "fortelling": "Pollenet kommer tidlig i år, og det merkes på øynene til den yngste. Vinduet står åpent fordi det er fint vær.",
     "provenans": "Vrien kom fordi pollenet kommer tidlig i år.",
     "neste": []
   },
@@ -246,10 +246,10 @@
       "alternativer": [
         { "id": "folg", "tekst": "En blir med henne", "konsekvens": "Det tar en formiddag, og hun slipper å gå alene.", "retning": "inviter" },
         { "id": "aleine", "tekst": "Hun går alene", "konsekvens": "Hun kommer hjem og sier at det gikk fint.", "retning": "trekk_seg" },
-        { "id": "utsett", "tekst": "Vi utsetter det", "konsekvens": "Det blir ikke noe av i påska.", "retning": "lat_som" }
+        { "id": "utsett", "tekst": "Vi utsetter det", "konsekvens": "Det blir ikke noe av i påsken.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Farmor skal ta vaksine, og ho vil ikkje gå åleine. Ho har lagt fram jakka og sekken, men ho seier ingenting.",
+    "fortelling": "Farmor skal ta vaksine, og hun vil ikke gå alene. Hun har lagt fram jakka og sekken, men hun sier ingenting.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
     "neste": []
   },
@@ -261,14 +261,14 @@
     "dager": [4, 5],
     "utloser": { "type": "tilfeldig", "sannsynlighet": 0.15 },
     "virkning": {
-      "sporsmal": "Fysioterapeuten har tid i påska. Går vi?",
+      "sporsmal": "Fysioterapeuten har tid i påsken. Går vi?",
       "alternativer": [
         { "id": "gaa", "tekst": "Vi tar timen", "konsekvens": "Det blir en tur ut, og en plan videre.", "retning": "husets" },
         { "id": "utsett", "tekst": "Vi venter til etter påske", "konsekvens": "Det blir tre uker til, og det merkes.", "retning": "lat_som" },
         { "id": "heime", "tekst": "Vi gjør øvelsene hjemme", "konsekvens": "Det blir gjort litt, men ikke hver dag.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Fysioterapeuten har ein ledig time i påska, og det står i meldinga at det er no eller om tre veker.",
+    "fortelling": "Fysioterapeuten har en ledig time i påsken, og det står i meldingen at det er nå eller om tre uker.",
     "provenans": "Timen ble ledig, og det måtte bestemmes i kveld.",
     "neste": []
   },
@@ -287,7 +287,7 @@
         { "id": "ho", "tekst": "Farmor får bestemme", "konsekvens": "Hun sier at hun vil bo hjemme så lenge hun kan.", "retning": "husets" }
       ]
     },
-    "fortelling": "Det er snakk om ein plass på sjukeheimen, og papira ligg i ein konvolutt som ingen har vist farmor.",
+    "fortelling": "Det er snakk om en plass på sykehjemmet, og papirene ligger i en konvolutt som ingen har vist farmor.",
     "provenans": "Vrien er en åpning i historien: søknaden ble sendt før påske.",
     "neste": []
   },
@@ -307,7 +307,7 @@
         { "id": "service", "tekst": "Vi spør om det er på service", "konsekvens": "Det viser seg at det ligger der.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Høyreapparatet er borte igjen, og det er ikkje i jakka eller ved senga. Farmor sit og smiler til det ho trur er ein samtale.",
+    "fortelling": "Høreapparatet er borte igjen, og det er ikke i jakka eller ved senga. Farmor sitter og smiler til det hun tror er en samtale.",
     "provenans": "Vrien er en åpning i historien: apparatet forsvant i går.",
     "neste": []
   },
@@ -326,7 +326,7 @@
         { "id": "mat", "tekst": "Vi setter mat til side", "konsekvens": "Hun spiser senere, og det blir en annen kveld.", "retning": "husets" }
       ]
     },
-    "fortelling": "Farmor søv i stolen det meste av dagen, og ho vaknar ikkje når bordet blir dekt. Ho har ikkje ete sidan frukost.",
+    "fortelling": "Farmor sover i stolen det meste av dagen, og hun våkner ikke når bordet blir dekket. Hun har ikke spist siden frokost.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -345,7 +345,7 @@
         { "id": "spor", "tekst": "Vi spør om noen er blitt forkjølet", "konsekvens": "Det viser seg at to ikke kjenner smak.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Maten smakar ingenting i dag, og alle seier det same utan å meine noko med det. Det er ingen som spør kvifor.",
+    "fortelling": "Maten smaker ingenting i dag, og alle sier det samme uten å mene noe med det. Det er ingen som spør hvorfor.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -364,7 +364,7 @@
         { "id": "heime", "tekst": "Vi finner noe hun kan gjøre hjemme", "konsekvens": "Det blir en stol og noen øvelser.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Farmor vil begynne i ei treningsgruppe, og ho har spurt om nokon kan køyre henne dit. Ho har ikkje spurt rett ut.",
+    "fortelling": "Farmor vil begynne i en treningsgruppe, og hun har spurt om noen kan kjøre henne dit. Hun har ikke spurt rett ut.",
     "provenans": "Tilbudet kom i dag, og farmor ville prøve.",
     "neste": []
   },
@@ -383,7 +383,7 @@
         { "id": "over", "tekst": "Vi sier at det sikkert går over", "konsekvens": "Det blir stille, og alle spiser videre.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Nokon vil snakke om kroppen sin, og har byrja to gonger utan å kome vidare. Det er ikkje eit spørsmål, berre ei opning.",
+    "fortelling": "Noen vil snakke om kroppen sin, og har begynt to ganger uten å komme videre. Det er ikke et spørsmål, bare en åpning.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": []
   }

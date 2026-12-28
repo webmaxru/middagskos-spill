@@ -14,7 +14,7 @@
         { "id": "nabo", "tekst": "Vi låner et par av naboen", "konsekvens": "Det blir en liten tjeneste og en prat.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Det er ikkje appelsinar i huset, og det er påske. Det er ikkje ein katastrofe, men det er noko som manglar på bordet.",
+    "fortelling": "Det er ikke appelsiner i huset, og det er påske. Det er ikke en katastrofe, men det er noe som mangler på bordet.",
     "provenans": "Appelsinene manglet da bordet ble dekket.",
     "neste": []
   },
@@ -33,7 +33,7 @@
         { "id": "ingen", "tekst": "Ingen leser i år", "konsekvens": "Det blir en påske uten krim.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Påskekrimmen er utsolgt i butikken, og det er berre pocketbøker igjen. Det er ein tradisjon som ikkje vil gå i oppfylling i år.",
+    "fortelling": "Påskekrimmen er utsolgt i butikken, og det er bare pocketbøker igjen. Det er en tradisjon som ikke vil gå i oppfyllelse i år.",
     "provenans": "Boken var utsolgt, og kvelden måtte finne en annen.",
     "neste": []
   },
@@ -52,7 +52,7 @@
         { "id": "nokre", "tekst": "Vi fargelegger noen", "konsekvens": "Det blir en liten haug med farger.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det står eit glass med fargestoff i skapet, og det har stått der sidan i fjor. Egga ligg i kjøleskapet og ventar.",
+    "fortelling": "Det står et glass med fargestoff i skapet, og det har stått der siden i fjor. Eggene ligger i kjøleskapet og venter.",
     "provenans": "Vrien er en åpning i historien: fargestoffet sto framme.",
     "neste": []
   },
@@ -74,7 +74,7 @@
         { "tjeneste": "vaer", "effekt": "det er meldt regn hele dagen" }
       ]
     },
-    "fortelling": "Det er meldt regn heile dagen, og påsketuren har vore planlagt i veker. Nokon har alt teke på seg støvlane.",
+    "fortelling": "Det er meldt regn hele dagen, og påsketuren har vært planlagt i uker. Noen har allerede tatt på seg støvlene.",
     "provenans": "Vrien kom fordi det er meldt regn på turdagen.",
     "neste": ["vri-transport-011"]
   },
@@ -94,7 +94,7 @@
         { "id": "lane", "tekst": "Vi låner den bort", "konsekvens": "Det blir stille her, og folk på hytta.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Hytta står tom, og det er ledig der i påska. Nøkkelen ligg i skuffen, og ingen har spurt om nokon vil dit.",
+    "fortelling": "Hytta står tom, og det er ledig der i påsken. Nøkkelen ligger i skuffen, og ingen har spurt om noen vil dit.",
     "provenans": "Vrien er en åpning i historien: hytta har stått tom siden i høst.",
     "neste": []
   },
@@ -113,7 +113,7 @@
         { "id": "kort", "tekst": "Vi sier at de kan komme en time", "konsekvens": "Det blir et kort besøk, og det holder.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Slekta ringer og vil kome innom i påska. Det er ikkje eit besøk som var planlagt, men det er ikkje uventa heller.",
+    "fortelling": "Slekta ringer og vil komme innom i påsken. Det er ikke et besøk som var planlagt, men det er ikke uventet heller.",
     "provenans": "Telefonen kom, og slekta ville innom.",
     "neste": []
   },
@@ -132,7 +132,7 @@
         { "id": "nokre", "tekst": "Vi gjemmer noen få", "konsekvens": "Det blir en kort jakt, og det er nok.", "retning": "husets" }
       ]
     },
-    "fortelling": "Det er påskeegg å gøyme, og den yngste har alt byrja å leite i hagen. Egga ligg i ein pose på kjøkkenet.",
+    "fortelling": "Det er påskeegg å gjemme, og den yngste har allerede begynt å leite i hagen. Eggene ligger i en pose på kjøkkenet.",
     "provenans": "Vrien er en åpning i historien: posen med egg sto framme.",
     "neste": []
   },
@@ -151,7 +151,7 @@
         { "id": "ny", "tekst": "Vi lager fisk, men en ny rett", "konsekvens": "Det blir både gammelt og nytt.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det har vore fisk på langfredag i mange år, og i år er det ingen som har sagt at det skal vere det. Tradisjonen står i fare for å falle bort.",
+    "fortelling": "Det har vært fisk på langfredag i mange år, og i år er det ingen som har sagt at det skal være det. Tradisjonen står i fare for å falle bort.",
     "provenans": "Tradisjonen kom opp, og ingen hadde tatt ansvar for den.",
     "neste": []
   },
@@ -170,7 +170,7 @@
         { "id": "lite", "tekst": "Bare det nødvendige", "konsekvens": "Det blir et enkelt bord, og det er greit.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Påskebordet skal dekkes, og det er ulike meiningar om kva som skal stå på det. Nokon vil ha det som før, andre vil ha noko nytt.",
+    "fortelling": "Påskebordet skal dekkes, og det er ulike meninger om hva som skal stå på det. Noen vil ha det som før, andre vil ha noe nytt.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": []
   },
@@ -189,7 +189,7 @@
         { "id": "la", "tekst": "Vi lar det ligge", "konsekvens": "Kortet blir stående på hylla.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det har kome eit påskekort frå farmor, med ei hilsen som er skriven med stor skrift. Det ligg på hylla saman med andre kort.",
+    "fortelling": "Det har kommet et påskekort fra farmor, med en hilsen som er skrevet med stor skrift. Det ligger på hylla sammen med andre kort.",
     "provenans": "Kortet kom i posten, og det venter på et svar.",
     "neste": []
   },
@@ -211,7 +211,7 @@
         { "tjeneste": "vaer", "effekt": "løypa er preparert, og det er kaldt nok" }
       ]
     },
-    "fortelling": "Skiløypa er preparert, og det er kaldt nok til at snøen held. Det er ikkje mange dagar igjen av det.",
+    "fortelling": "Skiløypa er preparert, og det er kaldt nok til at snøen holder. Det er ikke mange dager igjen av det.",
     "provenans": "Vrien kom fordi løypa er preparert og været holder.",
     "neste": ["vri-hoytid-004"]
   },
@@ -230,7 +230,7 @@
         { "id": "alle", "tekst": "Alle får hver sin nøtt", "konsekvens": "Det blir konkurranse ved bordet.", "retning": "husets" }
       ]
     },
-    "fortelling": "Det er påskenøtter i avisa, og nokon har alt byrja på den første. Blyanten ligg ved sida av tallerkenen.",
+    "fortelling": "Det er påskenøtter i avisa, og noen har allerede begynt på den første. Blyanten ligger ved siden av tallerkenen.",
     "provenans": "Påskenøttene kom i avisa, og kvelden fikk en oppgave.",
     "neste": []
   },
@@ -249,7 +249,7 @@
         { "id": "ny", "tekst": "Vi kjøper en ny", "konsekvens": "Det blir en ny duk, og en gammel historie.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Den gule duken skal på bordet, slik den alltid skal i påska. Ingen veit kvar han er, og skapet er fullt av andre dukar.",
+    "fortelling": "Den gule duken skal på bordet, slik den alltid skal i påsken. Ingen vet hvor den er, og skapet er fullt av andre duker.",
     "provenans": "Vrien er en åpning i historien: duken har vært borte siden i fjor.",
     "neste": []
   },
@@ -268,7 +268,7 @@
         { "id": "dropp", "tekst": "Vi dropper det", "konsekvens": "Deigen blir stående til den ikke er god.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det skal bakast gjærbakst, og deigen står til heving. Det er meir deig enn nokon hugsar å ha laga før.",
+    "fortelling": "Det skal bakes gjærbakst, og deigen står til heving. Det er mer deig enn noen husker å ha laget før.",
     "provenans": "Deigen ble satt i dag, og kvelden måtte romme den.",
     "neste": []
   },
@@ -287,7 +287,7 @@
         { "id": "etter", "tekst": "Vi ser den etter middag", "konsekvens": "Det blir kaffe og film, og det er nok.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Det går den same påskefilmen på TV som alltid, og alle veit korleis han sluttar. Han står på i bakgrunnen utan at nokon har bestemt det.",
+    "fortelling": "Det går den samme påskefilmen på TV som alltid, og alle vet hvordan den slutter. Den står på i bakgrunnen uten at noen har bestemt det.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -307,7 +307,7 @@
         { "id": "del", "tekst": "Vi deler det som er igjen", "konsekvens": "Det blir en liten bit hver.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det er tomt for påskegodt, og butikken er open til seks. Det er ikkje eit stort tap, men det er eit tomt fat på bordet.",
+    "fortelling": "Det er tomt for påskegodt, og butikken er åpen til seks. Det er ikke et stort tap, men det er et tomt fat på bordet.",
     "provenans": "Godtet var borte, og fatet sto tomt.",
     "neste": []
   },
@@ -326,7 +326,7 @@
         { "id": "ute", "tekst": "Vi setter dem ute på trappa", "konsekvens": "Det blir pynt i regnet i stedet.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Det skal vere bjørkekvistar på bordet, slik det har vore kvar påske. Nokon har gløymt å hente dei, og trea står ute i regnet.",
+    "fortelling": "Det skal være bjørkekvister på bordet, slik det har vært hver påske. Noen har glemt å hente dem, og trærne står ute i regnet.",
     "provenans": "Vrien er en åpning i historien: kvistene har manglet siden søndag.",
     "neste": []
   },
@@ -345,26 +345,26 @@
         { "id": "late", "tekst": "Vi later som vi reiser", "konsekvens": "Vi pakker ingenting, og ingen spør igjen.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Alle andre reiser bort i påska, og det er stille i gata. Nokon har spurt kvifor vi ikkje gjer det same.",
+    "fortelling": "Alle andre reiser bort i påsken, og det er stille i gata. Noen har spurt hvorfor vi ikke gjør det samme.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
     "neste": []
   },
   {
     "id": "vri-hoytid-019",
-    "tittel": "Den siste kvelden i påska",
+    "tittel": "Den siste kvelden i påsken",
     "tema": "hoytid",
     "alvor": 2,
     "dager": [9],
     "utloser": { "type": "apning" },
     "virkning": {
-      "sporsmal": "Det er siste kveld i påska. Gjør vi noe spesielt?",
+      "sporsmal": "Det er siste kveld i påsken. Gjør vi noe spesielt?",
       "alternativer": [
         { "id": "ja", "tekst": "Vi gjør noe sammen", "konsekvens": "Det blir en avslutning ingen hadde planlagt.", "retning": "inviter" },
         { "id": "nei", "tekst": "Vi tar det som det kommer", "konsekvens": "Det blir en vanlig kveld, og det er også en avslutning.", "retning": "trekk_seg" },
         { "id": "kaffe", "tekst": "Vi tar kaffe og blir sittende", "konsekvens": "Det blir sent, og det er nok.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det er siste kveld i påska, og ingen har sagt kva som skal skje. Det er framleis tid til å gjere noko som høyrer påska til.",
+    "fortelling": "Det er siste kveld i påsken, og ingen har sagt hva som skal skje. Det er fortsatt tid til å gjøre noe som hører påsken til.",
     "provenans": "Vrien er en åpning i historien: siste kveld kom uten plan.",
     "neste": []
   },
@@ -383,7 +383,7 @@
         { "id": "seint", "tekst": "Vi går ned senere", "konsekvens": "Vi rekker glørne, og det er nok.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det er bål på stranda i kveld, og nokon har alt gått ned. Det er ikkje arrangert, berre nokon som har tenkt på det.",
+    "fortelling": "Det er bål på stranda i kveld, og noen har allerede gått ned. Det er ikke arrangert, bare noen som har tenkt på det.",
     "provenans": "Bålet ble tent, og kvelden fikk et alternativ.",
     "neste": []
   }

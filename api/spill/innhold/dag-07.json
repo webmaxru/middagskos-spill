@@ -2,8 +2,8 @@
   "nr": 7,
   "dato": "2027-03-27",
   "scene": {
-    "aapning": "Naboane kjem klokka seks, og bordet må bli større.",
-    "replikk": "«Korleis går det eigentleg her no?»",
+    "aapning": "Naboene kommer klokka seks, og bordet må bli større.",
+    "replikk": "«Hvordan går det egentlig her nå?»",
     "fortelling": "Påskeaften, og naboene er invitert, slik de har vært hver påske. Det er første gang siden januar at huset får gjester som ikke er familie. Han kom tilbake fra ferja i morges, og kofferten står på gjesterommet igjen. Bordet må flyttes ut, og det er flere å ta hensyn til enn noen gang.",
     "tid": "18:00",
     "sted": "Molde"
@@ -145,7 +145,7 @@
       "id": "replikk",
       "type": "replikk",
       "tittel": "Hva svarer vi når naboene spør?",
-      "sporsmal": "«Korleis går det eigentleg her no?» blir spurt før maten er kommet på bordet.",
+      "sporsmal": "«Hvordan går det egentlig her nå?» blir spurt før maten er kommet på bordet.",
       "alternativer": [
         {
           "id": "det_gaar_fint",
