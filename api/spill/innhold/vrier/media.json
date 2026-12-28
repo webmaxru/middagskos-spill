@@ -14,7 +14,7 @@
         { "id": "la", "tekst": "Vi lar det være", "konsekvens": "Det blir en dag uten avis.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Avisa er ikkje komen i postkassen i dag, og det er første gong på mange år. Nokon har alt vore ute og sett.",
+    "fortelling": "Avisa er ikke kommet i postkassen i dag, og det er første gang på mange år. Noen har allerede vært ute og sett.",
     "provenans": "Avisa manglet, og kvelden startet med et lite spørsmål.",
     "neste": []
   },
@@ -33,7 +33,7 @@
         { "id": "privat", "tekst": "Vi skriver privat til den det gjelder", "konsekvens": "Det blir en annen samtale enn den i gruppa.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det har kome ei melding i familiegruppa som ingen har svart på. Ho ligg øvst i chatten og blir ikkje borte.",
+    "fortelling": "Det har kommet en melding i familiegruppa som ingen har svart på. Den ligger øverst i chatten og blir ikke borte.",
     "provenans": "Meldingen kom i dag, og den venter på et svar.",
     "neste": ["vri-media-016"]
   },
@@ -52,7 +52,7 @@
         { "id": "seinare", "tekst": "Vi leser den senere", "konsekvens": "Det blir en sak ingen leser.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det er ei sak i nyheitene frå nærmiljøet, og nokon kjenner nokon i saka. Det står på skjermen utan at nokon har slått på.",
+    "fortelling": "Det er en sak i nyhetene fra nærmiljøet, og noen kjenner noen i saka. Det står på skjermen uten at noen har slått på.",
     "provenans": "Vrien er en åpning i historien: saken kom på nyhetene i kveld.",
     "neste": []
   },
@@ -71,7 +71,7 @@
         { "id": "lyd", "tekst": "Vi setter den på lydløs", "konsekvens": "Den ligger der, men sier ingenting.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Mobilen ligg på bordet og lyser med jamne mellomrom. Ingen tek han, men alle ser kven som skriv.",
+    "fortelling": "Mobilen ligger på bordet og lyser med jevne mellomrom. Ingen tar den, men alle ser hvem som skriver.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -94,13 +94,13 @@
         { "tjeneste": "prisindeks", "effekt": "avgiften har gått opp siden i fjor" }
       ]
     },
-    "fortelling": "Det har kome brev om kringkastingsavgifta, og beløpet er høgare enn i fjor. Det ligg mellom reklamen og eit brev frå banken.",
+    "fortelling": "Det har kommet brev om kringkastingsavgiften, og beløpet er høyere enn i fjor. Det ligger mellom reklamen og et brev fra banken.",
     "provenans": "Vrien kom fordi avgiften har gått opp.",
     "neste": []
   },
   {
     "id": "vri-media-006",
-    "tittel": "Podkasten om påska",
+    "tittel": "Podkasten om påsken",
     "tema": "media",
     "alvor": 1,
     "dager": [5, 6],
@@ -113,7 +113,7 @@
         { "id": "seinare", "tekst": "Vi hører senere", "konsekvens": "Den blir liggende ulest i køen.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det er ein podkast om påsketradisjonar, og nokon har alt trykt play. Stemmene fyller kjøkkenet mens maten blir laga.",
+    "fortelling": "Det er en podkast om påsketradisjoner, og noen har allerede trykket play. Stemmene fyller kjøkkenet mens maten blir laget.",
     "provenans": "Podkasten ble satt på, og kvelden fikk en stemme i bakgrunnen.",
     "neste": []
   },
@@ -132,7 +132,7 @@
         { "id": "sjekk", "tekst": "Vi sjekker og lenker til kilden", "konsekvens": "Det blir stille, og saken faller.", "retning": "husets" }
       ]
     },
-    "fortelling": "Nokon har delt ei sak i gruppa som ikkje stemmer, og det står i kommentarfeltet at det er feil. Saka blir likevel stående.",
+    "fortelling": "Noen har delt en sak i gruppa som ikke stemmer, og det står i kommentarfeltet at det er feil. Saken blir likevel stående.",
     "provenans": "Vrien er en åpning i historien: saken ble delt i dag.",
     "neste": []
   },
@@ -151,7 +151,7 @@
         { "id": "la", "tekst": "Vi lar dem ligge", "konsekvens": "De blir liggende til neste påske.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det ligg bilete frå førre påske på telefonen, og nokon har alt byrja å bla. Det er same bord, same folk, andre klede.",
+    "fortelling": "Det ligger bilder fra forrige påske på telefonen, og noen har allerede begynt å bla. Det er samme bord, samme folk, andre klær.",
     "provenans": "Bildene dukket opp, og kvelden fikk et tilbakeblikk.",
     "neste": []
   },
@@ -170,7 +170,7 @@
         { "id": "av", "tekst": "Vi skrur den av", "konsekvens": "Det blir stille, og alle merker det.", "retning": "husets" }
       ]
     },
-    "fortelling": "Skjermtida på telefonen viser fem timar, og det er meir enn nokon vil innrømme. Talet står der med store bokstavar.",
+    "fortelling": "Skjermtiden på telefonen viser fem timer, og det er mer enn noen vil innrømme. Tallet står der med store bokstaver.",
     "provenans": "Skjermtiden ble sett, og kvelden fikk et tall å forholde seg til.",
     "neste": []
   },
@@ -189,7 +189,7 @@
         { "id": "kanal", "tekst": "Vi bytter kanal", "konsekvens": "Det blir musikk i stedet for stemmer.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Radioen står på i bakgrunnen, på ein kanal ingen har valt. Det er vêr, trafikk og ein stemme som snakkar om noko heilt anna.",
+    "fortelling": "Radioen står på i bakgrunnen, på en kanal ingen har valgt. Det er vær, trafikk og en stemme som snakker om noe helt annet.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -208,7 +208,7 @@
         { "id": "ute", "tekst": "Vi leser den ute", "konsekvens": "Det blir en kort lesing i vinden.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Avisa ligg i postkassen med ei overskrift om nokon i bygda. Det er ikkje nokon vi kjenner godt, men det er nokon vi veit om.",
+    "fortelling": "Avisa ligger i postkassen med en overskrift om noen i bygda. Det er ikke noen vi kjenner godt, men det er noen vi vet om.",
     "provenans": "Avisa kom med en sak om noen i bygda.",
     "neste": []
   },
@@ -227,7 +227,7 @@
         { "id": "seinare", "tekst": "Vi ser det senere", "konsekvens": "Det blir glemt.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Nyheitene sender noko om kommunen, og det er ikkje eit stort innslag. Det står på skjermen før nokon har bestemt at det skal stå på.",
+    "fortelling": "Nyhetene sender noe om kommunen, og det er ikke et stort innslag. Det står på skjermen før noen har bestemt at det skal stå på.",
     "provenans": "Vrien er en åpning i historien: innslaget kom i kveld.",
     "neste": []
   },
@@ -246,7 +246,7 @@
         { "id": "ring", "tekst": "Vi ringer i stedet", "konsekvens": "Det blir en samtale med stemme.", "retning": "snakk_om_det" }
       ]
     },
-    "fortelling": "Det har kome ei melding frå ein gammal ven som ingen har snakka med på lenge. Meldinga er kort, og ho krev eit svar.",
+    "fortelling": "Det har kommet en melding fra en gammel venn som ingen har snakket med på lenge. Meldingen er kort, og den krever et svar.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen ble invitert inn.",
     "neste": []
   },
@@ -269,7 +269,7 @@
         { "tjeneste": "prisindeks", "effekt": "abonnementet har blitt dyrere" }
       ]
     },
-    "fortelling": "Avisabonnementet har gått opp, og det står i ein e-post som ingen har opna. Prisen er ikkje stor, men han er større enn før.",
+    "fortelling": "Avisabonnementet har gått opp, og det står i en e-post som ingen har åpnet. Prisen er ikke stor, men den er større enn før.",
     "provenans": "Vrien kom fordi abonnementet har blitt dyrere.",
     "neste": []
   },
@@ -288,7 +288,7 @@
         { "id": "kvar", "tekst": "Hver for seg", "konsekvens": "Det blir en konkurranse ingen innrømmer.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det er kryssord på nett, og nokon har alt fylt inn dei første orda. Skjermen står på bordet mellom tallerkenene.",
+    "fortelling": "Det er kryssord på nett, og noen har allerede fylt inn de første ordene. Skjermen står på bordet mellom tallerkenene.",
     "provenans": "Kryssordet ble åpnet, og kvelden fikk en oppgave.",
     "neste": []
   },
@@ -307,7 +307,7 @@
         { "id": "snakk", "tekst": "Vi snakker med ham i morgen", "konsekvens": "Det blir en samtale på trappa.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Naboen har skrive eit innlegg i ei lokalgruppe som handlar om noko alle meiner noko om. Det er ikkje stygt, men det er ikkje hyggeleg heller.",
+    "fortelling": "Naboen har skrevet et innlegg i en lokalgruppe som handler om noe alle mener noe om. Det er ikke stygt, men det er ikke hyggelig heller.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen snakket om det som var vanskelig.",
     "neste": []
   },
@@ -326,7 +326,7 @@
         { "id": "bytt", "tekst": "Vi henger opp noe annet", "konsekvens": "Det blir et annet bilde, og en annen vegg.", "retning": "husets" }
       ]
     },
-    "fortelling": "Det heng eit bilete på veggen som ingen har sett på på lenge. Det er ikkje fint, og det er ikkje stygt, berre der.",
+    "fortelling": "Det henger et bilde på veggen som ingen har sett på på lenge. Det er ikke fint, og det er ikke stygt, bare der.",
     "provenans": "Vrien er en åpning i historien: bildet har hengt der hele vinteren.",
     "neste": []
   },
@@ -345,7 +345,7 @@
         { "id": "nokre", "tekst": "Vi beholder noen", "konsekvens": "Det blir færre, og de viktige blir borte.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Telefonen varslar om nyheiter heile dagen, og det er alltid noko som har skjedd. Ingen har skrudd av, og ingen har opna.",
+    "fortelling": "Telefonen varsler om nyheter hele dagen, og det er alltid noe som har skjedd. Ingen har skrudd av, og ingen har åpnet.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": []
   },
@@ -364,7 +364,7 @@
         { "id": "aleine", "tekst": "Vi leser det alene", "konsekvens": "Det blir lest, men ikke snakket om.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Nokon i familien er intervjua i avisa, og det står meir enn det som vart sagt. Avisa ligg open på bordet.",
+    "fortelling": "Noen i familien er intervjuet i avisa, og det står mer enn det som ble sagt. Avisa ligger åpen på bordet.",
     "provenans": "Intervjuet sto i avisa i dag.",
     "neste": []
   },
@@ -384,7 +384,7 @@
         { "id": "lan", "tekst": "Vi låner henne en", "konsekvens": "Det blir en midlertidig løsning.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Telefonen til farmor har slutta å virke, og ho seier at det ikkje gjer noko. Ho sit likevel og ser på han med jamne mellomrom.",
+    "fortelling": "Telefonen til farmor har sluttet å virke, og hun sier at det ikke gjør noe. Hun sitter likevel og ser på den med jevne mellomrom.",
     "provenans": "Vrien er en åpning i historien: telefonen sluttet å virke i går.",
     "neste": []
   }

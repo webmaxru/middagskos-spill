@@ -17,7 +17,7 @@
         { "tjeneste": "vaer", "effekt": "regnet har fylt gata med vann" }
       ]
     },
-    "fortelling": "Vatnet stig i gata, og det står over kumlokket utanfor. Bilen står på det lågaste punktet i innkjøyrselen.",
+    "fortelling": "Vannet stiger i gata, og det står over kumlokket utenfor. Bilen står på det laveste punktet i innkjørselen.",
     "provenans": "Vrien kom fordi regnet har fylt gata med vann.",
     "neste": []
   },
@@ -39,7 +39,7 @@
         { "tjeneste": "vaer", "effekt": "det blåser, og trampolinen står løst" }
       ]
     },
-    "fortelling": "Vinden har teke trampolina over gjerdet, og ho ligg no i hagen til naboen. Det er ikkje første gong.",
+    "fortelling": "Vinden har tatt trampolinen over gjerdet, og den ligger nå i hagen til naboen. Det er ikke første gang.",
     "provenans": "Vrien kom fordi det blåser, og trampolinen ikke sto fast.",
     "neste": []
   },
@@ -62,13 +62,13 @@
         { "tjeneste": "vaer", "effekt": "strømmen gikk etter vindkastene" }
       ]
     },
-    "fortelling": "Straumen har gått, og det er mørkt i hele gata. Stearinlysa er funne fram, og komfyren er kald.",
+    "fortelling": "Strømmen har gått, og det er mørkt i hele gata. Stearinlysene er funnet fram, og komfyren er kald.",
     "provenans": "Vrien kom fordi strømmen gikk i hele gata.",
     "neste": []
   },
   {
     "id": "vri-vaer-004",
-    "tittel": "Det snør i påska",
+    "tittel": "Det snør i påsken",
     "tema": "vaer",
     "alvor": 1,
     "dager": [7, 8],
@@ -84,7 +84,7 @@
         { "tjeneste": "vaer", "effekt": "det snør, og det legger seg på trappa" }
       ]
     },
-    "fortelling": "Det snør i påska, og det legg seg på trappa. Naboane skal komme, og ingen har måkt.",
+    "fortelling": "Det snør i påsken, og det legger seg på trappa. Naboene skal komme, og ingen har måkt.",
     "provenans": "Vrien kom fordi det snør, og trappa er full.",
     "neste": []
   },
@@ -107,7 +107,7 @@
         { "tjeneste": "vaer", "effekt": "regnet har funnet en vei gjennom taket" }
       ]
     },
-    "fortelling": "Det lekker frå taket, og det står ei bøtte under lekkasjen. Lyden av vatn i bøtta er det høgaste i huset.",
+    "fortelling": "Det lekker fra taket, og det står en bøtte under lekkasjen. Lyden av vann i bøtta er det høyeste i huset.",
     "provenans": "Vrien kom fordi regnet har funnet en vei gjennom taket.",
     "neste": []
   },
@@ -126,7 +126,7 @@
         { "id": "ute", "tekst": "De får henge ute", "konsekvens": "Det lukter fukt i morgen også.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Kleda har hengt ute i to dagar utan å tørke. Det luktar fukt i hele gangen, og stativet står i vegen.",
+    "fortelling": "Klærne har hengt ute i to dager uten å tørke. Det lukter fukt i hele gangen, og stativet står i veien.",
     "provenans": "Klærne tørket ikke, og kvelden fikk et praktisk spørsmål.",
     "neste": []
   },
@@ -146,7 +146,7 @@
         { "id": "tidleg", "tekst": "Vi går tidlig i seng", "konsekvens": "Kvelden blir kort, og det er greit.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det er kaldt i huset, og ingen har skrudd opp varmen. Alle sit med jakka på, og ingen seier at det er kaldt.",
+    "fortelling": "Det er kaldt i huset, og ingen har skrudd opp varmen. Alle sitter med jakka på, og ingen sier at det er kaldt.",
     "provenans": "Det ble kaldt i huset, og kvelden måtte varme seg opp.",
     "neste": []
   },
@@ -165,7 +165,7 @@
         { "id": "ein", "tekst": "En går ut alene", "konsekvens": "Det tar en halvtime, og ingen spør hvor.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Tåka ligg tett over fjorden, og ein ser ikkje andre sida. Det er stille ute, på ein måte som gjer huset høgare.",
+    "fortelling": "Tåka ligger tett over fjorden, og en ser ikke over til den andre siden. Det er stille ute, på en måte som gjør huset høyere.",
     "provenans": "Vrien er en åpning i historien: tåka kom inn om ettermiddagen.",
     "neste": []
   },
@@ -184,7 +184,7 @@
         { "id": "dekk", "tekst": "Vi dekker det til", "konsekvens": "Det holder, og det er raskt gjort.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Haglet kjem brått, og det som står ute står framleis ute. Ingen har teke inn noko, fordi ingen har brydd seg.",
+    "fortelling": "Haglet kommer brått, og det som står ute står fortsatt ute. Ingen har tatt inn noe, fordi ingen har brydd seg.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen trakk seg.",
     "neste": []
   },
@@ -206,7 +206,7 @@
         { "tjeneste": "vaer", "effekt": "det er meldt sol i morgen" }
       ]
     },
-    "fortelling": "Det er meldt sol i morgon, første gong på ei veke. Nokon har alt byrja å snakke om å ete ute.",
+    "fortelling": "Det er meldt sol i morgen, første gang på en uke. Noen har allerede begynt å snakke om å spise ute.",
     "provenans": "Vrien kom fordi det er meldt sol, og huset vil ut.",
     "neste": []
   },
@@ -226,7 +226,7 @@
         { "id": "vent", "tekst": "Vi venter til i morgen", "konsekvens": "Det blir en kald natt.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Varmepumpa har frosse, og det kjem kald luft ut av henne. Det står ein feilkode i vindauget som ingen kjenner.",
+    "fortelling": "Varmepumpa har frosset, og det kommer kald luft ut av den. Det står en feilkode i vinduet som ingen kjenner.",
     "provenans": "Varmepumpen stoppet, og kvelden ble kald.",
     "neste": []
   },
@@ -245,7 +245,7 @@
         { "id": "luft", "tekst": "Vi lufter ut", "konsekvens": "Lukta blir borte, og ingen sier mer.", "retning": "trekk_seg" }
       ]
     },
-    "fortelling": "Det luktar røyk frå pipa, og det er ikkje ved som brenn. Lukta kjem i kast, og ingen vil vere den som seier det først.",
+    "fortelling": "Det lukter røyk fra pipa, og det er ikke ved som brenner. Lukten kommer i kast, og ingen vil være den som sier det først.",
     "provenans": "Vrien er en åpning i historien: lukta kom da det ble kaldere.",
     "neste": []
   },
@@ -268,7 +268,7 @@
         { "tjeneste": "vaer", "effekt": "det har kommet mye snø, og taket bærer den" }
       ]
     },
-    "fortelling": "Det har kome mykje snø, og han ligg tungt på taket. Ingen har vore oppe for å måke, og ingen veit kor mykje han tåler.",
+    "fortelling": "Det har kommet mye snø, og den ligger tungt på taket. Ingen har vært oppe for å måke, og ingen vet hvor mye det tåler.",
     "provenans": "Vrien kom fordi det har kommet mye snø, og taket bærer den.",
     "neste": []
   },
@@ -291,7 +291,7 @@
         { "tjeneste": "vaer", "effekt": "vinden tok et vindu" }
       ]
     },
-    "fortelling": "Eit vindauge har knust i vinden, og det står opent inn til stua. Det er kaldt, og det er glas på gulvet.",
+    "fortelling": "Et vindu har knust i vinden, og det står åpent inn til stua. Det er kaldt, og det er glass på gulvet.",
     "provenans": "Vrien kom fordi vinden tok et vindu.",
     "neste": []
   },
@@ -313,7 +313,7 @@
         { "tjeneste": "vaer", "effekt": "det er uvanlig varmt for årstiden" }
       ]
     },
-    "fortelling": "Det er varmt for årstida, og sola har stått på verandaen heile dagen. Nokon har alt sett på grillen.",
+    "fortelling": "Det er varmt for årstiden, og sola har stått på verandaen hele dagen. Noen har allerede sett på grillen.",
     "provenans": "Vrien kom fordi det er uvanlig varmt for årstiden.",
     "neste": []
   },
@@ -332,7 +332,7 @@
         { "id": "dekk", "tekst": "Vi dekker den til", "konsekvens": "Det holder det verste regnet.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Regnet slår mot ruta, og det er meldt meir. Veden ligg ute utan tak, og det er ingen som har flytta han.",
+    "fortelling": "Regnet slår mot ruta, og det er meldt mer. Veden ligger ute uten tak, og det er ingen som har flyttet den.",
     "provenans": "Vrien kom fordi regnet kom tilbake, og veden sto ute.",
     "neste": []
   },
@@ -354,7 +354,7 @@
         { "tjeneste": "vaer", "effekt": "det er glatt på trappa" }
       ]
     },
-    "fortelling": "Det er glatt på trappa, og farmor skal ut i morgon. Det er ikkje strødd, og ingen har tenkt på det.",
+    "fortelling": "Det er glatt på trappa, og farmor skal ut i morgen. Det er ikke strødd, og ingen har tenkt på det.",
     "provenans": "Vrien kom fordi det er glatt, og trappa er ikke strødd.",
     "neste": []
   },
@@ -373,7 +373,7 @@
         { "id": "nabo", "tekst": "Vi hjelper naboen også", "konsekvens": "Det blir en felles innsats i vinden.", "retning": "inviter" }
       ]
     },
-    "fortelling": "Det er meldt storm, og hagen står som han står. Ingen har teke inn møblar eller sikra noko, fordi ingen har gidda.",
+    "fortelling": "Det er meldt storm, og hagen står som den står. Ingen har tatt inn møbler eller sikret noe, fordi ingen har giddet.",
     "provenans": "Vrien kom fordi kvelden før endte med at noen lot som ingenting.",
     "neste": ["vri-vaer-005"]
   },
@@ -392,7 +392,7 @@
         { "id": "dekk", "tekst": "Vi dekker dem til", "konsekvens": "Det holder natten over.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Det er meldt frost om natta, og blomstene står ute i potter. Det er for tidleg på året, men det er ikkje første gong.",
+    "fortelling": "Det er meldt frost om natten, og blomstene står ute i potter. Det er for tidlig på året, men det er ikke første gang.",
     "provenans": "Vrien kom fordi det er meldt frost, og plantene står ute.",
     "neste": []
   },
@@ -411,7 +411,7 @@
         { "id": "halv", "tekst": "Vi sitter ute etterpå", "konsekvens": "Middagen blir inne, og kaffen blir ute.", "retning": "lat_som" }
       ]
     },
-    "fortelling": "Varmen har kome tilbake, og snøen på plenen er borte. Det er siste kveld, og det er lyst lenge.",
+    "fortelling": "Varmen har kommet tilbake, og snøen på plenen er borte. Det er siste kveld, og det er lyst lenge.",
     "provenans": "Vrien er en åpning i historien: været snudde til siste kveld.",
     "neste": []
   }
