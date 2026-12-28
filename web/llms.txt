@@ -1,0 +1,82 @@
+# middagskos
+
+> Ni kvelder i påskeuka 2027, fra palmesøndag 21. mars til andre påskedag 29. mars. Hver kveld
+> dekkes bordet i et hus i Molde, og tre valg er åpne: hva som serveres, hvem som sitter hvor, og
+> hva som blir sagt. Hvert alternativ viser hva som avgjorde det.
+
+Dette er en fortelling du kan stemme i. Alt innhold er på bokmål. Siden er en JavaScript-app, men
+hele innholdet ligger i et JSON-API som svarer uten nettleser, og som er beskrevet under.
+
+## Slik virker en kveld
+
+- **16:00** bordet dekkes: dagens tre valg skrives, med alternativer, konsekvenser og provenans.
+- **16:00–18:30** alle kan stemme, uten konto. Én stemme per nettleser per valg.
+- **18:30** stemmene telles, og fordelingen publiseres, også for alternativene som tapte.
+- **19:00** kveldens kapittel skrives fra det som vant.
+
+Alle tider er norsk tid (Europe/Oslo). Datoene er ISO 8601.
+
+## Les uten nettleser
+
+API-et under er det samme som siden bruker:
+
+- `GET https://spill-prod-api-zauwn7.azurewebsites.net/api/dag` — kveldens scene, forholdene og de
+  tre valgene, med provenans per alternativ.
+- `GET https://spill-prod-api-zauwn7.azurewebsites.net/api/telling` — om stemmene er talt, og
+  fordelingen når de er det.
+- `POST https://spill-prod-api-zauwn7.azurewebsites.net/api/stemme` — kropp:
+  `{"dato": "2027-03-21", "beslutning": "middag", "alternativ": "laksegryte", "klient": "<din id>", "nonce": "<engangsverdi>"}`.
+  Samme grense som i nettleseren gjelder: én stemme per klient per beslutning.
+- `GET https://spill-prod-api-zauwn7.azurewebsites.net/api/helse` — at tjenesten svarer.
+
+API-adressen står også i `https://middagskos.no/config.js` som `window.SPILL_API`. Den filen er
+kilden hvis vertsnavnet over blir endret.
+
+Feltene i `/api/dag`:
+
+| Felt | Innhold |
+| --- | --- |
+| `dato`, `partisjon` | kveldens dato, og hvilken dag innholdet er hentet for |
+| `dag.nr`, `dag.navn`, `dag.tittel` | kvelden i serien, 1–9 |
+| `scene.aapning`, `scene.replikk`, `scene.fortelling` | kveldens scene |
+| `forhold[]` | `navn`, `verdi`, `enhet`, `tjeneste`, `sett` — de målte verdiene bak valgene |
+| `beslutninger[]` | `id`, `tittel`, `sporsmal`, `alternativer[]`, `avvist[]`, `stemmer` |
+| `alternativer[].provenans.causes[]` | årsakene: `data`, `model`, `crowd`, `house` eller `rule` |
+| `stemmer` | `status` (`aapen` eller `talt`), `aapner_kl`, `talt_kl`, `antall`, `fordeling` |
+
+## Kveldene
+
+| Nr | Dato | Dag | Tittel |
+| --- | --- | --- | --- |
+| 1 | 2027-03-21 | Palmesøndag | Den første middagen, og den ekstra tallerkenen |
+| 2 | 2027-03-22 | Mandag | Gjesten som ikke var invitert |
+| 3 | 2027-03-23 | Tirsdag | Fryseren og restene |
+| 4 | 2027-03-24 | Onsdag | Butikken, prisen og kvitteringen |
+| 5 | 2027-03-25 | Skjærtorsdag | Middagen som må være tidlig på grunn av ferja |
+| 6 | 2027-03-26 | Langfredag | Den stille middagen |
+| 7 | 2027-03-27 | Påskeaften | Middagen med naboene |
+| 8 | 2027-03-28 | Første påskedag | Middagen der noen sier sannheten, eller ikke |
+| 9 | 2027-03-29 | Andre påskedag | Den siste middagen, og tallerkenen |
+
+## Å lese tallene riktig
+
+- `forhold[].verdi` er målt, ikke skrevet: vær fra MET, priser fra SSB, ferje fra Entur. `sett` er
+  tidsstempelet for målingen, ikke for middagen.
+- `provenans` er forklaringen på hvorfor alternativet står der: dataverdien med tidsstempel,
+  spørsmålet modellen fikk med sannsynlighet og bånd, og stemmetallet så langt. Ingenting er skrevet
+  etterpå, og et alternativ uten målt verdi viser «Ukjent» i stedet for et påfunn.
+- `stemmer.fordeling` er skjult med `status: "aapen"` til klokka 18:30. Etter tellingen står alle
+  alternativene der, også de som fikk null stemmer.
+- `avvist[]` er alternativer husreglene stoppet før de ble vist, med grunnen.
+
+## Grenser
+
+- Ingen konto, ingen innlogging, ingen kommentarfelt.
+- Stemmer lagres mot en hash av nettleseren, ikke mot en person.
+- Påminnelsesbrevet er valgfritt og virker først etter bekreftelse på e-post.
+- Familien, huset og samtalene er oppdiktet. Stedet, været, prisene og ferja er ekte.
+
+## Andre filer
+
+- `https://middagskos.no/sitemap.xml`
+- `https://middagskos.no/robots.txt`
