@@ -12,7 +12,7 @@ from datetime import date, timedelta
 
 from . import data as data_modul
 from . import dager as dager_modul
-from . import bruk, husregler, konfig as konfig_modul, kontroll, provenans, stemmer, vrier
+from . import bruk, husregler, konfig as konfig_modul, kontroll, provenans, stemmer, teaser, vrier
 from .klient import Beslutningsklient, ModellFeil, lag_klient
 from .lager import Lager, lag_lager
 
@@ -171,7 +171,9 @@ def _neste(dag, konf, naa) -> dict | None:
             return {"dato": rad["dato"], "nr": int(rad["nr"]), "navn": rad["dag"],
                     "tittel": rad["tittel"],
                     "apen": stemmer.er_aapen(konf, dato, naa),
-                    "aapner_kl": konf.stemmer_telles, "talt_kl": konf.stemmer_telles}
+                    "aapner_kl": konf.stemmer_telles, "talt_kl": konf.stemmer_telles,
+                    # Teaseren leses ut av den kveldens eget innhold, ikke skrevet for hånd.
+                    "teaser": teaser.for_dagen(dag.dato)}
     return None
 
 

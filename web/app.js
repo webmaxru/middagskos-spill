@@ -565,7 +565,8 @@
     var linjer = (neste.teaser && neste.teaser.linjer) || [];
     linjer.forEach(function (linje) {
       var li = document.createElement("li");
-      li.className = "neste-linje " + (linje.slag || "");
+      // Eget prefiks på klassen: «vri» er allerede navnet på kveldens vri-flate.
+      li.className = "neste-linje slag-" + (linje.slag || "kan");
       li.textContent = linje.tekst;
       liste.appendChild(li);
     });
