@@ -38,10 +38,17 @@ class Konfig:
     epost_maks_dag: int = 200
     epost_maks_time: int = 30
     nettsted: str = "https://middagskos.no"
+    api_rot: str = ""                    # adressen API-et svarer paa, med /api: den lenkene peker paa
 
     @property
     def kan_sende_epost(self) -> bool:
-        return bool(self.epost_endepunkt and self.epost_avsender and self.epost_hemmelighet)
+        """Aapen bare naar alt som trengs finnes, ogsaa adressen lenkene skal peke paa.
+
+        Uten den adressen ville bekreftelsen gaa ut med en lenke ingen faar brukt, og en paamelding
+        som ikke kan bekreftes er verre enn en paamelding som ikke er aapen.
+        """
+        return bool(self.epost_endepunkt and self.epost_avsender and self.epost_hemmelighet
+                    and self.api_rot)
 
     @property
     def bruker_modell(self) -> bool:
@@ -60,6 +67,20 @@ def _tall(verdi: str, standard: int) -> int:
         return int(verdi)
     except (TypeError, ValueError):
         return standard
+
+
+def _api_rot() -> str:
+    """Adressen API-et svarer paa, slik den skal staa i lenkene i e-posten.
+
+    Uten konfigurasjon er det funksjonsappens eget vertsnavn: WEBSITE_HOSTNAME finnes i Azure og
+    settes ogsaa av Functions Core Tools lokalt, saa standarden virker begge steder uten en
+    innstilling. SPILL_API_BASE overstyrer den, for et eget domene som api.middagskos.no.
+    """
+    egen = (os.environ.get("SPILL_API_BASE") or "").strip()
+    if egen:
+        return egen.rstrip("/")
+    vert = (os.environ.get("WEBSITE_HOSTNAME") or "").strip().strip("/")
+    return f"https://{vert}/api" if vert else ""
 
 
 def fra_miljo() -> Konfig:
@@ -86,6 +107,7 @@ def fra_miljo() -> Konfig:
         epost_maks_dag=_tall(os.environ.get("SPILL_EPOST_MAKS_DAG", "200"), 200),
         epost_maks_time=_tall(os.environ.get("SPILL_EPOST_MAKS_TIME", "30"), 30),
         nettsted=(os.environ.get("SPILL_NETTSTED") or "https://middagskos.no").rstrip("/"),
+        api_rot=_api_rot(),
     )
 
 

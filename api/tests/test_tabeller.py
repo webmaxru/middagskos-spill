@@ -123,6 +123,7 @@ def oppsett(falsk, monkeypatch):
     monkeypatch.setenv("SPILL_EPOST_ENDPOINT", "https://epost.example/")
     monkeypatch.setenv("SPILL_EPOST_AVSENDER", "middager@epost.middagskos.no")
     monkeypatch.setenv("SPILL_EPOST_HEMMELIGHET", "hemmelighet")
+    monkeypatch.setenv("SPILL_API_BASE", "https://api.middagskos.no/api")
     monkeypatch.setenv("SPILL_LAGRING_KONTO", "testkonto")
 
     lager = TabellLager("testkonto")

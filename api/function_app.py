@@ -25,8 +25,12 @@ from spill.lager import lag_lager
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 
 
-def _side(tittel: str, svar: dict) -> func.HttpResponse:
-    """En liten side til den som trykker på en lenke i en e-post."""
+def _side(tittel: str, svar: dict, hjem: str) -> func.HttpResponse:
+    """En liten side til den som trykker på en lenke i en e-post.
+
+    «Til middagskos» må peke på nettsiden: denne siden svarer på API-ets egen vert, og en relativ
+    lenke dit ville gått til funksjonsappens rot, som ikke er noe sted for en gjest.
+    """
     if svar.get("ok") and tittel == "Bekreftet":
         tekst = "Adressen er bekreftet. Du får en påminnelse hver kveld i påskeuka."
     elif svar.get("ok"):
@@ -40,7 +44,7 @@ def _side(tittel: str, svar: dict) -> func.HttpResponse:
         '<body style="font-family:system-ui,sans-serif;max-width:34rem;margin:12vh auto;'
         'padding:0 1.2rem;line-height:1.6;color:#202936;background:#fbf9f4">'
         f'<h1 style="font-size:1.4rem">{tittel}</h1><p>{tekst}</p>'
-        '<p><a href="/">Til middagskos</a></p></body></html>'
+        f'<p><a href="{hjem}/">Til middagskos</a></p></body></html>'
     )
     return func.HttpResponse(html, status_code=200 if svar.get("ok") else 400,
                              headers={"Content-Type": "text/html; charset=utf-8",
@@ -194,14 +198,14 @@ def paamelding(req: func.HttpRequest) -> func.HttpResponse:
 def bekreft(req: func.HttpRequest) -> func.HttpResponse:
     konf = konfig_modul.fra_miljo()
     svar = epost_modul.bekreft(lag_lager(konf), konf, req.params.get("t") or "")
-    return _side("Bekreftet" if svar.get("ok") else "Lenken virket ikke", svar)
+    return _side("Bekreftet" if svar.get("ok") else "Lenken virket ikke", svar, konf.nettsted)
 
 
 @app.route(route="avmeld", methods=["GET"])
 def avmeld(req: func.HttpRequest) -> func.HttpResponse:
     konf = konfig_modul.fra_miljo()
     svar = epost_modul.avmeld(lag_lager(konf), konf, req.params.get("t") or "")
-    return _side("Meldt av" if svar.get("ok") else "Lenken virket ikke", svar)
+    return _side("Meldt av" if svar.get("ok") else "Lenken virket ikke", svar, konf.nettsted)
 
 
 @app.timer_trigger(schedule="0 0,15,30,45 10-20 * * *", arg_name="timer", run_on_startup=False)

@@ -41,7 +41,7 @@ med `create`. Det gjelder to verdier som er hemmeligheter, og som derfor ikke sk
 | App-innstilling | Hemmelighet i miljøet `produksjon` | Hva den gjør |
 | --- | --- | --- |
 | `SPILL_ADMIN_NOKKEL` | `SPILL_ADMIN_NOKKEL` | nøkkelen bakrommet krever i `x-admin-nokkel`. Tom = panelet av. |
-| `SPILL_EPOST_HEMMELIGHET` | `SPILL_EPOST_HEMMELIGHET` | nøkkelen bekreft- og avmeldingslenkene utledes fra. Er den tom, er påmeldingen stengt. Endres den, slutter lenker som alt er sendt å virke. |
+| `SPILL_EPOST_HEMMELIGHET` | `SPILL_EPOST_HEMMELIGHET` | nøkkelen bekreft- og avmeldingslenkene utledes fra. Er den tom, er påmeldingen stengt. Endres den, blir nye lenker andre; lenker som alt er sendt virker fortsatt, for oppslaget er en hash av tokenet i lenken og ikke av dagens hemmelighet. |
 
 `Infrastruktur` sjekker først at begge hemmelighetene finnes og stopper uten å røre noe hvis en mangler.
 Etter utrullingen setter den dem med `az functionapp config appsettings set` og kontrollerer at de står der.
@@ -53,6 +53,24 @@ leses bare ved oppstart av prosessen, og Azure restarter appen når de endres; e
 
 En ny innstilling som ikke er en hemmelighet hører i `appInnstillinger` i malen. Da er den med i what-if, og
 den overlever utrullingen.
+
+## Lenkene i e-posten
+
+Bekreft- og avmeldingslenkene går til API-et, ikke til nettsiden: nettsiden er en Static Web App med bare
+filene sine, så `/bekreft` finnes ikke der og en lenke dit gir 404-siden. Ruten ligger i funksjonsappen,
+under `/api`.
+
+Adressen i lenkene er `SPILL_API_BASE`, som er med i `appInnstillinger` i malen. Er den tom, brukes
+funksjonsappens eget vertsnavn fra `WEBSITE_HOSTNAME`, som finnes både i Azure og under `func start`.
+Da virker lenkene uten en eneste innstilling, men de bærer med seg deploymentnavnet
+(`spill-prod-api-…azurewebsites.net`). Er den tom og `WEBSITE_HOSTNAME` ikke finnes, er påmeldingen
+stengt: en bekreftelse med en lenke ingen får brukt er verre enn ingen bekreftelse.
+
+Skal adressen være et eget domene, er rekkefølgen: legg en CNAME fra `api.middagskos.no` til
+funksjonsappens vertsnavn og en TXT `asuid.api` med appens verifiserings-ID, legg domenet inn under
+Custom domains på funksjonsappen med App Service Managed Certificate (gratis, fornyes av plattformen),
+sett `SPILL_API_BASE=https://api.middagskos.no/api` i `infra/main.bicepparam`, og oppdater
+repo-variabelen `SPILL_API_URL` til den samme adressen. Ingen av delene er gjort ennå.
 
 ## Domenet middagskos.no
 

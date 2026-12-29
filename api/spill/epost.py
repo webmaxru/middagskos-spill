@@ -6,6 +6,9 @@ siden: ingen leverandør- eller deploymentnavn, ingen intern maskinvare, bare de
 
 Lenkene utledes av adressen og en hemmelighet i stedet for å lagres: da virker avmelding for alltid,
 uten å måtte huske et token, og en lekket tabell inneholder ingen lenker som kan brukes.
+
+Adressen i lenkene er API-et, ikke nettsiden: nettsiden er en Static Web App med bare filene sine,
+så /bekreft finnes ikke der. Se konfig.api_rot.
 """
 
 from __future__ import annotations
@@ -60,7 +63,9 @@ def token(konf, adresse: str) -> str:
 
 
 def _token_noekkel(token_verdi: str) -> str:
-    return hashlib.sha256((token_verdi or "").encode("utf-8")).hexdigest()
+    """Nøkkelen raden ble skrevet med. Mellomrom rundt tokenet tåles: en lenke som er kopiert fra en
+    e-post kan ha det med seg, og et token har aldri mellomrom selv."""
+    return hashlib.sha256((token_verdi or "").strip().encode("utf-8")).hexdigest()
 
 
 def _ip_noekkel(konf, ip: str) -> str:
@@ -70,7 +75,12 @@ def _ip_noekkel(konf, ip: str) -> str:
 
 
 def lenke(konf, sti: str, adresse: str) -> str:
-    return f"{konf.nettsted}/{sti}?t={token(konf, adresse)}"
+    """Lenken går til API-et som svarer på ruten, ikke til nettsiden.
+
+    Nettsiden er en Static Web App med bare filene sine: /bekreft finnes ikke der, og en lenke dit
+    gir 404-siden. Ruten ligger i funksjonsappen, under /api, og adressen dit er konf.api_rot.
+    """
+    return f"{konf.api_rot}/{sti}?t={token(konf, adresse)}"
 
 
 def _token_til_azure() -> str:

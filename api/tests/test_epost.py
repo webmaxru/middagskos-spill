@@ -1,7 +1,10 @@
 """E-post: samtykke, dobbel bekreftelse, avmelding, tak, og påminnelse bare i sesongen."""
 
+import base64
 import dataclasses
+import re
 from datetime import date, datetime
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -10,14 +13,29 @@ from spill.lager import MinneLager
 
 DATO = date(2027, 3, 26)
 ADRESSE = "test@example.no"
+API_ROT = "https://api.example/api"
 
 
 def _konf(konf, **endringer):
     basis = dict(epost_endepunkt="https://epost.example",
                  epost_avsender="middager@epost.middagskos.no",
-                 epost_hemmelighet="hemmelig-verdi", epost_paminnelse="17:00")
+                 epost_hemmelighet="hemmelig-verdi", epost_paminnelse="17:00",
+                 api_rot=API_ROT)
     basis.update(endringer)
     return dataclasses.replace(konf, **basis)
+
+
+def _lenker(tekst: str) -> list[str]:
+    """Alle lenker i en e-posttekst, slik en leser ville trykket på dem."""
+    return re.findall(r"https?://\S+", tekst)
+
+
+def _token_fra(tekst: str, sti: str) -> str:
+    for lenke in _lenker(tekst):
+        delt = urlsplit(lenke)
+        if delt.path.endswith("/" + sti):
+            return (parse_qs(delt.query).get("t") or [""])[0]
+    raise AssertionError(f"fant ingen lenke til {sti} i teksten")
 
 
 def _naa(time: int = 12, minutt: int = 0):
@@ -129,6 +147,106 @@ def test_lenkene_utledes_av_adressen(konf):
     assert epost.token(med, "A@Example.no") == epost.token(med, "a@example.no")
     assert epost.token(med, "a@example.no") != epost.token(med, "b@example.no")
     assert "bekreft?t=" in epost.lenke(med, "bekreft", ADRESSE)
+
+
+def test_lenken_gar_til_api_ikke_til_nettsiden(konf, sendt):
+    """Lenken i en ekte bekreftelse peker på API-ets ruter, ikke på nettsiden.
+
+    29. desember gikk lenken til https://middagskos.no/bekreft, som er Static Web Appens 404-side:
+    nettsiden har bare filene sine, og rutene ligger i funksjonsappen under /api.
+    """
+    med = _konf(konf)
+    epost.meld_pa(MinneLager(), med, ADRESSE, samtykke=True, naa=_naa())
+    lenker = _lenker(sendt[0]["tekst"])
+    assert len(lenker) == 2, "én bekreftelse og én avmelding"
+    for lenke in lenker:
+        delt = urlsplit(lenke)
+        assert delt.netloc == "api.example", lenke
+        assert delt.path in ("/api/bekreft", "/api/avmeld"), lenke
+        assert delt.query.startswith("t="), lenke
+        assert delt.netloc != urlsplit(med.nettsted).netloc, "lenken skal ikke gå til nettsiden"
+
+
+def test_lenken_peker_aldri_pa_en_sti_nettsiden_ikke_har(konf, sendt):
+    """Nettsiden svarer bare på filene sine. En lenke til noe annet der er en 404."""
+    med = _konf(konf)
+    epost.meld_pa(MinneLager(), med, ADRESSE, samtykke=True, naa=_naa())
+    for lenke in _lenker(sendt[0]["tekst"]):
+        assert urlsplit(lenke).path.startswith("/api/"), lenke
+
+
+def test_lenken_fra_paminielsen_gar_ogsa_til_api(konf, sendt):
+    med = _konf(konf)
+    lager = MinneLager()
+    epost.meld_pa(lager, med, ADRESSE, samtykke=True, naa=_naa())
+    epost.bekreft(lager, med, epost.token(med, ADRESSE))
+    sendt.clear()
+    epost.paminnelse(lager, med, DATO, _naa(17))
+    avmeldinger = [lenke for lenke in _lenker(sendt[0]["tekst"])
+                   if urlsplit(lenke).path.endswith("/avmeld")]
+    assert len(avmeldinger) == 1
+    assert urlsplit(avmeldinger[0]).path == "/api/avmeld"
+
+
+def test_tokenet_har_alltid_43_tegn(konf):
+    """Formatet er en del av avtalen med lenker som alt er sendt: 32 byte, 43 tegn, uten «=».
+
+    Et token med en annen lengde kan ikke komme herfra, og da hjelper ingen oppslag.
+    """
+    verdi = epost.token(_konf(konf), ADRESSE)
+    assert len(verdi) == 43
+    assert "=" not in verdi
+    assert len(base64.urlsafe_b64decode(verdi + "=")) == 32
+
+
+def test_lenker_som_alt_er_sendt_virker_etter_at_hemmeligheten_byttes(konf, sendt):
+    """Oppslaget er en hash av tokenet i lenken, ikke av dagens hemmelighet."""
+    forst = _konf(konf)
+    lager = MinneLager()
+    epost.meld_pa(lager, forst, ADRESSE, samtykke=True, naa=_naa())
+    gammel = epost.token(forst, ADRESSE)
+
+    ny = _konf(konf, epost_hemmelighet="ny-hemmelighet")
+    assert epost.token(ny, ADRESSE) != gammel, "et nytt token for nye lenker"
+    assert epost.bekreft(lager, ny, gammel)["ok"] is True
+    assert epost.avmeld(lager, ny, gammel)["ok"] is True
+
+
+def test_mellomrom_rundt_tokenet_i_lenken_tales(konf, sendt):
+    """En lenke som er kopiert eller brutt av et e-postprogram kan ha mellomrom med seg."""
+    med = _konf(konf)
+    lager = MinneLager()
+    epost.meld_pa(lager, med, ADRESSE, samtykke=True, naa=_naa())
+    token_verdi = epost.token(med, ADRESSE)
+    assert epost.bekreft(lager, med, " " + token_verdi + "\n")["ok"] is True
+
+
+def test_uten_api_adresse_sendes_ingen_lenke(konf, sendt):
+    """En bekreftelse med en lenke ingen får brukt er verre enn ingen bekreftelse."""
+    med = _konf(konf, api_rot="")
+    svar = epost.meld_pa(MinneLager(), med, ADRESSE, samtykke=True, naa=_naa())
+    assert svar["ok"] is False and "ikke åpen" in svar["grunn"]
+    assert sendt == []
+
+
+def test_api_adressen_utledes_fra_funksjonsappens_vert(monkeypatch):
+    """Uten innstilling er adressen funksjonsappens egen vert, slik Azure oppgir den."""
+    monkeypatch.delenv("SPILL_API_BASE", raising=False)
+    monkeypatch.setenv("WEBSITE_HOSTNAME", "spill-prod-api-zauwn7.azurewebsites.net")
+    assert konfig_modul.fra_miljo().api_rot == \
+        "https://spill-prod-api-zauwn7.azurewebsites.net/api"
+
+
+def test_api_adressen_kan_overstyres_uten_utrulling(monkeypatch):
+    monkeypatch.setenv("SPILL_API_BASE", "https://api.middagskos.no/api/")
+    assert konfig_modul.fra_miljo().api_rot == "https://api.middagskos.no/api"
+
+
+def test_uten_api_adresse_er_pameldingen_stengt(monkeypatch):
+    monkeypatch.delenv("SPILL_API_BASE", raising=False)
+    monkeypatch.delenv("WEBSITE_HOSTNAME", raising=False)
+    assert konfig_modul.fra_miljo().api_rot == ""
+    assert konfig_modul.fra_miljo().kan_sende_epost is False
 
 
 def test_ingen_leverandoernavn_i_det_abonnenten_faar(konf):
