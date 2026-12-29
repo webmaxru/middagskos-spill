@@ -40,3 +40,10 @@ def test_resultatet_hentes_uten_omlasting():
     js = _les("app.js")
     assert 'API + "/telling"' in js
     assert "TELLING_MAKS" in js, "uten tak kan siden spørre i det uendelige"
+
+
+def test_neste_kveld_er_skjult_til_det_finnes():
+    """Seksjonen for i morgen skal ikke ta plass før API-et har en kveld å vise."""
+    html = _les("index.html")
+    seksjon = html[html.index('id="neste"'):]
+    assert "hidden" in seksjon.split(">")[0]

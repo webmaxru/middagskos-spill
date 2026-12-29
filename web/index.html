@@ -118,17 +118,25 @@
 </header>
 
 <main class="ramme">
+  <section class="helt" aria-labelledby="helt-tittel">
+    <h1 id="helt-tittel">En gåte du er med på å bygge, og med på å løse.</h1>
+    <p class="helt-ingress">Ni kvelder i påskeuka 2027 dekker et hus i Molde bordet, og du bestemmer hva
+      som skjer: hva som serveres, hvem som sitter hvor, og hva som blir sagt. Du, de andre som er
+      innom, og været, prisen og ferja bygger kvelden. Klokka 18:00 slår kveldens vri inn, klokka 18:30
+      er svaret talt, og hvert kort viser hva som avgjorde det.</p>
+  </section>
+
   <section class="forklaring" aria-labelledby="forklaring-tittel">
     <h2 id="forklaring-tittel">Ni kvelder, tre valg hver kveld</h2>
-    <p>I påskeuka 2027 dekker en familie i Molde bordet hver kveld, og du bestemmer tre ting: hva som
-      serveres, hvor alle sitter, og hva som blir sagt. Hvert valg viser hva som avgjorde det: været,
-      prisen, ferja og det huset ikke snakker om. Stemmene er åpne fra 16:00, telles klokka 18:30, og
-      middagen skrives klokka 19:00 fra det som vant.</p>
+    <p>Tre valg hver kveld: hva som serveres, hvor alle sitter, og hva som blir sagt. Stemmevinduet
+      står åpent hele dagen, og stenger når stemmene telles klokka 18:30. Da publiseres fordelingen, og
+      middagen skrives klokka 19:00 fra det som vant. I samme sekund åpner stemmevinduet for neste
+      kveld, så det finnes alltid en kveld å stemme i.</p>
   </section>
 
   <div class="kveld">
     <section class="scene" aria-labelledby="aapning">
-      <h1 id="aapning">Bordet er dekket. Noen har satt fram en tallerken for mye.</h1>
+      <h2 id="aapning">Bordet er dekket. Noen har satt fram en tallerken for mye.</h2>
       <p class="replikk" id="replikk">«Skal ikke far settes på plass?» sier noen, og ingen svarer.</p>
       <p class="fortelling" id="fortelling">Det er palmesøndag, og det regner på vinduene i Molde.</p>
       <ul class="forhold" id="forhold" aria-label="Dagens virkelige forhold"></ul>
@@ -150,10 +158,11 @@
     <div class="vri-tekst">
       <p class="vri-merke">Kveldens vri</p>
       <h2 id="vri-tittel"></h2>
+      <p class="vri-status" id="vri-status"></p>
       <p class="vri-fortelling" id="vri-fortelling"></p>
       <p class="vri-provenans" id="vri-provenans"></p>
     </div>
-    <div class="vri-valg">
+    <div class="vri-valg" id="vri-valg">
       <ul class="vri-bevis" id="vri-bevis" aria-label="Verdien som utløste vrien"></ul>
       <p class="vri-sporsmal" id="vri-sporsmal"></p>
       <ul class="vri-alternativer" id="vri-alternativer"></ul>
@@ -171,12 +180,23 @@
     <p>Middagen skrives klokka 19:00 fra det som vant. Du trenger ingen konto for å lese den.</p>
   </section>
 
+  <section class="neste" id="neste" aria-labelledby="neste-tittel" hidden>
+    <p class="neste-merke" id="neste-merke">I morgen</p>
+    <h2 id="neste-tittel"></h2>
+    <ul class="neste-linjer" id="neste-linjer" hidden></ul>
+    <p class="neste-aapent" id="neste-aapent"></p>
+    <p class="neste-lenke-rad" id="neste-lenke-rad" hidden>
+      <a id="neste-lenke" href="">Til <span id="neste-lenke-dag"></span></a>
+    </p>
+  </section>
+
   <section class="pamelding" id="pamelding" aria-labelledby="pamelding-tittel">
     <div class="pamelding-tekst">
-      <h2 id="pamelding-tittel">Få en påminnelse hver kveld</h2>
-      <p>Ni kvelder, ett brev hver kveld klokka <span id="pamelding-tid">17:00</span>, med kveldens tre valg og en lenke. Du kan melde
-        deg av med én lenke, og vi sender ingenting etter påske.</p>
-      <p class="stengt" id="pamelding-stengt">Påminnelsen er ikke åpen ennå. Den åpner før påske, og da kan du melde deg på her.</p>
+      <h2 id="pamelding-tittel">Få brevet når kvelden er avgjort</h2>
+      <p>Ett brev hver kveld i påskeuka, klokka <span id="pamelding-tid">18:45</span>: hva kveldens vri
+        ble, hvordan det gikk, og en lenke til siden så du ser det selv. Samtidig åpner stemmevinduet
+        for neste kveld. Du kan melde deg av med én lenke, og vi sender ingenting etter påske.</p>
+      <p class="stengt" id="pamelding-stengt">Brevet er ikke åpent ennå. Det åpner før påske, og da kan du melde deg på her.</p>
     </div>
     <div class="pamelding-skjema">
       <form id="pamelding-skjema" novalidate hidden>
@@ -185,7 +205,7 @@
         </label>
         <label class="samtykke">
           <input id="pamelding-samtykke" type="checkbox" name="samtykke" required>
-          <span>Jeg vil ha påminnelsen, og jeg kan melde meg av når som helst.</span>
+          <span>Jeg vil ha brevet, og jeg kan melde meg av når som helst.</span>
         </label>
         <button type="submit">Meld meg på</button>
       </form>

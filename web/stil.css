@@ -55,6 +55,26 @@ main.ramme { padding-block: clamp(1.1rem, 2.6vw, 2rem) clamp(2rem, 5vw, 3.4rem);
 
 h1 { font-size: clamp(1.75rem, 2.4vw + 1rem, 3.2rem); line-height: 1.1; margin: 0 0 0.9rem; font-weight: 600; text-wrap: balance; }
 
+/* Helt øverst: det som leses før noe annet, og som sier hva dette er i én åndedrett. */
+.helt { margin: 0 0 clamp(1.2rem, 3vw, 2rem); }
+.helt h1 { max-width: 26ch; }
+
+.helt-ingress {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--dempa);
+  font-size: clamp(1.02rem, 0.4vw + 1rem, 1.14rem);
+}
+
+/* Scenen er kveldens åpning, ikke sidens tittel: den er en h2, og litt mindre enn helseteksten. */
+.scene h2 {
+  font-size: clamp(1.4rem, 1.2vw + 1rem, 2rem);
+  line-height: 1.15;
+  margin: 0 0 0.9rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
 .replikk { font-style: italic; color: var(--dempa); font-size: 1.06rem; margin: 0 0 0.9rem; }
 
 .fortelling { margin: 0 0 1.3rem; max-width: 60ch; }
@@ -136,6 +156,19 @@ h1 { font-size: clamp(1.75rem, 2.4vw + 1rem, 3.2rem); line-height: 1.1; margin: 
 }
 
 .vri h2 { font-size: 1.35rem; margin: 0 0 0.5rem; line-height: 1.2; }
+
+/* Før vrien slår inn er det bare én tekst, og da skal flaten ikke ha en tom kolonne ved siden av. */
+.vri.venter { grid-template-columns: minmax(0, 1fr); }
+
+.vri-status {
+  margin: 0 0 0.5rem;
+  color: var(--aksent);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.vri-status:empty { display: none; }
 .vri-fortelling { margin: 0 0 0.6rem; max-width: 58ch; }
 .vri-provenans { margin: 0; color: var(--dempa); font-size: 0.94rem; max-width: 58ch; }
 
@@ -346,6 +379,43 @@ h1 { font-size: clamp(1.75rem, 2.4vw + 1rem, 3.2rem); line-height: 1.1; margin: 
 
 .sete h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
 .sete p { margin: 0; color: var(--dempa); font-size: 0.95rem; }
+
+/* Neste kveld: hva som kan skje, og hva det avhenger av. */
+.neste {
+  display: grid;
+  gap: 0.4rem;
+  background: var(--flate);
+  border: 1px solid var(--strek);
+  border-radius: var(--radius);
+  padding: clamp(0.9rem, 2vw, 1.2rem) clamp(1rem, 2.2vw, 1.4rem);
+  margin: 0 0 clamp(1.4rem, 3vw, 2rem);
+}
+
+.neste-merke {
+  margin: 0;
+  color: var(--aksent);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.neste h2 { font-size: 1.15rem; margin: 0; line-height: 1.25; }
+
+.neste-linjer {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.96rem;
+  max-width: 62ch;
+}
+
+.neste-linje.avhenger, .neste-linje.kan_ikke { color: var(--dempa); }
+
+.neste-aapent { margin: 0.35rem 0 0; color: var(--dempa); font-family: var(--sans); font-size: 0.86rem; }
+.neste-lenke-rad { margin: 0.2rem 0 0; font-family: var(--sans); font-size: 0.9rem; }
+.neste-lenke-rad a { color: var(--aksent); }
 
 .pamelding {
   display: grid;

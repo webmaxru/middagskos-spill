@@ -23,7 +23,7 @@ MILJO = {
     "SPILL_EPOST_ENDPOINT": "https://epost.example",
     "SPILL_EPOST_AVSENDER": "middager@epost.middagskos.no",
     "SPILL_EPOST_HEMMELIGHET": "hemmelig-verdi",
-    "SPILL_EPOST_PAMINNELSE": "17:00",
+    "SPILL_EPOST_PAMINNELSE": "18:45",
     "SPILL_API_BASE": "https://api.middagskos.no/api",
 }
 
@@ -56,7 +56,7 @@ def sendt(monkeypatch):
 @pytest.fixture()
 def klokke(monkeypatch):
     """Fast klokke, slik at påminnelsen kan testes uten å vente på riktig minutt."""
-    monkeypatch.setattr(konfig_modul, "naa", lambda: _naa(17, 0))
+    monkeypatch.setattr(konfig_modul, "naa", lambda: _naa(18, 45))
 
 
 @pytest.fixture()
@@ -180,8 +180,9 @@ def test_paaminnelsen_sender_til_bekreftede_en_gang(aapen, lager, sendt, klokke)
     assert len(sendt) == 1, "påminnelsen går bare én gang per dag"
 
 
-def test_paaminnelsen_gjor_ingenting_for_klokka(aapen, lager, sendt, monkeypatch):
-    monkeypatch.setattr(konfig_modul, "naa", lambda: _naa(16, 30))
+def test_paaminnelsen_gjor_ingenting_for_tellingen(aapen, lager, sendt, monkeypatch):
+    """Klokka 18:00 er kvelden ikke talt, og brevet venter til 18:30."""
+    monkeypatch.setattr(konfig_modul, "naa", lambda: _naa(18, 0))
     med = konfig_modul.fra_miljo()
     epost.meld_pa(lager, med, ADRESSE, samtykke=True, naa=_naa())
     epost.bekreft(lager, med, epost.token(med, ADRESSE))

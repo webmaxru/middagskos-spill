@@ -10,9 +10,22 @@
   var TELLING_MAKS = 15;
   var KLIENT_NOKKEL = "middagskos.klient";
   var STEMME_NOKKEL = "middagskos.stemmer";
+  var VRI_SPORRING_MS = 60000;
+  var VRI_MAKS = 20;
+  // ?dato=2027-03-22 gjør det mulig å gå til en annen kveld, og å komme tilbake til den senere.
+  var DATO = (function () {
+    try { return new URLSearchParams(window.location.search).get("dato") || ""; } catch (e) { return ""; }
+  })();
   var dag = null;
 
   function tekst(el, verdi) { el.textContent = verdi == null ? "" : String(verdi); }
+
+  function dagSporring() { return DATO ? "?dato=" + encodeURIComponent(DATO) : ""; }
+
+  function marsdag(iso) {
+    var d = new Date(iso + "T12:00:00");
+    return isNaN(d.getTime()) ? "" : d.getDate() + ". mars";
+  }
 
   // Uten en tidsgrense blir «Dekker bordet …» stående for alltid når API-et henger, og en stemmeknapp
   // blir disabled for alltid når kallet henger. Alt går gjennom denne.
@@ -162,7 +175,15 @@
     knapp.setAttribute("aria-pressed", "false");
     knapp.setAttribute("aria-label", "Stem på " + alternativ.tekst);
     knapp.textContent = "Stem";
-    knapp.addEventListener("click", function () { stem(beslutning.id, alternativ.id, li, knapp); });
+    // Er vinduet ikke åpent, sier knappen hvorfor i stedet for å se død ut.
+    var stemmeStatus = (beslutning.stemmer && beslutning.stemmer.status) || "aapen";
+    if (stemmeStatus === "aapen") {
+      knapp.addEventListener("click", function () { stem(beslutning.id, alternativ.id, li, knapp); });
+    } else {
+      knapp.disabled = true;
+      knapp.textContent = stemmeStatus === "talt" ? "Talt" : (stemmeStatus === "stengt" ? "Stengt" : "Åpner");
+      knapp.title = stemmeTekst(beslutning);
+    }
 
     var tekstblokk = document.createElement("div");
     var t = document.createElement("div");
@@ -316,12 +337,20 @@
     else {
       var skjult = document.createElement("p");
       skjult.className = "stemmetallet";
-      skjult.textContent = beslutning.stemmer.status === "talt"
-        ? "Stemmene er talt."
-        : "Stemmene er skjult til klokka " + beslutning.stemmer.talt_kl + ".";
+      skjult.textContent = stemmeTekst(beslutning);
       seksjon.appendChild(skjult);
     }
     return seksjon;
+  }
+
+  // Én setning per tilstand, så en lukket knapp aldri står uten grunn.
+  function stemmeTekst(beslutning) {
+    var s = beslutning.stemmer || {};
+    var til = s.talt_kl || "18:30";
+    if (s.status === "talt") return "Stemmene er talt klokka " + til + ".";
+    if (s.status === "stengt") return "Stemmingen er stengt for denne kvelden. Kvelden skrives likevel.";
+    if (s.status === "skjult") return "Stemmevinduet åpner når kvelden før er talt, klokka " + til + ".";
+    return "Stemmene er skjult til klokka " + til + ". Stemmevinduet står åpent til da.";
   }
 
   function stem(beslutningId, alternativId, kort, knapp) {
@@ -402,6 +431,7 @@
   // Etter at klokka har passert tellingen skal resultatet dukke opp uten at noen laster siden på nytt.
   // Vi spør det lille /telling-endepunktet, ikke hele dagen, og gir oss etter et kvarter.
   var tellingForsoek = 0;
+  var vriForsoek = 0;
 
   function foelgTellingen(data) {
     var liste = Array.isArray(data.beslutninger) ? data.beslutninger : [];
@@ -456,12 +486,32 @@
   function visVri(data) {
     var seksjon = document.getElementById("vri");
     var vri = data.vri;
+    var status = data.vri_status || {};
+    var valg = document.getElementById("vri-valg");
     if (!seksjon) return;
     if (!vri || !vri.id) {
+      // Før vrien slår inn står det bare når den kommer. Vrien er kveldens vendepunkt, og et
+      // vendepunkt som ligger åpent fra morgenen er ikke et vendepunkt.
+      if (status.status === "venter") {
+        tekst(document.getElementById("vri-tittel"), "Vrien slår inn klokka " + (status.klokke || "18:00") + ".");
+        tekst(document.getElementById("vri-status"), "Den kan endre ett av valgene, og den vises her når den har slått inn.");
+        tekst(document.getElementById("vri-fortelling"), "");
+        tekst(document.getElementById("vri-provenans"), "");
+        tekst(document.getElementById("vri-sporsmal"), "");
+        document.getElementById("vri-bevis").innerHTML = "";
+        document.getElementById("vri-alternativer").innerHTML = "";
+        if (valg) valg.hidden = true;
+        seksjon.classList.add("venter");
+        seksjon.hidden = false;
+        return;
+      }
       seksjon.hidden = true;
       return;
     }
+    if (valg) valg.hidden = false;
+    seksjon.classList.remove("venter");
     tekst(document.getElementById("vri-tittel"), vri.tittel || "Kveldens vri");
+    tekst(document.getElementById("vri-status"), "Slo inn klokka " + (vri.klokke || "18:00") + ".");
     tekst(document.getElementById("vri-fortelling"), vri.fortelling || "");
     tekst(document.getElementById("vri-provenans"), vri.provenans || "");
 
@@ -496,9 +546,81 @@
     seksjon.hidden = false;
   }
 
+  // Neste kveld: hva som kan skje, og hva det avhenger av. Linjene kommer ferdig skrevet fra API-et,
+  // som bare sier det den neste kveldens egne data og vrier tillater.
+  function visNeste(data) {
+    var seksjon = document.getElementById("neste");
+    var neste = data.neste;
+    if (!seksjon) return;
+    if (!neste || !neste.dato) {
+      seksjon.hidden = true;
+      return;
+    }
+    var navn = (neste.navn || "").toLowerCase();
+    tekst(document.getElementById("neste-merke"), "I morgen");
+    tekst(document.getElementById("neste-tittel"), neste.tittel || neste.navn || "");
+
+    var liste = document.getElementById("neste-linjer");
+    liste.innerHTML = "";
+    var linjer = (neste.teaser && neste.teaser.linjer) || [];
+    linjer.forEach(function (linje) {
+      var li = document.createElement("li");
+      li.className = "neste-linje " + (linje.slag || "");
+      li.textContent = linje.tekst;
+      liste.appendChild(li);
+    });
+    liste.hidden = !linjer.length;
+
+    tekst(document.getElementById("neste-aapent"), neste.apen
+      ? "Stemmevinduet for " + navn + " er åpent nå, og telles klokka " + (neste.talt_kl || "18:30") + "."
+      : "Stemmevinduet for " + navn + " åpner når kvelden i kveld er talt, klokka " +
+        (neste.aapner_kl || "18:30") + ".");
+
+    var rad = document.getElementById("neste-lenke-rad");
+    if (neste.apen) {
+      document.getElementById("neste-lenke").href = "?dato=" + encodeURIComponent(neste.dato);
+      tekst(document.getElementById("neste-lenke-dag"), navn + " " + marsdag(neste.dato));
+      if (rad) rad.hidden = false;
+    } else if (rad) {
+      rad.hidden = true;
+    }
+    seksjon.hidden = false;
+  }
+
+  // Klokka 18:00 skal vrien dukke opp uten at noen laster siden på nytt. Vi spør det samme
+  // /dag-endepunktet, venter til klokka har passert, og gir oss etter et visst antall forsøk.
+  function foelgVrien(data) {
+    var status = (data && data.vri_status) || {};
+    if (status.status !== "venter") return;
+    if (vriForsoek >= VRI_MAKS) return;
+    var deler = String(status.klokke || "18:00").split(":");
+    var naa = new Date();
+    var naar = new Date(naa.getFullYear(), naa.getMonth(), naa.getDate(),
+                        Number(deler[0]) || 0, Number(deler[1]) || 0);
+    var vent = naar.getTime() - naa.getTime();
+    if (vent > 0) {
+      setTimeout(sjekkVrien, Math.min(vent + 2000, 900000));
+      return;
+    }
+    setTimeout(sjekkVrien, VRI_SPORRING_MS);
+  }
+
+  function sjekkVrien() {
+    vriForsoek += 1;
+    hent(API + "/dag" + dagSporring(), { tidsgrense: 8000 })
+      .then(function (svar) { return svar.ok ? svar.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        if (data.vri && data.vri.id) { lastDagen(); return; }
+        if (dag) foelgVrien(data);
+      })
+      .catch(function () { if (dag) foelgVrien(dag); });
+  }
+
   function tegn(data) {
     dag = data;
     tellingForsoek = 0;
+    vriForsoek = 0;
     var scene = data.scene || {};
     var liste = Array.isArray(data.beslutninger) ? data.beslutninger : [];
     var navn = data.dag && data.dag.navn ? data.dag.navn : "Middag";
@@ -524,6 +646,7 @@
 
     visKveldsbilde(data);
     visVri(data);
+    visNeste(data);
 
     var beholder = document.getElementById("beslutninger");
     beholder.innerHTML = "";
@@ -551,6 +674,8 @@
     });
     tekst(document.getElementById("kreditering"), krediteringer.join(" · "));
 
+    foelgVrien(data);
+
     if (data.prove) {
       var prove = document.createElement("p");
       prove.className = "laster";
@@ -565,7 +690,7 @@
     var beholder = document.getElementById("beslutninger");
     beholder.innerHTML = '<p class="laster" id="laster">Dekker bordet …</p>';
     meld("");
-    hent(API + "/dag")
+    hent(API + "/dag" + dagSporring())
       .then(function (svar) {
         if (!svar.ok) throw new Error("Bordet kunne ikke dekkes akkurat nå.");
         return svar.json();

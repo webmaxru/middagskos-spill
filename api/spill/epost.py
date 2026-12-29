@@ -25,7 +25,7 @@ import uuid
 from base64 import urlsafe_b64encode
 from datetime import date, datetime, timedelta
 
-from . import bruk, dager as dager_modul, konfig as konfig_modul
+from . import bruk, dager as dager_modul, konfig as konfig_modul, stemmer, vrier
 
 logger = logging.getLogger(__name__)
 
@@ -34,10 +34,12 @@ TOKEN = "token"
 STATUS_VENTER = "venter"
 STATUS_BEKREFTET = "bekreftet"
 STATUS_AVMELDT = "avmeldt"
-SAMTYKKE_VERSJON = "2026-12-samtykke-1"
+SAMTYKKE_VERSJON = "2026-12-samtykke-2"
 SAMTYKKE_TEKST = (
-    "Jeg vil ha en påminnelse hver kveld i påskeuka 2027 fra middagskos.no, med kveldens tre valg "
-    "og en lenke. Jeg kan melde meg av når som helst med én lenke, og adressen brukes ikke til noe annet."
+    "Jeg vil ha ett brev fra middagskos hver kveld i påskeuka 2027, når kveldens vri og resultat er "
+    "klart: hva vrien ble, hvordan det gikk, og en lenke til siden så jeg ser det selv. I samme brev "
+    "står det at stemmevinduet for neste kveld er åpent. Jeg kan melde meg av når som helst med én "
+    "lenke, og adressen brukes ikke til noe annet."
 )
 VENTER_MINUTTER = 10
 PER_IP_PER_TIME = 5
@@ -209,7 +211,8 @@ def meld_pa(lager, konf, adresse: str, samtykke: bool, ip: str = "",
 def _bekreftelsestekst(konf, adresse: str) -> str:
     return (
         "Hei!\n\n"
-        "Du har bedt om påminnelse fra middagskos hver kveld i påskeuka 2027.\n\n"
+        "Du har bedt om ett brev fra middagskos hver kveld i påskeuka 2027, når kveldens vri og "
+        "resultat er klart.\n\n"
         "Trykk her for å bekrefte at det er du:\n"
         f"{lenke(konf, 'bekreft', adresse)}\n\n"
         "Du samtykket til dette:\n"
@@ -248,26 +251,83 @@ def _i_sesongen(dato: date) -> bool:
     return SESONG_START <= dato <= SESONG_SLUTT
 
 
-def kveldens_tekst(konf, dato: date) -> str:
+def _vri_tekst(lager, dato: date) -> list[str]:
+    """Vrien som ble valgt for denne kvelden, slik den ble lagret da den slo inn."""
+    try:
+        valgt = lager.hent(vrier.TABELL, dato.isoformat(), vrier.VALGT)
+    except Exception:  # lagring skal aldri stoppe et brev
+        valgt = None
+    if not valgt or not valgt.get("id"):
+        return []
+    vri = next((v for v in vrier.alle() if v.get("id") == valgt["id"]), None)
+    if not vri:
+        return []
+    return [f"Vrien som slo inn: {vri.get('tittel', '')}", str(vri.get("fortelling") or "").strip(), ""]
+
+
+def _resultat(lager, konf, dato: date, innhold: dict) -> list[str]:
+    """Det som faktisk ble talt: flest stemmer per valg, med tallet. Ingen tall uten stemmer bak."""
+    linjer: list[str] = []
+    for beslutning in innhold.get("beslutninger") or []:
+        alternativer = beslutning.get("alternativer") or []
+        telling = stemmer.telling(lager, dato, beslutning["id"], alternativer, konf)
+        antall = telling.get("fordeling_antall") or {}
+        tittel = beslutning.get("tittel") or beslutning["id"]
+        if not telling.get("antall"):
+            linjer.append(f"{tittel}: ingen stemmer kom inn.")
+            continue
+        topp = max(antall.values())
+        vinnere = [a.get("tekst", a["id"]) for a in alternativer if antall.get(a["id"], 0) == topp]
+        if len(vinnere) == 1:
+            linjer.append(f"{tittel}: «{vinnere[0]}» fikk flest stemmer, {topp} av {telling['antall']}.")
+        else:
+            linjer.append(f"{tittel}: «" + "» og «".join(vinnere) + "» fikk like mange stemmer, "
+                          f"{topp} av {telling['antall']}.")
+    return linjer
+
+
+def _neste_setning(konf, dato: date) -> str:
+    """Neste kveld i serien, med når vinduet for den står åpent. Datoene kommer fra sesongfilen."""
+    for rad in dager_modul.alle():
+        if rad["dato"] > dato.isoformat():
+            neste = date.fromisoformat(rad["dato"])
+            return (f"Stemmevinduet for {rad['dag'].lower()} {neste.day}. mars er åpent nå, "
+                    f"og står åpent til klokka {konf.stemmer_telles}, når den kvelden telles.")
+    return "Det var den siste kvelden i serien. Takk for at du var med."
+
+
+def kveldens_tekst(konf, dato: date, lager=None) -> str:
+    """Brevet om kvelden: vrien, resultatet, lenken til siden, og at neste vindu er åpent.
+
+    Brevet går ut etter tellingen, så det kan si hva som skjedde i stedet for å be folk stemme.
+    Uten lager blir det brevet uten tall: ingen resultatlinjer, aldri oppdiktede.
+    """
     dag = dager_modul.dagens(dato)
     linjer = [f"Kvelden i middagskos: {dag.navn} {dato.day}. mars 2027.", ""]
-    for beslutning in dag.innhold.get("beslutninger") or []:
-        linjer.append(beslutning.get("sporsmal") or beslutning.get("tittel", ""))
-        for alternativ in beslutning.get("alternativer") or []:
-            linjer.append(f"  - {alternativ.get('tekst', alternativ['id'])}")
+    if lager is not None:
+        linjer += _vri_tekst(lager, dato)
+        linjer.append(f"Resultatet, talt klokka {konf.stemmer_telles}:")
+        linjer += _resultat(lager, konf, dato, dag.innhold)
         linjer.append("")
-    linjer.append(f"Stemmene telles klokka {konf.stemmer_telles}. Du finner kvelden her:")
-    linjer.append(f"{konf.nettsted}/")
+    linjer.append(f"Se kvelden slik den ble: {konf.nettsted}/?dato={dato.isoformat()}")
+    linjer.append("")
+    linjer.append(_neste_setning(konf, dato))
     return "\n".join(linjer)
 
 
 def paminnelse(lager, konf, dato: date, naa: datetime | None = None) -> dict:
-    """Sender kveldens påminnelse til alle som har bekreftet. Idempotent per dag."""
+    """Sender brevet om kvelden til alle som har bekreftet. Idempotent per dag.
+
+    Brevet sier hva vrien ble og hvordan det gikk, så det kan ikke gå ut før stemmene er talt.
+    """
     naa = naa or konfig_modul.naa()
     if not konf.kan_sende_epost:
         return {"ok": False, "grunn": "E-post er ikke satt opp."}
     if not _i_sesongen(dato):
         return {"ok": True, "sendt": 0, "grunn": "Utenfor sesongen."}
+    if naa < konfig_modul.klokke(dato, konf.stemmer_telles):
+        return {"ok": False, "grunn": "Kvelden er ikke talt ennå. Brevet går ut etter tellingen "
+                                      f"klokka {konf.stemmer_telles}."}
     if lager.hent(TABELL, f"utsendt:{dato.isoformat()}", "dag"):
         return {"ok": True, "sendt": 0, "allerede": True}
 
@@ -276,9 +336,9 @@ def paminnelse(lager, konf, dato: date, naa: datetime | None = None) -> dict:
     sendt = 0
     for rad in mottakere:
         adresse = rad["adresse"]
-        tekst = kveldens_tekst(konf, dato) + "\n\n" + \
+        tekst = kveldens_tekst(konf, dato, lager) + "\n\n" + \
             f"Vil du slutte å få denne? Trykk her:\n{lenke(konf, 'avmeld', adresse)}\n"
-        if send(lager, konf, adresse, f"Kveldens tre valg: {dager_modul.dagens(dato).navn}",
+        if send(lager, konf, adresse, f"Kveldens vri og resultat: {dager_modul.dagens(dato).navn}",
                 tekst, dato).get("ok"):
             sendt += 1
         else:

@@ -34,7 +34,7 @@ class Konfig:
     epost_endepunkt: str = ""            # ACS-endepunktet, fra malen
     epost_avsender: str = ""             # verifisert avsenderadresse
     epost_hemmelighet: str = ""          # brukes til aa utlede bekreft- og avmeldingslenker
-    epost_paminnelse: str = "17:00"      # naar paaminnelsen gaar ut, kan flyttes uten patch
+    epost_paminnelse: str = "18:45"      # naar brevet om kvelden gaar ut, etter tellingen klokka 18:30
     epost_maks_dag: int = 200
     epost_maks_time: int = 30
     nettsted: str = "https://middagskos.no"
@@ -103,7 +103,7 @@ def fra_miljo() -> Konfig:
         epost_endepunkt=(os.environ.get("SPILL_EPOST_ENDPOINT") or "").rstrip("/"),
         epost_avsender=(os.environ.get("SPILL_EPOST_AVSENDER") or "").strip(),
         epost_hemmelighet=os.environ.get("SPILL_EPOST_HEMMELIGHET") or "",
-        epost_paminnelse=(os.environ.get("SPILL_EPOST_PAMINNELSE") or "17:00").strip(),
+        epost_paminnelse=(os.environ.get("SPILL_EPOST_PAMINNELSE") or "18:45").strip(),
         epost_maks_dag=_tall(os.environ.get("SPILL_EPOST_MAKS_DAG", "200"), 200),
         epost_maks_time=_tall(os.environ.get("SPILL_EPOST_MAKS_TIME", "30"), 30),
         nettsted=(os.environ.get("SPILL_NETTSTED") or "https://middagskos.no").rstrip("/"),

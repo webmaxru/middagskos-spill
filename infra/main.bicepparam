@@ -31,6 +31,7 @@ param kiLeverandor = 'azure'
 // E-post: den delte ACS-tjenesten i samme ressursgruppe, ingen egen ressurs.
 param epostTjeneste = 'middagskos-prod-kommunikasjon'
 param epostAvsender = 'middager@epost.middagskos.no'
-// 17:00, ikke 18:30: stemmene telles 18:30, så påminnelsen må komme før.
-param epostPaminnelse = '17:00'
+// 18:45: brevet sier hva vrien ble og hvordan det gikk, så det går ut etter tellingen klokka 18:30.
+param epostPaminnelse = '18:45'
+param vriKlokke = '18:00'
 param nettsted = 'https://middagskos.no'

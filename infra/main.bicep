@@ -44,8 +44,11 @@ param epostTjeneste string = 'middagskos-prod-kommunikasjon'
 @description('Verifisert avsenderadresse på den delte tjenesten.')
 param epostAvsender string = 'middager@epost.middagskos.no'
 
-@description('Når påminnelsen går ut. 17:00 fordi stemmene telles 18:30, så folk har tid til å stemme.')
-param epostPaminnelse string = '17:00'
+@description('Når brevet om kvelden går ut. 18:45, etter at stemmene er talt 18:30, fordi brevet sier hva vrien ble og hvordan det gikk.')
+param epostPaminnelse string = '18:45'
+
+@description('Når kveldens vri slår inn. Før det sier siden bare når den kommer.')
+param vriKlokke string = '18:00'
 
 @description('Adressen spilleren bruker i lenker i e-posten.')
 param nettsted string = 'https://middagskos.no'
@@ -299,8 +302,8 @@ var appInnstillinger = [
   { name: 'SPILL_FOUNDRY_ENDPOINT', value: empty(foundryKontoNavn) ? '' : 'https://${foundryKontoNavn}.services.ai.azure.com' }
   { name: 'SPILL_FOUNDRY_DEPLOYMENT', value: foundryDeployment }
   { name: 'SPILL_KONTAKT', value: kontakt }
-  { name: 'SPILL_STEMMER_AAPNER', value: '16:00' }
   { name: 'SPILL_STEMMER_TELLES', value: '18:30' }
+  { name: 'SPILL_VRI_KLOKKE', value: vriKlokke }
   { name: 'SPILL_MAKS_MODELLKALL', value: '400' }
   { name: 'SPILL_EPOST_ENDPOINT', value: empty(epostTjeneste) ? '' : 'https://${kommunikasjon!.properties.hostName}' }
   { name: 'SPILL_EPOST_AVSENDER', value: epostAvsender }

@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from spill import bruk, epost, konfig as konfig_modul
+from spill import bruk, dager as dager_modul, epost, konfig as konfig_modul, stemmer, vrier
 from spill.lager import MinneLager
 
 DATO = date(2027, 3, 26)
@@ -19,7 +19,7 @@ API_ROT = "https://api.example/api"
 def _konf(konf, **endringer):
     basis = dict(epost_endepunkt="https://epost.example",
                  epost_avsender="middager@epost.middagskos.no",
-                 epost_hemmelighet="hemmelig-verdi", epost_paminnelse="17:00",
+                 epost_hemmelighet="hemmelig-verdi", epost_paminnelse="18:45",
                  api_rot=API_ROT)
     basis.update(endringer)
     return dataclasses.replace(konf, **basis)
@@ -118,9 +118,9 @@ def test_paminnelsen_gaar_bare_til_bekreftede_og_bare_en_gang(konf, sendt):
     epost.bekreft(lager, med, epost.token(med, "en@example.no"))
     sendt.clear()
 
-    forste = epost.paminnelse(lager, med, DATO, _naa(17))
+    forste = epost.paminnelse(lager, med, DATO, _naa(18, 45))
     assert forste["sendt"] == 1, "bare den bekreftede"
-    andre = epost.paminnelse(lager, med, DATO, _naa(17, 15))
+    andre = epost.paminnelse(lager, med, DATO, _naa(19, 15))
     assert andre["sendt"] == 0 and andre.get("allerede") is True
 
 
@@ -130,7 +130,7 @@ def test_utenfor_sesongen_sendes_ingenting(konf, sendt):
     epost.meld_pa(lager, med, ADRESSE, samtykke=True, naa=_naa())
     epost.bekreft(lager, med, epost.token(med, ADRESSE))
     sendt.clear()
-    svar = epost.paminnelse(lager, med, date(2027, 4, 5), _naa(17))
+    svar = epost.paminnelse(lager, med, date(2027, 4, 5), _naa(18, 45))
     assert svar["sendt"] == 0 and "sesong" in svar["grunn"]
 
 
@@ -181,7 +181,8 @@ def test_lenken_fra_paminielsen_gar_ogsa_til_api(konf, sendt):
     epost.meld_pa(lager, med, ADRESSE, samtykke=True, naa=_naa())
     epost.bekreft(lager, med, epost.token(med, ADRESSE))
     sendt.clear()
-    epost.paminnelse(lager, med, DATO, _naa(17))
+    # Brevet går ut etter tellingen klokka 18:30, så det sier hva som skjedde.
+    epost.paminnelse(lager, med, DATO, _naa(18, 45))
     avmeldinger = [lenke for lenke in _lenker(sendt[0]["tekst"])
                    if urlsplit(lenke).path.endswith("/avmeld")]
     assert len(avmeldinger) == 1
@@ -251,7 +252,7 @@ def test_uten_api_adresse_er_pameldingen_stengt(monkeypatch):
 
 def test_ingen_leverandoernavn_i_det_abonnenten_faar(konf):
     med = _konf(konf)
-    tekst = epost.kveldens_tekst(med, DATO) + epost._bekreftelsestekst(med, ADRESSE)
+    tekst = epost.kveldens_tekst(med, DATO, MinneLager()) + epost._bekreftelsestekst(med, ADRESSE)
     for ord_ in ("Microsoft-Decision", "dep-decision", "Foundry", "deployment", "leverandor"):
         assert ord_ not in tekst
 
@@ -259,3 +260,73 @@ def test_ingen_leverandoernavn_i_det_abonnenten_faar(konf):
 def test_uten_oppsett_er_pameldingen_stengt(konf, sendt):
     svar = epost.meld_pa(MinneLager(), konf, ADRESSE, samtykke=True)
     assert svar["ok"] is False and "ikke åpen" in svar["grunn"]
+
+
+def test_brevet_sier_vri_resultat_lenke_og_neste_vindu(konf):
+    """Brevet skal svare på det påmeldingen lover: hva vrien ble, hvordan det gikk, og neste vindu."""
+    med = _konf(konf)
+    lager = MinneLager()
+    dag = dager_modul.dagens(DATO)
+    middag = next(b for b in dag.innhold["beslutninger"] if b["id"] == "middag")
+    gyldige = [a["id"] for a in middag["alternativer"]]
+    for nummer in range(3):   # tre stemmer på den første, én på den andre: et flertall, ikke en uavgjort
+        stemmer.stem(lager, med, DATO, "middag", gyldige[0], f"klient-{nummer}0000",
+                     f"nonce-{nummer}0000", gyldige, naa=_naa(17))
+    stemmer.stem(lager, med, DATO, "middag", gyldige[1], "klient-9000000", "nonce-9000000",
+                 gyldige, naa=_naa(17))
+    vri = next(v for v in vrier.alle() if 6 in (v.get("dager") or []))
+    lager.sett(vrier.TABELL, DATO.isoformat(), vrier.VALGT, {"id": vri["id"]})
+
+    brev = epost.kveldens_tekst(med, DATO, lager)
+    assert vri["tittel"] in brev, "brevet skal si hvilken vri som slo inn"
+    assert "Resultatet, talt klokka 18:30" in brev
+    assert "fikk flest stemmer" in brev, "resultatet skal være talt opp, ikke gjettet"
+    assert f"{med.nettsted}/?dato={DATO.isoformat()}" in brev, "lenken skal lede til kvelden"
+    assert "Stemmevinduet for" in brev and "er åpent nå" in brev
+
+
+def test_brevet_uten_stemmer_dikter_ikke_opp_et_resultat(konf):
+    med = _konf(konf)
+    brev = epost.kveldens_tekst(med, DATO, MinneLager())
+    assert "ingen stemmer kom inn" in brev
+    assert "fikk flest stemmer" not in brev
+
+
+def test_siste_brev_sier_at_serien_er_slutt(konf):
+    med = _konf(konf)
+    brev = epost.kveldens_tekst(med, date(2027, 3, 29), MinneLager())
+    assert "siste kvelden" in brev
+    assert "Stemmevinduet for" not in brev
+
+
+def test_brevet_gaar_ikke_ut_foer_tellingen(konf, sendt):
+    """Brevet sier hva som skjedde, så det kan ikke gå ut før stemmene er talt."""
+    med = _konf(konf)
+    lager = MinneLager()
+    epost.meld_pa(lager, med, ADRESSE, samtykke=True, naa=_naa())
+    epost.bekreft(lager, med, epost.token(med, ADRESSE))
+    sendt.clear()
+
+    svar = epost.paminnelse(lager, med, DATO, _naa(18, 0))
+    assert svar["ok"] is False and "talt" in svar["grunn"]
+    assert sendt == []
+    assert lager.hent(epost.TABELL, f"utsendt:{DATO.isoformat()}", "dag") is None
+
+
+def test_samtykket_lover_det_brevet_faktisk_gjor():
+    for ord_ in ("vri", "resultat", "lenke", "neste kveld"):
+        assert ord_ in epost.SAMTYKKE_TEKST, f"samtykket skal nevne «{ord_}»"
+
+
+def test_brevet_sier_like_mange_stemmer_naar_det_er_uavgjort(konf):
+    med = _konf(konf)
+    lager = MinneLager()
+    dag = dager_modul.dagens(DATO)
+    middag = next(b for b in dag.innhold["beslutninger"] if b["id"] == "middag")
+    gyldige = [a["id"] for a in middag["alternativer"]]
+    stemmer.stem(lager, med, DATO, "middag", gyldige[0], "klient-1000000", "nonce-1000000",
+                 gyldige, naa=_naa(17))
+    stemmer.stem(lager, med, DATO, "middag", gyldige[1], "klient-2000000", "nonce-2000000",
+                 gyldige, naa=_naa(17))
+    brev = epost.kveldens_tekst(med, DATO, lager)
+    assert "fikk like mange stemmer" in brev, "en uavgjort kveld skal sies som uavgjort"

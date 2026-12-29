@@ -32,7 +32,7 @@ def _side(tittel: str, svar: dict, hjem: str) -> func.HttpResponse:
     lenke dit ville gått til funksjonsappens rot, som ikke er noe sted for en gjest.
     """
     if svar.get("ok") and tittel == "Bekreftet":
-        tekst = "Adressen er bekreftet. Du får en påminnelse hver kveld i påskeuka."
+        tekst = "Adressen er bekreftet. Du får ett brev hver kveld i påskeuka, når vrien og resultatet er klart."
     elif svar.get("ok"):
         tekst = "Adressen er meldt av. Du hører ikke mer fra oss."
     else:
