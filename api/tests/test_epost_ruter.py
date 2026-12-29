@@ -6,7 +6,9 @@ miljøvariablene slik den gjør på serveren, og sendingene fanges i stedet for 
 """
 
 import json
+import re
 from datetime import date, datetime
+from urllib.parse import parse_qs, urlsplit
 
 import azure.functions as func
 import pytest
@@ -22,6 +24,7 @@ MILJO = {
     "SPILL_EPOST_AVSENDER": "middager@epost.middagskos.no",
     "SPILL_EPOST_HEMMELIGHET": "hemmelig-verdi",
     "SPILL_EPOST_PAMINNELSE": "17:00",
+    "SPILL_API_BASE": "https://api.middagskos.no/api",
 }
 
 
@@ -59,6 +62,8 @@ def klokke(monkeypatch):
 @pytest.fixture()
 def aapen(monkeypatch):
     """Påmeldingen er åpen: samme variabler som Infrastruktur setter i Azure."""
+    # Verten til funksjonsappen skal ikke avgjøre testen: adressen står i MILJO.
+    monkeypatch.delenv("WEBSITE_HOSTNAME", raising=False)
     for navn, verdi in MILJO.items():
         monkeypatch.setenv(navn, verdi)
 
@@ -67,6 +72,7 @@ def aapen(monkeypatch):
 def stengt(monkeypatch):
     for navn in MILJO:
         monkeypatch.delenv(navn, raising=False)
+    monkeypatch.delenv("WEBSITE_HOSTNAME", raising=False)
 
 
 def _post(kropp, sti="paamelding", hoder=None):
@@ -84,6 +90,23 @@ def _get(sti, parametre=None):
 
 def _kropp(svar):
     return json.loads(svar.get_body().decode("utf-8"))
+
+
+def _tekst(svar) -> str:
+    return svar.get_body().decode("utf-8")
+
+
+def _lenker(tekst: str) -> list[str]:
+    return re.findall(r"https?://\S+", tekst)
+
+
+def _token_fra(tekst: str, sti: str) -> str:
+    """Tokenet fra lenken i e-posten, slik en leser ville trykket på den."""
+    for lenke in _lenker(tekst):
+        delt = urlsplit(lenke)
+        if delt.path.endswith("/" + sti):
+            return (parse_qs(delt.query).get("t") or [""])[0]
+    raise AssertionError(f"fant ingen lenke til {sti} i teksten")
 
 
 def test_paamelding_med_ugyldig_adresse_gir_400(aapen, lager, sendt):
@@ -173,3 +196,74 @@ def test_rutene_er_registrert():
     navn = {funksjon.get_function_name() for funksjon in function_app.app.get_functions()}
     assert {"helse", "dag", "stemme", "telling", "bakrom",
             "paamelding", "bekreft", "avmeld"} <= navn
+
+
+def test_lenken_i_bekreftelsen_peker_pa_api_ikke_pa_nettsiden(aapen, lager, sendt):
+    """Lenken skal gå til API-et, som svarer på ruten, og ikke til nettsiden.
+
+    29. desember gikk den til https://middagskos.no/bekreft, som er Static Web Appens 404-side.
+    """
+    function_app.paamelding(_post({"epost": ADRESSE, "samtykke": True}))
+    lenker = _lenker(sendt[0]["tekst"])
+    assert len(lenker) == 2
+    for lenke in lenker:
+        delt = urlsplit(lenke)
+        assert delt.netloc == "api.middagskos.no", lenke
+        assert delt.path in ("/api/bekreft", "/api/avmeld"), lenke
+        assert delt.netloc != urlsplit(konfig_modul.fra_miljo().nettsted).netloc
+
+
+def test_lenken_peker_pa_en_rute_som_finnes(aapen, lager, sendt):
+    """Hver lenke i bekreftelsen navngir en funksjon i funksjonsappen, under /api."""
+    function_app.paamelding(_post({"epost": ADRESSE, "samtykke": True}))
+    for lenke in _lenker(sendt[0]["tekst"]):
+        delt = urlsplit(lenke)
+        assert delt.path.startswith("/api/"), lenke
+        siste = delt.path.rsplit("/", 1)[-1]
+        assert callable(getattr(function_app, siste, None)), \
+            f"{lenke} peker ikke på en rute i funksjonsappen"
+
+
+def test_bekreft_og_avmeld_virker_fra_lenken_en_ekte_paamelding_gav(aapen, lager, sendt):
+    """Hele veien: påmelding, lenken fra e-posten, bekreftelse, og avmelding med samme token."""
+    svar = function_app.paamelding(_post({"epost": ADRESSE, "samtykke": True}))
+    assert svar.status_code == 200
+    assert len(sendt) == 1
+
+    token_verdi = _token_fra(sendt[0]["tekst"], "bekreft")
+    assert token_verdi, "bekreftelsen må ha et token i lenken"
+
+    bekreftet = function_app.bekreft(_get("bekreft", {"t": token_verdi}))
+    assert bekreftet.status_code == 200, _tekst(bekreftet)
+    assert "Bekreftet" in _tekst(bekreftet)
+    assert lager.hent(epost.TABELL, "epost", epost._nokkel(ADRESSE))["status"] == epost.STATUS_BEKREFTET
+
+    avmeldt = function_app.avmeld(_get("avmeld", {"t": token_verdi}))
+    assert avmeldt.status_code == 200, _tekst(avmeldt)
+    assert lager.hent(epost.TABELL, "epost", epost._nokkel(ADRESSE))["status"] == epost.STATUS_AVMELDT
+
+
+def test_avmeldingslenken_i_bekreftelsen_virker_uten_a_bekrefte_forst(aapen, lager, sendt):
+    """Den som angrer seg trykker på avmeldingen i bekreftelsen, ikke på bekreftelsen."""
+    function_app.paamelding(_post({"epost": ADRESSE, "samtykke": True}))
+    token_verdi = _token_fra(sendt[0]["tekst"], "avmeld")
+    svar = function_app.avmeld(_get("avmeld", {"t": token_verdi}))
+    assert svar.status_code == 200, _tekst(svar)
+    assert lager.hent(epost.TABELL, "epost", epost._nokkel(ADRESSE))["status"] == epost.STATUS_AVMELDT
+
+
+def test_siden_etter_bekreftelsen_lenker_til_nettsiden(aapen, lager, sendt):
+    """Siden svarer på API-ets vert, så «Til middagskos» må være en absolutt lenke til nettsiden."""
+    function_app.paamelding(_post({"epost": ADRESSE, "samtykke": True}))
+    svar = function_app.bekreft(_get("bekreft", {"t": _token_fra(sendt[0]["tekst"], "bekreft")}))
+    assert 'href="https://middagskos.no/"' in _tekst(svar)
+
+
+def test_paamelding_uten_api_adresse_gir_404(aapen, lager, sendt, monkeypatch):
+    """Uten adressen lenkene skal peke på, er påmeldingen stengt i stedet for å sende en død lenke."""
+    monkeypatch.delenv("SPILL_API_BASE")
+    for kropp in ({}, {"epost": ADRESSE, "samtykke": True}):
+        svar = function_app.paamelding(_post(kropp))
+        assert svar.status_code == 404
+        assert "ikke åpen" in _kropp(svar)["feil"]
+    assert sendt == []

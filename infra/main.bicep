@@ -50,6 +50,9 @@ param epostPaminnelse string = '17:00'
 @description('Adressen spilleren bruker i lenker i e-posten.')
 param nettsted string = 'https://middagskos.no'
 
+@description('Adressen API-et svarer på, med /api, slik den står i bekreft- og avmeldingslenkene. Tom = funksjonsappens eget vertsnavn, WEBSITE_HOSTNAME.')
+param apiBase string = ''
+
 @description('Eget domene for nettsiden, f.eks. «middagskos.no». Begge domenene under lages når den er satt.')
 param egetDomene string = ''
 
@@ -303,6 +306,7 @@ var appInnstillinger = [
   { name: 'SPILL_EPOST_AVSENDER', value: epostAvsender }
   { name: 'SPILL_EPOST_PAMINNELSE', value: epostPaminnelse }
   { name: 'SPILL_NETTSTED', value: nettsted }
+  { name: 'SPILL_API_BASE', value: apiBase }
 ]
 
 resource funksjon 'Microsoft.Web/sites@2024-04-01' = {
