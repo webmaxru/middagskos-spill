@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from . import dager as dager_modul, husregler, vrier
+from . import data as data_modul, dager as dager_modul, husregler, vrier
 
 # Tjenestene heter det samme i innholdet som i koden. Det er ordene en leser ser.
 TJENESTEORD = {"vaer": "været", "prisindeks": "prisen", "ferje": "ferja"}
@@ -44,19 +44,6 @@ def _liste(ord_: list[str]) -> str:
     if len(ord_) == 1:
         return ord_[0]
     return ", ".join(ord_[:-1]) + " og " + ord_[-1]
-
-
-def _dato_tjenester(innhold: dict) -> list[str]:
-    """Tjenestene den kvelden faktisk henter. Uten dem kan ingen vri som venter på dem slå inn."""
-    data = innhold.get("data") or {}
-    ut: list[str] = []
-    if data.get("sted"):
-        ut.append("vaer")
-    if data.get("prisindeks"):
-        ut.append("prisindeks")
-    if data.get("reise"):
-        ut.append("ferje")
-    return ut
 
 
 def _tjenester(alternativer: list[dict], hentet: list[str]) -> list[str]:
@@ -136,7 +123,7 @@ def for_dagen(dato: date) -> dict | None:
         return None
     innhold = dager_modul.dagens(date.fromisoformat(rad["dato"])).innhold
     husstand = innhold.get("husstand") or {}
-    hentet = _dato_tjenester(innhold)
+    hentet = data_modul.tjenester(innhold)
 
     kan: list[dict] = []
     brukte: list[dict] = []

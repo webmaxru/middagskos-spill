@@ -12,7 +12,7 @@ from datetime import date
 
 import pytest
 
-from spill import dager as dager_modul, husregler, teaser
+from spill import data as data_modul, dager as dager_modul, husregler, teaser
 from test_spraak import nynorske_ord
 
 DAGER = dager_modul.alle()
@@ -82,7 +82,7 @@ def test_avhenger_bare_av_noe_kvelden_faktisk_henter():
     ord_til_tjeneste = {ordet: tjeneste for tjeneste, ordet in teaser.TJENESTEORD.items()}
     for rad, t in _teasere():
         nabo = _nabo(rad)
-        hentet = set(teaser._dato_tjenester(_innhold(nabo)))
+        hentet = set(data_modul.tjenester(_innhold(nabo)))
         assert hentet, f"{nabo['dag']} henter ingen data"
         for ordet in t["avhenger_av"]:
             tjeneste = ord_til_tjeneste.get(ordet)

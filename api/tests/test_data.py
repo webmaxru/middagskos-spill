@@ -20,3 +20,11 @@ def test_forhold_som_json():
     rad = forhold.som_json()
     assert rad == {"navn": "prisindeks", "verdi": "+9,4 prosent", "enhet": "siste tolv måneder",
                    "tjeneste": "ssb", "sett": "2027-03-21T14:00:00Z", "ok": True}
+
+
+def test_tjenestene_er_de_dagen_ber_om():
+    """Én kilde for hva en kveld henter, så hentingen og innholdet ikke kan gå fra hverandre."""
+    assert data.tjenester({"data": {"sted": {"lat": 1, "lon": 2}}}) == ["vaer"]
+    assert data.tjenester({"data": {"sted": {"lat": 1, "lon": 2}, "prisindeks": True,
+                                    "reise": {"fra": {}, "til": {}}}}) == ["vaer", "prisindeks", "ferje"]
+    assert data.tjenester({"data": {}}) == []
