@@ -41,3 +41,11 @@ def test_loggen_viser_aldri_verdiene():
         if "echo" in linje:
             for navn in HEMMELIGHETER:
                 assert f"${navn}" not in linje, f"linje {nummer} skriver ut verdien av {navn}"
+
+
+def test_malen_setter_vritiden_og_brevklokka():
+    """Vrien slår inn 18:00 og brevet går ut 18:45, og begge står i malen."""
+    mal = MAL.read_text(encoding="utf-8")
+    assert "'SPILL_VRI_KLOKKE'" in mal
+    assert "'SPILL_STEMMER_AAPNER'" not in mal, "klokka 16:00 er ikke lenger en åpningstid"
+    assert "param epostPaminnelse string = '18:45'" in mal

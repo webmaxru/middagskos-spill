@@ -28,11 +28,16 @@ Det deler modellen, ikke infrastrukturen.
 
 ## Motoren
 
-1. **16:00, bordet dekkes.** Datahentingen kjører, husreglene filtrerer kandidatene, modellen scorer de
+1. **Hele dagen, stemmen.** Vinduet for en kveld åpner når kvelden før er talt, og stenger når kvelden
+   selv telles. Det finnes ikke et tidsrom uten en kveld å stemme i. Én stemme per nettleser per
+   beslutning, låst med nonce og hash.
+2. **15:30, bordet dekkes.** Datahentingen kjører, husreglene filtrerer kandidatene, modellen scorer de
    som er igjen, og provenansen skrives før noen ser alternativene.
-2. **16:00 til 18:30, stemmen.** Én stemme per nettleser per beslutning, låst med nonce og hash.
-3. **18:30, tellingen.** Fordeling, retning og dybde publiseres, også taperne.
-4. **19:00, middagen.** Kapitlet er skrevet på forhånd og betinget på vinneren, modellens bånd og dagens datafakta.
+3. **18:00, vrien.** Kveldens vri slår inn, og vises med verdien som utløste den. Før det sier siden
+   bare når den kommer.
+4. **18:30, tellingen.** Fordeling, retning og dybde publiseres, også taperne. Brevet om kvelden går ut,
+   og vinduet for neste kveld åpner i samme sekund.
+5. **19:00, middagen.** Kapitlet er skrevet på forhånd og betinget på vinneren, modellens bånd og dagens datafakta.
 
 Modellen svarer på typede spørsmål (`noul`, `score`, `choice`) og gir sannsynligheter, ikke prosa.
 Kapitlene skrives av et menneske. Modellen velger ikke teksten.

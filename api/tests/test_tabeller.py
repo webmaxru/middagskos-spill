@@ -274,7 +274,7 @@ def test_paminnelsen_gaar_bare_til_bekreftede(oppsett):
     oppsett["sendt"].clear()
 
     svar = epost_modul.paminnelse(lager, konf, date(2027, 3, 21),
-                                  datetime(2027, 3, 21, 17, 0, tzinfo=konfig_modul.TIDSSONE))
+                                  datetime(2027, 3, 21, 18, 45, tzinfo=konfig_modul.TIDSSONE))
 
     assert svar == {"ok": True, "sendt": 1}
     assert [mottaker["til"] for mottaker in oppsett["sendt"]] == [ADRESSE]

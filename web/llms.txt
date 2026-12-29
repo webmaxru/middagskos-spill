@@ -9,9 +9,12 @@ hele innholdet ligger i et JSON-API som svarer uten nettleser, og som er beskrev
 
 ## Slik virker en kveld
 
-- **16:00** bordet dekkes: dagens tre valg skrives, med alternativer, konsekvenser og provenans.
-- **16:00–18:30** alle kan stemme, uten konto. Én stemme per nettleser per valg.
-- **18:30** stemmene telles, og fordelingen publiseres, også for alternativene som tapte.
+- **Hele dagen** stemmevinduet står åpent: det åpnet klokka 18:30 kvelden før, da den kvelden ble
+  talt, og stenger klokka 18:30 når denne kvelden telles. Én stemme per nettleser per valg, uten konto.
+- **15:30** bordet dekkes: dagens tre valg skrives, med alternativer, konsekvenser og provenans.
+- **18:00** kveldens vri slår inn, med verdien som utløste den.
+- **18:30** stemmene telles, fordelingen publiseres, også for alternativene som tapte, brevet om
+  kvelden går ut, og stemmevinduet for neste kveld åpner.
 - **19:00** kveldens kapittel skrives fra det som vant.
 
 Alle tider er norsk tid (Europe/Oslo). Datoene er ISO 8601.
@@ -42,7 +45,9 @@ Feltene i `/api/dag`:
 | `forhold[]` | `navn`, `verdi`, `enhet`, `tjeneste`, `sett` — de målte verdiene bak valgene |
 | `beslutninger[]` | `id`, `tittel`, `sporsmal`, `alternativer[]`, `avvist[]`, `stemmer` |
 | `alternativer[].provenans.causes[]` | årsakene: `data`, `model`, `crowd`, `house` eller `rule` |
-| `stemmer` | `status` (`aapen` eller `talt`), `aapner_kl`, `talt_kl`, `antall`, `fordeling` |
+| `stemmer` | `status` (`aapen`, `skjult`, `talt` eller `stengt`), `aapner_kl`, `aapner`, `talt_kl`, `antall`, `fordeling` |
+| `vri`, `vri_status` | kveldens vri etter at den har slått inn (`status: "slatt_inn"`); før det er `vri` null og `vri_status` sier `venter` og klokka den slår inn |
+| `neste` | neste kveld: `dato`, `nr`, `navn`, `tittel`, `apen`, `aapner_kl`, `talt_kl` |
 
 ## Kveldene
 
@@ -73,7 +78,8 @@ Feltene i `/api/dag`:
 
 - Ingen konto, ingen innlogging, ingen kommentarfelt.
 - Stemmer lagres mot en hash av nettleseren, ikke mot en person.
-- Påminnelsesbrevet er valgfritt og virker først etter bekreftelse på e-post.
+- Brevet om kvelden er valgfritt og virker først etter bekreftelse på e-post. Det går ut etter
+  tellingen, med vrien, resultatet og lenken til siden, og sier at neste stemmevindu er åpent.
 - Familien, huset og samtalene er oppdiktet. Stedet, været, prisene og ferja er ekte.
 
 ## Andre filer

@@ -126,3 +126,37 @@ def test_skjemaet_er_skjult_til_pameldingen_er_aapen():
     js = _les("app.js")
     assert "apen.aapen" in js
     assert "pameldingSkjema.hidden = false" in js
+
+
+def test_helseteksten_staar_oeverst_og_sier_hva_dette_er():
+    """Første skjermbilde skal svare på hva dette er, i én åndedrett."""
+    html = _les("index.html")
+    assert 'class="helt"' in html
+    start = html.index("<h1")
+    assert start < html.index('class="forklaring"'), "helseteksten skal stå over forklaringen"
+    helt = html[start:html.index('class="forklaring"')]
+    assert 'id="helt-tittel"' in helt, "det er helseteksten som er sidens h1"
+    for ord_ in ("gåte", "bygge", "løse", "18:00", "18:30"):
+        assert ord_ in helt, f"helseteksten skal nevne «{ord_}»"
+
+
+def test_knappen_sier_hvorfor_den_ikke_virker():
+    js = _les("app.js")
+    for tekst in ("Stemmene er talt klokka", "Stemmingen er stengt for denne kvelden",
+                  "Stemmevinduet åpner når kvelden før er talt",
+                  "Stemmevinduet står åpent til da"):
+        assert tekst in js, f"en lukket stemmeknapp mangler «{tekst}»"
+
+
+def test_vrien_sier_naar_den_slaar_inn():
+    js = _les("app.js")
+    assert "vri_status" in js
+    assert "Vrien slår inn klokka" in js
+    assert "Slo inn klokka" in js
+
+
+def test_pameldingen_lover_brevet_om_resultatet():
+    html = _les("index.html")
+    tekst = html[html.index('id="pamelding"'):html.index("</main>")]
+    for ord_ in ("vri", "lenke", "neste kveld", "18:45"):
+        assert ord_ in tekst, f"påmeldingen skal nevne «{ord_}»"
