@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from spill import dager, husregler
+from spill import data, dager, husregler
 
 INNHOLD = Path(__file__).resolve().parent.parent / "spill" / "innhold"
 RETNINGER = {"husets", "inviter", "lat_som", "trekk_seg", "snakk_om_det"}
@@ -70,3 +70,23 @@ def test_reise_peker_pa_en_hentbar_tjeneste(rad):
     if bruker_ferje:
         reise = innhold["data"]["reise"]
         assert reise["fra"] and reise["til"] and reise["naar"]
+
+
+@pytest.mark.parametrize("rad", SKREVET, ids=lambda rad: rad["fil"])
+def test_hver_datakobling_henter_dagen_selv(rad):
+    """En kobling mot en tjeneste dagen ikke ber om, blir aldri hentet.
+
+    Da står kortet med «kilden svarte ikke» om noe ingen har spurt, og det er ikke et manglende
+    svar, det er en feil i innholdet. Tirsdag 23. mars pekte på prisen uten å hente den.
+    """
+    innhold = _les(rad)
+    hentet = set(data.tjenester(innhold))
+    feil = []
+    for beslutning in innhold["beslutninger"]:
+        for alternativ in beslutning["alternativer"]:
+            for kobling in alternativ.get("datakobling") or []:
+                if kobling["tjeneste"] not in hentet:
+                    feil.append(f"{beslutning['id']}/{alternativ['id']} peker på "
+                                f"{kobling['tjeneste']}, men dagen henter "
+                                f"{sorted(hentet) or 'ingenting'}")
+    assert not feil, "datakobling mot en tjeneste dagen ikke henter:\n" + "\n".join(feil)

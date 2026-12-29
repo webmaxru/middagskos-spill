@@ -199,17 +199,36 @@ def allergen_kilde(allergen: str) -> Forhold:
                    snap.get("hentet", ""), True, {"kreditering": snap.get("kreditering", "")})
 
 
+def tjenester(dag: dict) -> list[str]:
+    """Tjenestene denne dagen ber om, utledet av `data`-blokken og i den rekkefølgen de hentes.
+
+    Én kilde for spørsmålet «hva henter denne kvelden?». Både hentingen og testen som holder
+    innholdet i ørene bruker den: en kobling mot en tjeneste dagen ikke ber om, blir aldri hentet,
+    og da står kortet med «kilden svarte ikke» om noe ingen har spurt.
+    """
+    data = dag.get("data") or {}
+    ut: list[str] = []
+    if data.get("sted"):
+        ut.append("vaer")
+    if data.get("prisindeks"):
+        ut.append("prisindeks")
+    if data.get("reise"):
+        ut.append("ferje")
+    return ut
+
+
 def hent_forhold(dag: dict, konfig, lager=None, dato: date | None = None) -> dict[str, Forhold]:
-    """Henter de tre tjenestene, og noterer hvert nett-kall som faktisk ble gjort.
+    """Henter de tjenestene dagen ber om, og noterer hvert nett-kall som faktisk ble gjort.
 
     Bufrede svar noteres ikke: de er ingen kall til MET, SSB eller Entur, og skal ikke telles som en.
     """
     ut: dict[str, Forhold] = {}
     data = dag.get("data") or {}
-    if data.get("sted"):
-        ut["vaer"] = vaer(data["sted"], konfig, maal=bruk.maaler(lager, dato, "vaer"))
-    if data.get("prisindeks"):
-        ut["prisindeks"] = prisindeks(konfig, maal=bruk.maaler(lager, dato, "prisindeks"))
-    if data.get("reise"):
-        ut["ferje"] = ferje(data["reise"], konfig, maal=bruk.maaler(lager, dato, "ferje"))
+    for tjeneste in tjenester(dag):
+        if tjeneste == "vaer":
+            ut["vaer"] = vaer(data["sted"], konfig, maal=bruk.maaler(lager, dato, "vaer"))
+        elif tjeneste == "prisindeks":
+            ut["prisindeks"] = prisindeks(konfig, maal=bruk.maaler(lager, dato, "prisindeks"))
+        elif tjeneste == "ferje":
+            ut["ferje"] = ferje(data["reise"], konfig, maal=bruk.maaler(lager, dato, "ferje"))
     return ut
