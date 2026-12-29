@@ -1,13 +1,18 @@
 """Valg av vri: deterministisk, stabilt gjennom kvelden, og bare når den treffer dagen."""
 
-from datetime import date
+from datetime import date, datetime
 from types import SimpleNamespace
 
+from spill import konfig as konfig_modul
 from spill import tjeneste, vrier
 from spill.klient import MockKlient
 from spill.lager import MinneLager
 
 DATO = date(2027, 3, 26)   # dag 6
+
+
+def _naa(time: int, minutt: int = 0):
+    return datetime(2027, 3, 26, time, minutt, tzinfo=konfig_modul.TIDSSONE)
 
 
 def _vri(**endringer):
@@ -99,7 +104,7 @@ def test_som_json_har_det_siden_trenger():
 
 def test_lag_dagen_har_vrien_med(konf, uten_nett):
     lager = MinneLager()
-    dag = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager)
+    dag = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager, naa=_naa(19))
     assert "vri" in dag
     vri = dag["vri"]
     assert vri is not None, "dag 6 har vrier som treffer"
@@ -110,9 +115,18 @@ def test_lag_dagen_har_vrien_med(konf, uten_nett):
 
 def test_lag_dagen_gir_samme_vri_to_ganger(konf, uten_nett):
     lager = MinneLager()
-    en = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager)
-    to = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager)
+    en = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager, naa=_naa(19))
+    to = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager, naa=_naa(19))
     assert en["vri"]["id"] == to["vri"]["id"]
+
+
+def test_vrien_blir_valgt_men_ikke_vist_foer_klokka_atten(konf, uten_nett):
+    """Valget tas og lagres med en gang, men siden ser det ikke før vrien slår inn."""
+    lager = MinneLager()
+    dag = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=lager, naa=_naa(17))
+    assert dag["vri"] is None
+    assert dag["vri_status"]["status"] == "venter"
+    assert lager.hent(vrier.TABELL, DATO.isoformat(), vrier.VALGT)["id"].startswith("vri-")
 
 
 def test_dag_uten_vri_har_null(konf, uten_nett, monkeypatch, tmp_path):

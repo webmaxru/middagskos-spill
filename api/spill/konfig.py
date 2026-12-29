@@ -22,8 +22,8 @@ class Konfig:
     foundry_nokkel: str = ""
     lagringskonto: str = ""
     kontakt: str = "salnikov@gmail.com"
-    stemmer_aapner: str = "16:00"
-    stemmer_telles: str = "18:30"
+    stemmer_telles: str = "18:30"           # da telles stemmene, og vinduet for neste kveld aapner
+    vri_klokke: str = "18:00"               # da slaar kveldens vri inn, og vises for foerste gang
     simulerte_stemmer: str = "skjul"     # skjul | tell
     tidsavbrudd_s: float = 8.0
     maks_modellkall_per_dogn: int = 400
@@ -91,8 +91,8 @@ def fra_miljo() -> Konfig:
         foundry_nokkel=os.environ.get("SPILL_FOUNDRY_NOKKEL") or "",
         lagringskonto=(os.environ.get("SPILL_LAGRING_KONTO") or "").strip(),
         kontakt=(os.environ.get("SPILL_KONTAKT") or "salnikov@gmail.com").strip(),
-        stemmer_aapner=os.environ.get("SPILL_STEMMER_AAPNER") or "16:00",
         stemmer_telles=os.environ.get("SPILL_STEMMER_TELLES") or "18:30",
+        vri_klokke=(os.environ.get("SPILL_VRI_KLOKKE") or "18:00").strip(),
         simulerte_stemmer=(os.environ.get("SPILL_SIMULERTE_STEMMER") or "skjul").strip().lower(),
         tidsavbrudd_s=float(_tall(os.environ.get("SPILL_TIDSAVBRUDD", "8"), 8)),
         maks_modellkall_per_dogn=_tall(os.environ.get("SPILL_MAKS_MODELLKALL", "400"), 400),

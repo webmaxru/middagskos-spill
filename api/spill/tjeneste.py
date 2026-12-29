@@ -159,6 +159,22 @@ def _vri_bevis(vri: dict, forhold: dict) -> list[dict]:
     return [record] if record else []
 
 
+def _neste(dag, konf, naa) -> dict | None:
+    """Kvelden etter, og om stemmevinduet for den står åpent nå. Siste kveld har ingen neste.
+
+    Etter tellingen klokka 18:30 er det denne kvelden som kan stemmes, så siden må kunne peke på
+    den uten at noen regner datoer selv.
+    """
+    for rad in dager_modul.alle():
+        if rad["dato"] > dag.dato.isoformat():
+            dato = date.fromisoformat(rad["dato"])
+            return {"dato": rad["dato"], "nr": int(rad["nr"]), "navn": rad["dag"],
+                    "tittel": rad["tittel"],
+                    "apen": stemmer.er_aapen(konf, dato, naa),
+                    "aapner_kl": konf.stemmer_telles, "talt_kl": konf.stemmer_telles}
+    return None
+
+
 def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
               lager: Lager | None = None, naa=None) -> dict:
     konf = konf or konfig_modul.fra_miljo()
@@ -170,6 +186,9 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
     husstand = innhold.get("husstand") or {}
     forhold = data_modul.hent_forhold(innhold, konf, lager=lager, dato=dato)
     vri = _velg_vri(dato, dag, forhold, lager)
+    # Vrien er kveldens vendepunkt, og den slår inn klokka 18:00. Før det sier siden bare når den
+    # kommer: en vri som ligger åpen fra morgenen er ikke en vri, den er en opplysning.
+    vri_slatt = bool(vri) and naa >= konfig_modul.klokke(dato, konf.vri_klokke)
 
     # Leverandør og deployment står ikke her: dette er det besøkende kan hente. De samme
     # opplysningene ligger i admin-svaret, der de er beviset på hvilken motor som svarte.
@@ -224,7 +243,9 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
             "stemmer": {
                 "status": ("stengt" if kontroll.stengt(lager, dato)
                            else ("talt" if talt else ("aapen" if stemmer.er_aapen(konf, dato, naa) else "skjult"))),
-                "aapner_kl": konf.stemmer_aapner,
+                # Vinduet åpner når kvelden før er talt, og stenger når denne kvelden telles.
+                "aapner_kl": konf.stemmer_telles,
+                "aapner": stemmer.vindu(konf, dato)[0].isoformat(timespec="minutes"),
                 "talt_kl": konf.stemmer_telles,
                 "antall": telling["antall"] if telling else None,
                 "fordeling": telling["fordeling"] if telling else None,
@@ -248,6 +269,12 @@ def lag_dagen(dato: date, konf=None, klient: Beslutningsklient | None = None,
         "scene": innhold.get("scene") or {},
         "forhold": [f.som_json() for f in forhold.values()],
         "beslutninger": beslutninger,
-        "vri": {**vrier.som_json(vri), "bevis": _vri_bevis(vri, forhold)} if vri else None,
+        "vri": ({**vrier.som_json(vri), "bevis": _vri_bevis(vri, forhold),
+                 "status": "slatt_inn", "klokke": konf.vri_klokke}
+                if (vri and vri_slatt) else None),
+        "vri_status": {"status": ("ingen" if not vri else ("slatt_inn" if vri_slatt else "venter")),
+                       "klokke": konf.vri_klokke},
+        # Prøvedagen står utenfor serien: da finnes det ingen «i morgen» å love noe om.
+        "neste": None if dag.prove else _neste(dag, konf, naa),
         "motor": motor,
     }
