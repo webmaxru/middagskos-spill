@@ -411,7 +411,7 @@ h1 { font-size: clamp(1.75rem, 2.4vw + 1rem, 3.2rem); line-height: 1.1; margin: 
   max-width: 62ch;
 }
 
-.neste-linje.avhenger, .neste-linje.kan_ikke { color: var(--dempa); }
+.neste-linje.slag-avhenger, .neste-linje.slag-ikke { color: var(--dempa); }
 
 .neste-aapent { margin: 0.35rem 0 0; color: var(--dempa); font-family: var(--sans); font-size: 0.86rem; }
 .neste-lenke-rad { margin: 0.2rem 0 0; font-family: var(--sans); font-size: 0.9rem; }

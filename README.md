@@ -21,6 +21,8 @@ modellens spørsmål med sannsynligheten, og stemmetallet så langt. Ingenting e
 - Infrastruktur som eget prefiks (`spill`) i samme ressursgruppe som middagskos-verktøyet, med egen
   lagringskonto, egen funksjonsapp og egen Static Web App. Ingen e-postressurser, ingen ny modell-deployment.
 - Nettsiden: `web/`, med scenen, tre beslutningskort og provenanskortet på hover og trykk.
+- Teaseren for i morgen, lest ut av den kveldens egne data og vrier: det kan bli dette eller det,
+  det kan ikke bli det, og det avhenger av været, prisen eller ferja.
 
 ## Kjøre lokalt
 
