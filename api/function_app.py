@@ -6,7 +6,7 @@
     GET  /api/telling   fordelingen, bare etter at den er talt (?dato=...)
 
 Tidsutløseren ``forbered_dagen`` går hvert halve døgn mellom 13 og 16 UTC og gjør arbeidet
-bare naar klokka er 15:30 i norsk tid, slik at kortene er ferdig scoret før de åpner 16:00.
+bare naar klokka er 15:30 i norsk tid, slik at kortene er ferdig scoret før kvelden åpner.
 Den er idempotent: er dagen alt scoret, koster kjøringen ingenting.
 """
 
@@ -67,6 +67,22 @@ def _dato(req: func.HttpRequest) -> date:
     return konfig_modul.naa().date()
 
 
+def _proevd_klokke(req: func.HttpRequest, konf) -> datetime | None:
+    """`?naa=` lar den som har nøkkelen se kvelden på et annet klokkeslett.
+
+    Det er slik spillet kan kjøres gjennom en hel kveld før sesongen: vrien klokka 18:00, tellingen
+    klokka 18:30 og kvelden etter, uten å vente på klokka. Uten nøkkelen svarer ruten 401, så ingen
+    besøkende kan se vrien før den slår inn.
+    """
+    tekst = req.params.get("naa")
+    if not tekst:
+        return None
+    if not admin_modul.autorisert(konf, req.headers.get("x-admin-nokkel")):
+        raise PermissionError("Feil eller manglende nøkkel.")
+    naa = datetime.fromisoformat(tekst)
+    return naa if naa.tzinfo else naa.replace(tzinfo=konfig_modul.TIDSSONE)
+
+
 @app.route(route="helse", methods=["GET"])
 def helse(req: func.HttpRequest) -> func.HttpResponse:
     konf = konfig_modul.fra_miljo()
@@ -84,9 +100,15 @@ def dag(req: func.HttpRequest) -> func.HttpResponse:
         dato = _dato(req)
     except ValueError:
         return _svar({"feil": "Datoen må skrives som 2027-03-21."}, 400)
+    konf = konfig_modul.fra_miljo()
     try:
-        dagen = tjeneste.lag_dagen(dato)
-        konf = konfig_modul.fra_miljo()
+        naa = _proevd_klokke(req, konf)
+    except PermissionError:
+        return _svar({"feil": "Feil eller manglende nøkkel."}, 401)
+    except ValueError:
+        return _svar({"feil": "Klokka må skrives som 2027-03-22T18:05."}, 400)
+    try:
+        dagen = tjeneste.lag_dagen(dato, konf, naa=naa)
         dagen["pamelding"] = {"aapen": bool(konf.kan_sende_epost),
                               "klokke": konf.epost_paminnelse}
         return _svar(dagen, 200, maks_alder=60)
@@ -210,7 +232,10 @@ def avmeld(req: func.HttpRequest) -> func.HttpResponse:
 
 @app.timer_trigger(schedule="0 0,15,30,45 10-20 * * *", arg_name="timer", run_on_startup=False)
 def send_paminnelse(timer: func.TimerRequest) -> None:
-    """Sender kveldens påminnelse når klokka er den som står i SPILL_EPOST_PAMINNELSE."""
+    """Sender brevet om kvelden når klokka er den som står i SPILL_EPOST_PAMINNELSE.
+
+    Den står etter tellingen klokka 18:30, fordi brevet sier hva vrien ble og hvordan det gikk.
+    """
     konf = konfig_modul.fra_miljo()
     naa = konfig_modul.naa()
     if naa.strftime("%H:%M") != konf.epost_paminnelse:

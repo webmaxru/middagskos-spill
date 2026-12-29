@@ -56,11 +56,11 @@ def test_nullstilling_sletter_og_taaler_aa_kjores_to_ganger(konf):
     med = _konf(konf)
     lager = MinneLager()
     _stem(lager, med)
-    foerste = kontroll.nullstill(lager, med, DATO, naa=_naa(10))
+    foerste = kontroll.nullstill(lager, med, DATO, naa=_naa(19), tving=True)
     assert foerste["ok"] is True
     assert foerste["slettet"]["stemmer"] == 1
     assert lager.skann(stemmer.STEMMER, DATO.isoformat()) == []
-    andre = kontroll.nullstill(lager, med, DATO, naa=_naa(10))
+    andre = kontroll.nullstill(lager, med, DATO, naa=_naa(19), tving=True)
     assert andre["ok"] is True
     assert andre["slettet"]["stemmer"] == 0, "andre kjoering skal ikke finne noe aa slette"
 
@@ -113,9 +113,10 @@ def test_stengt_vindu_stopper_stemmen_og_opne_virker_etter_aapningstid(konf):
         _stem(lager, med)
     assert kontroll.stengt(lager, DATO) is True
 
-    tidlig = kontroll.opne(lager, med, DATO, _naa(15))
+    # Vinduet for 21. mars aapnet 20. mars klokka 18:30. Foer det finnes det ikke noe aa aapne.
+    tidlig = kontroll.opne(lager, med, DATO, datetime(2027, 3, 20, 12, 0, tzinfo=konfig_modul.TIDSSONE))
     assert tidlig["ok"] is False
-    assert kontroll.stengt(lager, DATO) is True, "kan ikke aapne for klokka 16:00"
+    assert kontroll.stengt(lager, DATO) is True, "kan ikke aapne et vindu som ikke er aapent"
 
     kontroll.opne(lager, med, DATO, _naa(17))
     assert kontroll.stengt(lager, DATO) is False

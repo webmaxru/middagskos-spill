@@ -1,10 +1,10 @@
 """Kontroll: det admin kan gjøre, bak samme nøkkel som tallene.
 
 To regler styrer alt her. En handling skal aldri kunne ødelegge kvelden for en ekte besøkende, og
-alt en bot skriver skal være merket som simulert og holdes utenfor det besøkende ser, med mindre
+alt en bot skriver skal være merket som simulert og holdes utenfor det det besøkende ser, med mindre
 flagget sier noe annet. Derfor nekter nullstilling mens stemmevinduet er åpent, og «åpne» kan ikke
-åpne før den publiserte tiden: regelen om 16:00 og 18:30 står på siden, og en knapp skal ikke kunne
-bryte den.
+åpne et vindu som ikke er åpent: regelen om at en kveld varer fra 18:30 til 18:30 står på siden, og
+en knapp skal ikke kunne bryte den.
 
 Alle handlingene tåler å kjøres om igjen. Sletting av en rad som ikke finnes er ikke en feil.
 """
@@ -93,12 +93,15 @@ def steng(lager, dato: date, naa=None) -> dict:
 
 
 def opne(lager, konf, dato: date, naa=None) -> dict:
-    """Åpner igjen etter en manuell stenging. Kan ikke åpne før den publiserte tiden."""
+    """Åpner igjen etter en manuell stenging. Kan ikke åpne et vindu som ikke er åpent."""
     naa = naa or konfig_modul.naa()
-    if naa < konfig_modul.klokke(dato, konf.stemmer_aapner):
+    if not stemmer.er_aapen(konf, dato, naa):
+        aapner, stenger = stemmer.vindu(konf, dato)
         return {"ok": False,
-                "grunn": f"Stemmingen åpner klokka {konf.stemmer_aapner} etter regelen som står på "
-                         "siden. En knapp skal ikke kunne ta imot stemmer før tiden."}
+                "grunn": "Stemmevinduet for denne kvelden er ikke åpent nå. Det står mellom "
+                         f"{aapner.strftime('%d.%m. klokka %H:%M')} og "
+                         f"{stenger.strftime('%d.%m. klokka %H:%M')}, og en knapp skal ikke kunne "
+                         "ta imot stemmer utenfor det."}
     lager.sett(KONTROLL, dato.isoformat(), VINDU, {"stengt": False,
                                                    "satt": naa.isoformat(timespec="seconds")})
     return {"ok": True, "stengt": False}

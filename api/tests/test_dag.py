@@ -61,10 +61,51 @@ def test_manglende_data_gir_merknad(dag):
     assert gryte["provenans"]["note"].startswith("Ukjent")
 
 
-def test_stemmer_er_skjult_for_seksen(dag):
+def test_stemmer_er_aapne_hele_dagen(dag):
+    """Klokka 15:45 er vinduet åpent: det åpnet da kvelden før ble talt, ikke klokka 16:00."""
     for beslutning in dag["beslutninger"]:
-        assert beslutning["stemmer"]["status"] == "skjult"
-        assert beslutning["stemmer"]["antall"] is None
+        assert beslutning["stemmer"]["status"] == "aapen"
+        assert beslutning["stemmer"]["antall"] is None, "tallene er skjult til tellingen"
+
+
+def test_vrien_venter_til_klokka_atten(dag):
+    """En vri som ligger åpen fra morgenen er ikke en vri. Før 18:00 sier svaret bare når den kommer."""
+    assert dag["vri"] is None
+    assert dag["vri_status"] == {"status": "venter", "klokke": "18:00"}
+
+
+def test_vrien_slaar_inn_klokka_atten(konf, uten_nett):
+    dag = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=MinneLager(), naa=_naa(18, 5))
+    assert dag["vri"] is not None
+    assert dag["vri"]["status"] == "slatt_inn" and dag["vri"]["klokke"] == "18:00"
+    assert dag["vri_status"]["status"] == "slatt_inn"
+
+
+def test_neste_kveld_ligger_i_svaret(dag):
+    """Etter tellingen er det neste kveld som kan stemmes, så svaret må si hvilken det er."""
+    assert dag["neste"]["dato"] == "2027-03-22"
+    assert dag["neste"]["navn"] == "Mandag"
+    assert dag["neste"]["apen"] is False, "vinduet for i morgen åpner når kvelden i kveld er talt"
+
+
+def test_neste_kveld_er_aapent_etter_tellingen(konf, uten_nett):
+    dag = tjeneste.lag_dagen(DATO, konf, klient=MockKlient(), lager=MinneLager(), naa=_naa(19))
+    assert dag["neste"]["apen"] is True
+    assert dag["neste"]["talt_kl"] == "18:30"
+
+
+def test_provedagen_har_ingen_neste(konf, uten_nett):
+    """Utenfor sesongen vises dag 1 som prøvedag, og da skal siden ikke love en kveld i morgen."""
+    dag = tjeneste.lag_dagen(date(2026, 12, 29), konf, klient=MockKlient(), lager=MinneLager(),
+                             naa=_naa(19))
+    assert dag["prove"] is True
+    assert dag["neste"] is None
+
+
+def test_siste_kveld_har_ingen_neste(konf, uten_nett):
+    dag = tjeneste.lag_dagen(date(2027, 3, 29), konf, klient=MockKlient(), lager=MinneLager(),
+                             naa=_naa(19))
+    assert dag["neste"] is None
 
 
 def test_stemmer_er_aapne_klokka_fem(konf, uten_nett):
@@ -97,10 +138,13 @@ def test_avvist_alternativ_kan_inspiseres(dag):
     assert avvist["provenans"]["credits"]
 
 
-def test_avklaringstid_er_halv_sju(dag):
+def test_vinduet_staar_til_halv_sju(dag):
+    """En kveld varer fra 18:30 kvelden før til 18:30 selv: det åpner når kvelden før er talt."""
     for beslutning in dag["beslutninger"]:
         assert beslutning["stemmer"]["talt_kl"] == "18:30"
-        assert beslutning["stemmer"]["aapner_kl"] == "16:00"
+        assert beslutning["stemmer"]["aapner_kl"] == "18:30"
+        assert "T18:30" in beslutning["stemmer"]["aapner"]
+        assert beslutning["stemmer"]["aapner"].startswith("2027-03-20")
 
 
 def test_motor_er_modell_med_mock(dag):

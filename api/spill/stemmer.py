@@ -3,12 +3,15 @@
 Stemmen lagres med en kommitment, en hash av nonce, beslutning, alternativ og klient, og kan
 ikke endres etter at den er avgitt. Det er hele poenget med å stemme i stedet for å endre
 historien direkte.
+
+Vinduet er alltid åpent for én kveld om gangen: det åpner når kvelden før er talt, og stenger når
+kvelden selv telles. Klokka 16:00 var en åpningstid bare fordi noen måtte velge en; den er borte.
 """
 
 from __future__ import annotations
 
 import hashlib
-from datetime import date
+from datetime import date, datetime, timedelta
 
 from . import konfig as konfig_modul
 from .lager import Lager
@@ -32,9 +35,21 @@ def kommitment(nonce: str, beslutning: str, alternativ: str, klient: str) -> str
     return _hash("|".join((nonce, beslutning, alternativ, klient)))
 
 
+def vindu(konf, dato: date) -> tuple[datetime, datetime]:
+    """Stemmevinduet for en kveld: fra kvelden før ble talt, til kvelden selv telles.
+
+    Det er dette som gjør stemmen alltid tilgjengelig. Det finnes ikke et tidsrom der ingen kveld
+    kan stemmes: i det sekundet kvelden er talt, åpner vinduet for den neste. En kveld varer fra
+    18:30 dagen før til 18:30 dagen selv, og det er den eneste regelen.
+    """
+    return (konfig_modul.klokke(dato - timedelta(days=1), konf.stemmer_telles),
+            konfig_modul.klokke(dato, konf.stemmer_telles))
+
+
 def er_aapen(konf, dato: date, naa=None) -> bool:
     naa = naa or konfig_modul.naa()
-    return naa >= konfig_modul.klokke(dato, konf.stemmer_aapner)
+    aapner, stenger = vindu(konf, dato)
+    return aapner <= naa < stenger
 
 
 def er_talt(konf, dato: date, naa=None) -> bool:
@@ -45,14 +60,16 @@ def er_talt(konf, dato: date, naa=None) -> bool:
 def stem(lager: Lager, konf, dato: date, beslutning: str, alternativ: str,
          klient: str, nonce: str, gyldige: list[str], naa=None, simulert: bool = False) -> dict:
     """Legger en stemme. `simulert` merker raden, så en bot aldri kan forveksles med et menneske."""
+    if er_talt(konf, dato, naa):
+        raise StemmeFeil("Stemmingen er talt klokka " + konf.stemmer_telles +
+                         ". Stemmevinduet for neste kveld er åpent.", 409)
     if not er_aapen(konf, dato, naa):
-        raise StemmeFeil("Stemmingen åpner klokka " + konf.stemmer_aapner, 409)
+        raise StemmeFeil("Stemmevinduet for denne kvelden åpner når kvelden før er talt, klokka "
+                         + konf.stemmer_telles + ".", 409)
     from . import kontroll  # importert her, siden kontroll selv bruker stemmer
 
     if kontroll.stengt(lager, dato):
         raise StemmeFeil("Stemmingen er stengt for i kveld", 409)
-    if er_talt(konf, dato, naa):
-        raise StemmeFeil("Stemmingen er talt", 409)
     if alternativ not in gyldige:
         raise StemmeFeil("Ukjent alternativ", 400)
     if not klient or len(klient) < 8:

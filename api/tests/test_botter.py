@@ -74,9 +74,10 @@ def test_en_bot_stemmer_en_gang_per_beslutning():
     assert len(_alle_rader(lager)) == 6
 
 
-def test_botter_stemmer_ikke_for_vinduet_aapner():
+def test_botter_stemmer_ikke_etter_tellingen():
+    """Klokka 19:00 er kvelden talt, og en bot skal ikke kunne legge stemmer i den."""
     lager = MinneLager()
-    resultat = botter.driv(lager, _konf(), DATO, antall=2, naa=_naa(15))
+    resultat = botter.driv(lager, _konf(), DATO, antall=2, naa=_naa(19))
     assert resultat["stemmer"] == 0 and resultat["avvist"] == 6
     assert _alle_rader(lager) == []
 
